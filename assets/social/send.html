@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>helper</title>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'ios-post.png';
+fetch('/assets/social/'+f).then(r=>r.blob()).then(b=>{(window.opener||window.parent).postMessage({blob:b,name:f},'https://www.instagram.com');document.title='sent';});
+</script>

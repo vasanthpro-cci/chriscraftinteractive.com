@@ -341,3 +341,7 @@ footer.site .legal-line p { margin: 0; }
 .game.dk-card .store.soon, .dk .store.soon { color: #0f3a5e; background: rgba(255, 255, 255, .6); border-color: rgba(15, 58, 94, .45); opacity: 1; }
 .store.soon small { opacity: 1; }
 .game.dk-card .beta a, .dk .beta a { color: #0f3a5e; }
+/* Store buttons with the store's logo */
+.store:has(.store-ico) { display: inline-flex; align-items: center; gap: 12px; padding-left: 16px; }
+.store-ico { width: 24px; height: 24px; flex: none; }
+.store-t { display: grid; line-height: 1.15; }

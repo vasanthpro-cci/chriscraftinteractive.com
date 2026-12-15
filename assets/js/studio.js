@@ -148,7 +148,9 @@
     const p = Math.max(0, Math.min(1, -r.top / span));
     const i = Math.min(steps.length - 1, Math.floor(p * steps.length * .999));
     steps.forEach((s, k) => s.classList.toggle("on", k <= i));
-    orb.style.setProperty("--o", (.06 + (i / (steps.length - 1)) * .94).toFixed(3));
+    const objs = orb.querySelectorAll("img");
+    if (objs.length) { objs.forEach((im, k) => im.classList.toggle("on", k === i)); orb.style.setProperty("--o", (.45 + (i / (steps.length - 1)) * .55).toFixed(3)); }
+    else orb.style.setProperty("--o", (.06 + (i / (steps.length - 1)) * .94).toFixed(3));
   };
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener("resize", onScroll);

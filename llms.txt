@@ -1,6 +1,6 @@
 # ChrisCraft Interactive
 
-> ChrisCraft Interactive is a small independent game studio that makes fun, easy-to-play mobile games. Its first game is ScaleUp: Cosmic Growth for Android and iOS.
+> ChrisCraft Interactive is a small independent game studio that makes fun, easy-to-play mobile games. Its games are ScaleUp: Cosmic Growth for Android and iOS, and Dockit!, a calm harbour logic puzzle for Android.
 
 - Website: https://chriscraftinteractive.com/
 - Contact: support@chriscraftinteractive.com
@@ -9,6 +9,19 @@
 ## Games
 
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): free arcade game for Android (Google Play) and iPhone/iPad (App Store), out now. Start as a tiny speck and grow into the whole universe.
+- [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android (Google Play). Dock one boat in every row, column and colour of the harbour without letting boats touch.
+
+## Dockit! – key facts
+
+- Genre: logic puzzle (one boat per row, column and colour region; boats may not touch, not even diagonally)
+- Platform: Android (Google Play), free to play
+- 500 levels across 20 themed harbours, boards from 5 x 5 to 9 x 9
+- Guided first level; the first ten levels are easy
+- Boats to collect in the Boatyard, 20 harbour postcards, a daily puzzle with a streak
+- Help: tips that explain the next step, Captain's call, Auto X
+- No account needed; progress is saved on the phone
+- Developer: ChrisCraft Interactive
+- Google Play: https://play.google.com/store/apps/details?id=app.dockit.game
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -17,9 +30,11 @@
 - 113 levels, from quarks and atoms out to the cosmic web
 - One real science fact per level
 - 6 game modes, including Team Battle
-- 22 vehicles, each with its own power, upgradable in the garage
+- Vehicles, each with its own power, upgradable in the garage
 - 17 ranks across 8 leagues
 - Reward wheel that multiplies rewards up to ×4
+- A new themed season with a Season Pass every month
+- Needs an internet connection; no account needed
 - Developer: ChrisCraft Interactive
 - Status: out now
 - Google Play: https://play.google.com/store/apps/details?id=com.chriscraft.scaleupio
@@ -30,6 +45,10 @@
 
 - [ScaleUp level map – all 113 levels](https://chriscraftinteractive.com/scaleup-levels): every object from a Planck speck (1.6 × 10⁻³⁵ m) to the observable universe (8.8 × 10²⁶ m), with its size and a science fact.
 
-## Optional
+## Help and legal
 
+- [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads
+- [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Privacy policy](https://chriscraftinteractive.com/privacy)
+- [Terms of use](https://chriscraftinteractive.com/terms)
+- [Accessibility](https://chriscraftinteractive.com/accessibility)

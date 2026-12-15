@@ -1,6 +1,6 @@
 # ChrisCraft Interactive
 
-> ChrisCraft Interactive is a small independent game studio that makes fun, easy-to-play mobile games. Its games are ScaleUp: Cosmic Growth for Android and iOS, and Dockit!, a calm harbour logic puzzle for Android.
+> ChrisCraft Interactive is a small independent game studio that makes fun, easy-to-play mobile games. Its games are ScaleUp: Cosmic Growth for Android and iOS, and Dockit!, a calm harbour logic puzzle for Android, iPhone and iPad.
 
 - Website: https://chriscraftinteractive.com/
 - Contact: support@chriscraftinteractive.com
@@ -9,19 +9,21 @@
 ## Games
 
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): free arcade game for Android (Google Play) and iPhone/iPad (App Store), out now. Start as a tiny speck and grow into the whole universe.
-- [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android (Google Play). Dock one boat in every row, column and colour of the harbour without letting boats touch.
+- [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android, iPhone and iPad, launching on Google Play and the App Store (December 2026). Dock one boat in every row, column and colour of the harbour without letting boats touch.
 
 ## Dockit! – key facts
 
 - Genre: logic puzzle (one boat per row, column and colour region; boats may not touch, not even diagonally)
-- Platform: Android (Google Play), free to play
+- Platforms: Android phones, tablets and foldables (Google Play), iPhone and iPad (App Store); free, with ads (banner in levels, optional reward adverts), no in-app purchases
+- Status: Android beta on Google Play (closed testing), iOS in App Store review; public release soon
+- Levels play offline
 - 500 levels across 20 themed harbours, boards from 5 x 5 to 9 x 9
 - Guided first level; the first ten levels are easy
 - Boats to collect in the Boatyard, 20 harbour postcards, a daily puzzle with a streak
 - Help: tips that explain the next step, Captain's call, Auto X
-- No account needed; progress is saved on the phone
+- No account needed; progress is saved on the device; the only third-party service is Google AdMob
 - Developer: ChrisCraft Interactive
-- Google Play: https://play.google.com/store/apps/details?id=app.dockit.game
+- Google Play listing (public once released): https://play.google.com/store/apps/details?id=app.dockit.game
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -47,7 +49,7 @@
 
 ## Help and legal
 
-- [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads
+- [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads, Dockit help and beta
 - [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Privacy policy](https://chriscraftinteractive.com/privacy)
 - [Terms of use](https://chriscraftinteractive.com/terms)

@@ -40,7 +40,7 @@ body.dk-page footer.site .legal-line { border-top-color: rgba(255,255,255,.12); 
 .dk-hero p { font-size: clamp(18px, 1.6vw, 20px); color: var(--dk-navy); max-width: 42ch; margin: 22px 0 0; }
 .dk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .dk-chips li { font: 600 14px var(--dk-font); padding: 7px 14px; border-radius: 999px; color: var(--dk-ink); background: rgba(255,255,255,.88); }
-.dk-chips li:first-child { background: var(--dk-coral); color: #fff; }
+.dk-chips li:first-child { background: #d43f1d; color: #fff; }
 .dk-hero .stores { margin-top: 30px; }
 .dk-hero .note { margin: 14px 0 0; font-size: 15px; color: var(--dk-navy); opacity: .85; }
 .dk-phone { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 20; border-radius: 40px; padding: 10px; background: var(--dk-navy); border: 3px solid #fff; }
@@ -142,3 +142,4 @@ body.dk-page footer.site .legal-line { border-top-color: rgba(255,255,255,.12); 
   .capn-say { max-width: min(220px, calc(100vw - 40px)); font-size: 14.5px; padding: 10px 32px 10px 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .capn-bird.hop, .capn.in .capn-bird { animation: none; } .capn-say { transition: opacity 150ms; } .capn-say.off { transform: none; } }
+.capn-say[hidden] { display: none; }

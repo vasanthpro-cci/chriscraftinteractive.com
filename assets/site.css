@@ -328,3 +328,14 @@ footer.site .legal-line p { margin: 0; }
 @keyframes dkGullWave { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-5deg); } 86% { transform: rotate(4deg); } 93% { transform: rotate(-2deg); } }
 @media (max-width: 520px) { .dk-gull-say { font-size: 12.5px; max-width: 160px; } }
 @media (prefers-reduced-motion: reduce) { .dk-gull img { animation: none; } }
+
+/* Store badge for a store that isn't live yet, and the beta link under it */
+.store.soon { background: transparent; border: 1.5px dashed currentColor; color: inherit; cursor: default; opacity: .85; }
+.store.soon small { color: inherit; opacity: .8; }
+.store.soon:active { transform: none; }
+@media (hover: hover) and (pointer: fine) { .store.soon:hover { border-color: currentColor; } }
+.beta { margin: 14px 0 0; font-weight: 600; }
+.beta a { text-underline-offset: 3px; }
+.game.dk-card .store.soon, .dk .store.soon { color: #0f3a5e; background: rgba(255, 255, 255, .6); border-color: rgba(15, 58, 94, .45); opacity: 1; }
+.store.soon small { opacity: 1; }
+.game.dk-card .beta a, .dk .beta a { color: #0f3a5e; }

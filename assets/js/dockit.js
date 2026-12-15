@@ -1,14 +1,13 @@
 /* Dockit page: screenshot gallery with a full-size viewer. */
 (() => {
   const shots = [
-    "A level: dock one boat in every row, column and colour",
-    "Home: your harbour, with boats sailing between the pools",
-    "Levels map: sail from harbour to harbour",
-    "Boatyard: collect boats and pick the one you sail",
-    "Postcards: one painted postcard for every harbour",
-    "Level complete, with a sea fact",
-    "Home at dusk: the harbour follows the time of day",
-    "A postcard up close"
+    "A level: one boat in every row, column and harbour colour",
+    "Stuck? A tip shows the next move and exactly why it works",
+    "Level complete: three stars, a sea fact and a new boat",
+    "Home: a calm sea with the captain's harbour island",
+    "Levels map: 500 levels across 20 harbours",
+    "Boatyard: collect boats for every harbour",
+    "Postcards: a painted postcard from every harbour you finish"
   ];
   const gal = document.getElementById("gallery");
   const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img"), lbClose = document.getElementById("lightbox-close");
@@ -17,7 +16,7 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/dockit/shot-${i + 1}.webp" alt="${alt}" width="720" height="1600" loading="lazy" decoding="async">`;
+    b.innerHTML = `<img src="/assets/dockit/shot-${i + 1}.webp" alt="${alt}" width="720" height="1564" loading="lazy" decoding="async">`;
     b.addEventListener("click", () => {
       opener = b; lbImg.src = `/assets/dockit/shot-${i + 1}.webp`; lbImg.alt = alt; lb.hidden = false;
       document.body.style.overflow = "hidden"; lbClose.focus();
@@ -57,17 +56,20 @@
     "faq-title": [["think", "Is it hard? Only on Mondays."],
           ["salute", "No account needed. I can't remember passwords either. I'm a bird."]],
     "end-title": [["salute", "Go on, cast off. I'll keep an eye on the chips. I mean the ships."],
-          ["wave", "If you get stuck, ask for a tip. I'll point. Pointing is my best trick."]]
+          ["wave", "If you get stuck, ask for a tip. I'll point. Pointing is my best trick."],
+          ["cheer", "Android, iPhone, iPad. I've docked on all of them. Feet first, mostly."]]
   };
   const TAP = [["cheer", "Squawk. Sorry, that was a compliment."], ["think", "I'm not lost. The harbour moved."],
     ["point", "Corners count. Boats touching at the corners is how rumours start."], ["salute", "My hat is regulation size. My head is not."],
     ["sad", "I asked for a level called Chips Harbour. They said no."], ["wave", "Fun fact: I can't swim. I just float with confidence."],
-    ["think", "Every boat has a home. Mine is wherever the chips are."], ["cheer", "You found the secret. The secret is me."]];
+    ["think", "Every boat has a home. Mine is wherever the chips are."], ["cheer", "You found the secret. The secret is me."],
+    ["salute", "Plays offline too. Out at sea the Wi-Fi is terrible."]];
   const seen = {}; let hideT = 0, cur = "", tapI = Math.floor(Math.random() * TAP.length);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const narrow = matchMedia("(max-width: 760px)").matches;
   Object.values(LINES).flat().concat(TAP).forEach(([p]) => { const i = new Image(); i.src = G(p); });
   const show = ([pose, line], hop) => {
-    img.src = G(pose); txt.textContent = line; say.classList.remove("off");
+    img.src = G(pose); txt.textContent = line; say.hidden = false; say.classList.remove("off");
     if (hop && !reduce) { bird.classList.remove("hop"); void bird.offsetWidth; bird.classList.add("hop"); }
     clearTimeout(hideT); hideT = setTimeout(() => say.classList.add("off"), 7000);
   };
@@ -83,8 +85,14 @@
   const pick = () => {
     let k = "top"; const y = innerHeight * .6;
     heads.forEach(h => { if (h.getBoundingClientRect().top < y) k = h.id; });
-    if (k !== cur) { cur = k; show(fromKey(k), true); }
+    if (k !== cur) {
+      cur = k;
+      /* On small screens the opening line would sit on top of the store buttons, so he waits for the first scroll. */
+      if (k === "top" && narrow) return;
+      show(fromKey(k), true);
+    }
   };
   let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
+  if (narrow) say.hidden = true;
   setTimeout(() => { box.hidden = false; box.classList.add("in"); pick(); }, 900);
 })();

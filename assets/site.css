@@ -73,9 +73,11 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
   backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ice); min-height: 44px; }
-.brand-mark { width: 26px; height: 26px; flex: none; }
+.brand-mark { width: 30px; height: 30px; flex: none; color: var(--ice); }
+.brand-mark .s2 { fill: var(--mark-cut, #070912); }
+footer.site .brand-mark .s2 { fill: var(--mark-cut-foot, var(--mark-cut, #070912)); }
 .brand-name { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 16px; letter-spacing: .02em; }
-.brand-name span { font-weight: 400; font-stretch: 100%; color: var(--mist); letter-spacing: 0; }
+.brand-name span { font-weight: 600; font-stretch: 100%; color: #ff7a45; letter-spacing: .22em; font-size: .62em; text-transform: uppercase; margin-left: 4px; }
 nav.links { display: flex; gap: 4px; }
 nav.links a { color: var(--mist); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 12px; border-radius: var(--r-sm);
   transition: color 160ms ease, background-color 160ms ease; }

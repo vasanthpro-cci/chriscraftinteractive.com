@@ -12,7 +12,8 @@
       "a mouse", "a cat", "a human", "a car", "a house", "a mountain", "a moon", "a planet", "a star", "a galaxy", "the universe"];
     const nameEl = $("grow-name"), countEl = $("grow-count"), hint = $("grow-hint");
     let W = 0, H = 0, dpr = 1, bits = [], me, eaten = 0, pointer = null, lastMove = 0, raf = 0, visible = true;
-    const TONES = ["#f4f1ea", "#e9e4da", "#ddd6c9"];
+    const css = getComputedStyle(document.body), V = n => css.getPropertyValue(n).trim();
+    const TONES = [V("--pc1"), V("--pc2"), V("--pc3")], SIDE_L = V("--pcl"), SIDE_R = V("--pcr"), THR = V("--thr"), ORB = [V("--orb1"), V("--orb2"), V("--orb3")];
     const rnd = (a, b) => a + Math.random() * (b - a);
     const spawn = (avoid) => {
       const base = me ? me.r : 12; const s = Math.random() < .7 ? rnd(6, base * .95) : rnd(base * 1.25, base * 2.6);
@@ -43,8 +44,8 @@
       ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(b.a) * .35);
       const face = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); };
       face([0, -h, w, -h / 2, 0, 0, -w, -h / 2], b.t);
-      face([-w, -h / 2, 0, 0, 0, h, -w, h / 2], "#cbc3b4");
-      face([w, -h / 2, 0, 0, 0, h, w, h / 2], "#ddd6c9");
+      face([-w, -h / 2, 0, 0, 0, h, -w, h / 2], SIDE_L);
+      face([w, -h / 2, 0, 0, 0, h, w, h / 2], SIDE_R);
       ctx.restore();
     };
     const frame = () => {
@@ -59,7 +60,7 @@
       } else { me.tx = pointer.x; me.ty = pointer.y; }
       const k = reduce ? 1 : .08; me.x += (me.tx - me.x) * k; me.y += (me.ty - me.y) * k;
       // Threads between close pieces (the site's ember line).
-      ctx.strokeStyle = "rgba(228,80,27,.55)"; ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(${THR},.55)`; ctx.lineWidth = 1;
       for (let i = 0; i < bits.length; i += 3) { const a = bits[i], b = bits[(i + 7) % bits.length];
         if (Math.hypot(a.x - b.x, a.y - b.y) < 70) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
       for (let i = bits.length - 1; i >= 0; i--) {
@@ -80,13 +81,13 @@
           }
         }
         cube(b);
-        if (b.s >= me.r * 1.05 && d < me.r + b.s + 40) { ctx.strokeStyle = "rgba(228,80,27,.8)"; ctx.lineWidth = 1.5; ctx.strokeRect(b.x - b.s * .6, b.y - b.s * .6, b.s * 1.2, b.s * 1.2); }
+        if (b.s >= me.r * 1.05 && d < me.r + b.s + 40) { ctx.strokeStyle = `rgba(${THR},.85)`; ctx.lineWidth = 1.5; ctx.strokeRect(b.x - b.s * .6, b.y - b.s * .6, b.s * 1.2, b.s * 1.2); }
       }
       // The orb
       const g = ctx.createRadialGradient(me.x - me.r * .35, me.y - me.r * .4, me.r * .1, me.x, me.y, me.r);
-      g.addColorStop(0, "#ffd9a8"); g.addColorStop(.5, "#f08a3c"); g.addColorStop(1, me.flash > 0 ? "#7a1f00" : "#b8380b");
+      g.addColorStop(0, ORB[0]); g.addColorStop(.5, ORB[1]); g.addColorStop(1, me.flash > 0 ? "#5a1400" : ORB[2]);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(me.x, me.y, me.r, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = "rgba(228,80,27,.3)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(me.x, me.y, me.r + 8, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = `rgba(${THR},.35)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(me.x, me.y, me.r + 8, 0, 6.283); ctx.stroke();
       me.flash = Math.max(0, me.flash - .05);
       if (!reduce) raf = requestAnimationFrame(frame);
     };

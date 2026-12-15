@@ -1,0 +1,223 @@
+/* Studio home page: the grow field (ScaleUp), the scroll thread, the manifesto, the size ladder
+   and a playable Dockit harbour. No libraries. */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- 1. Grow field: steer the orb, absorb what's smaller, avoid what's bigger ---------- */
+  const cv = $("grow");
+  if (cv) {
+    const ctx = cv.getContext("2d");
+    const NAMES = ["a speck", "a quark", "a proton", "an atom", "a molecule", "a virus", "a cell", "a grain of sand", "an ant",
+      "a mouse", "a cat", "a human", "a car", "a house", "a mountain", "a moon", "a planet", "a star", "a galaxy", "the universe"];
+    const nameEl = $("grow-name"), countEl = $("grow-count"), hint = $("grow-hint");
+    let W = 0, H = 0, dpr = 1, bits = [], me, eaten = 0, pointer = null, lastMove = 0, raf = 0, visible = true;
+    const TONES = ["#f4f1ea", "#e9e4da", "#ddd6c9"];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const spawn = (avoid) => {
+      const base = me ? me.r : 12; const s = Math.random() < .7 ? rnd(6, base * .95) : rnd(base * 1.25, base * 2.6);
+      let x, y, n = 0;
+      do { x = rnd(0, W); y = rnd(0, H); n++; } while (avoid && Math.hypot(x - me.x, y - me.y) < me.r + s + 60 && n < 20);
+      return { x, y, s: Math.max(3, s), vx: rnd(-.25, .25), vy: rnd(-.2, .2), a: rnd(0, 6.28), va: rnd(-.01, .01), t: TONES[(Math.random() * 3) | 0] };
+    };
+    const reset = () => {
+      me = { x: W * .7, y: H * .62, r: 12, tx: W * .7, ty: H * .62, flash: 0 };
+      eaten = 0; bits = [];
+      const n = Math.round(Math.min(70, W * H / 16000));
+      for (let i = 0; i < n; i++) bits.push(spawn(true));
+      paintHud();
+    };
+    const paintHud = () => {
+      const lvl = Math.min(NAMES.length - 1, Math.floor(Math.log(me.r / 12) / Math.log(1.15)));
+      nameEl.textContent = NAMES[Math.max(0, lvl)]; countEl.textContent = eaten;
+      return lvl;
+    };
+    const size = () => {
+      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!me) reset();
+    };
+    // An isometric cube: three faces, like little game pieces.
+    const cube = (b) => {
+      const h = b.s * .62, w = h * .87;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(b.a) * .35);
+      const face = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); };
+      face([0, -h, w, -h / 2, 0, 0, -w, -h / 2], b.t);
+      face([-w, -h / 2, 0, 0, 0, h, -w, h / 2], "#cbc3b4");
+      face([w, -h / 2, 0, 0, 0, h, w, h / 2], "#ddd6c9");
+      ctx.restore();
+    };
+    const frame = () => {
+      raf = 0; if (!visible) return;
+      ctx.clearRect(0, 0, W, H);
+      const now = performance.now();
+      // Without a player, the orb wanders on its own so the page is alive.
+      if (!pointer || now - lastMove > 6000) {
+        let best = null, bd = 1e9;
+        for (const b of bits) if (b.s < me.r * 1.6) { const d = Math.hypot(b.x - me.x, b.y - me.y); if (d < bd) { bd = d; best = b; } }
+        if (best) { me.tx = best.x; me.ty = best.y; }
+      } else { me.tx = pointer.x; me.ty = pointer.y; }
+      const k = reduce ? 1 : .08; me.x += (me.tx - me.x) * k; me.y += (me.ty - me.y) * k;
+      // Threads between close pieces (the site's ember line).
+      ctx.strokeStyle = "rgba(228,80,27,.55)"; ctx.lineWidth = 1;
+      for (let i = 0; i < bits.length; i += 3) { const a = bits[i], b = bits[(i + 7) % bits.length];
+        if (Math.hypot(a.x - b.x, a.y - b.y) < 70) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i];
+        if (!reduce) { b.x += b.vx; b.y += b.vy; b.a += b.va; }
+        if (b.x < -40) b.x = W + 30; if (b.x > W + 40) b.x = -30; if (b.y < -40) b.y = H + 30; if (b.y > H + 40) b.y = -30;
+        const d = Math.hypot(b.x - me.x, b.y - me.y);
+        if (d < me.r + b.s * .4) {
+          if (b.s < me.r * 1.05) { // absorb
+            me.r = Math.min(Math.min(W, H) * .22, Math.sqrt(me.r * me.r + b.s * b.s * .35)); eaten++;
+            bits.splice(i, 1); bits.push(spawn(true));
+            const before = nameEl.textContent; const lvl = paintHud();
+            if (nameEl.textContent !== before && pointer) $("live").textContent = "You are now " + nameEl.textContent + ".";
+            if (lvl >= NAMES.length - 1) { hint.textContent = "You became the universe. It starts again, as all good things do."; setTimeout(reset, 1800); }
+            continue;
+          } else if (pointer && now - lastMove < 6000) { // bigger: you get bumped away
+            const ang = Math.atan2(me.y - b.y, me.x - b.x); me.x += Math.cos(ang) * 14; me.y += Math.sin(ang) * 14; me.flash = 1;
+          }
+        }
+        cube(b);
+        if (b.s >= me.r * 1.05 && d < me.r + b.s + 40) { ctx.strokeStyle = "rgba(228,80,27,.8)"; ctx.lineWidth = 1.5; ctx.strokeRect(b.x - b.s * .6, b.y - b.s * .6, b.s * 1.2, b.s * 1.2); }
+      }
+      // The orb
+      const g = ctx.createRadialGradient(me.x - me.r * .35, me.y - me.r * .4, me.r * .1, me.x, me.y, me.r);
+      g.addColorStop(0, "#ffd9a8"); g.addColorStop(.5, "#f08a3c"); g.addColorStop(1, me.flash > 0 ? "#7a1f00" : "#b8380b");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(me.x, me.y, me.r, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(228,80,27,.3)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(me.x, me.y, me.r + 8, 0, 6.283); ctx.stroke();
+      me.flash = Math.max(0, me.flash - .05);
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const move = e => { const r = cv.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; lastMove = performance.now(); if (reduce) go(); };
+    cv.addEventListener("pointermove", move);
+    cv.addEventListener("pointerdown", move);
+    cv.addEventListener("pointerleave", () => { pointer = null; });
+    new ResizeObserver(() => { size(); go(); }).observe(cv);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) go(); }).observe(cv);
+    size(); go();
+  }
+
+  /* ---------- 2. The thread ---------- */
+  const thread = document.querySelector(".thread");
+  const onScroll = () => {
+    if (thread) {
+      const r = thread.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+      thread.style.setProperty("--p", p.toFixed(4));
+    }
+    light(); ladder();
+  };
+
+  /* ---------- 3. Manifesto: words light up ---------- */
+  const man = $("manifest"); let words = [];
+  if (man) {
+    const wrap = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.append(t); return; }
+            const s = document.createElement("span"); s.className = "w"; s.textContent = t; frag.append(s);
+          });
+          n.replaceWith(frag);
+        } else wrap(n);
+      });
+    };
+    wrap(man); words = [...man.querySelectorAll(".w")];
+  }
+  const light = () => {
+    if (!words.length) return;
+    if (reduce) { words.forEach(w => w.classList.add("on")); return; }
+    const r = man.getBoundingClientRect();
+    const p = (innerHeight * .78 - r.top) / (r.height + innerHeight * .3);
+    const n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < n));
+  };
+
+  /* ---------- 4. ScaleUp ladder ---------- */
+  const scene = document.querySelector(".st-scale"), orb = $("ladder-orb"), steps = [...document.querySelectorAll("#ladder li")];
+  const ladder = () => {
+    if (!scene || !steps.length) return;
+    const r = scene.getBoundingClientRect();
+    const span = Math.max(1, r.height - innerHeight);
+    const p = Math.max(0, Math.min(1, -r.top / span));
+    const i = Math.min(steps.length - 1, Math.floor(p * steps.length * .999));
+    steps.forEach((s, k) => s.classList.toggle("on", k <= i));
+    orb.style.setProperty("--o", (.06 + (i / (steps.length - 1)) * .94).toFixed(3));
+  };
+  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- 5. A playable Dockit harbour ---------- */
+  const H = $("harbour");
+  if (H) {
+    const MAP = ["AAABB", "ADBBC", "DDDCC", "DDDEE", "EEEEE"];
+    const COL = { A: "#f3a6b8", B: "#86d9c4", C: "#9cc8f5", D: "#ffd36b", E: "#c7b2f2" };
+    const NAME = { A: "pink", B: "mint", C: "blue", D: "yellow", E: "lilac" };
+    const SOL = [0, 2, 4, 1, 3];
+    const st = Array.from({ length: 25 }, () => 0); // 0 empty, 1 X, 2 boat
+    const status = $("dk-status"), rules = $("dk-rules");
+    const cells = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "cell"; 
+      const g = MAP[r][c]; b.style.setProperty("--c", COL[g]);
+      if (r === 0 || MAP[r - 1][c] !== g) b.classList.add("wt"); if (r === 4 || MAP[r + 1][c] !== g) b.classList.add("wb");
+      if (c === 0 || MAP[r][c - 1] !== g) b.classList.add("wl"); if (c === 4 || MAP[r][c + 1] !== g) b.classList.add("wr");
+      b.dataset.i = r * 5 + c; b.tabIndex = r === 0 && c === 0 ? 0 : -1;
+      b.addEventListener("click", () => { st[r * 5 + c] = (st[r * 5 + c] + 1) % 3; paint(); });
+      b.addEventListener("keydown", e => {
+        const m = { ArrowUp: -5, ArrowDown: 5, ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (m == null) return;
+        e.preventDefault(); const j = r * 5 + c + m; if (j < 0 || j > 24 || (Math.abs(m) === 1 && Math.floor(j / 5) !== r)) return;
+        cells[r * 5 + c].tabIndex = -1; cells[j].tabIndex = 0; cells[j].focus();
+      });
+      cells.push(b); H.append(b);
+    }
+    const paint = () => {
+      const boats = []; st.forEach((v, i) => v === 2 && boats.push([Math.floor(i / 5), i % 5]));
+      const clash = new Set();
+      let colorOk = true, lineOk = true, touchOk = true;
+      const by = (f) => { const m = {}; boats.forEach(b => { const k = f(b); (m[k] = m[k] || []).push(b); }); return m; };
+      Object.values(by(b => MAP[b[0]][b[1]])).forEach(l => { if (l.length > 1) { colorOk = false; l.forEach(b => clash.add(b[0] * 5 + b[1])); } });
+      Object.values(by(b => "r" + b[0])).concat(Object.values(by(b => "c" + b[1]))).forEach(l => { if (l.length > 1) { lineOk = false; l.forEach(b => clash.add(b[0] * 5 + b[1])); } });
+      boats.forEach(a => boats.forEach(b => { if (a !== b && Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1) { touchOk = false; clash.add(a[0] * 5 + a[1]); } }));
+      const full = boats.length === 5;
+      const mark = (k, ok) => { const li = rules.querySelector(`[data-r="${k}"]`); li.classList.toggle("ok", ok && full); li.classList.toggle("bad", !ok); };
+      mark("color", colorOk); mark("line", lineOk); mark("touch", touchOk);
+      cells.forEach((b, i) => {
+        b.classList.toggle("x", st[i] === 1); b.classList.toggle("b", st[i] === 2); b.classList.toggle("clash", clash.has(i));
+        const r = Math.floor(i / 5), c = i % 5;
+        b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}, ${NAME[MAP[r][c]]} pool, ${["empty", "marked X", "boat"][st[i]]}`);
+      });
+      const won = full && colorOk && lineOk && touchOk;
+      H.classList.toggle("won", won);
+      status.textContent = won ? "Docked! That's Dockit. 500 more harbours in the app." :
+        clash.size ? "Two boats break a rule. Look for the outlined squares." :
+        `${5 - boats.length} boat${5 - boats.length === 1 ? "" : "s"} to dock.`;
+    };
+    $("dk-hint").addEventListener("click", () => {
+      // Fix one mistake first, otherwise dock the next correct boat.
+      const wrong = st.findIndex((v, i) => v === 2 && SOL[Math.floor(i / 5)] !== i % 5);
+      if (wrong >= 0) { st[wrong] = 1; paint(); status.textContent = "That boat couldn't stay there, so it's now an X."; return; }
+      const r = SOL.findIndex((c, r) => st[r * 5 + c] !== 2);
+      if (r < 0) return;
+      st[r * 5 + SOL[r]] = 2;
+      for (let c = 0; c < 5; c++) if (c !== SOL[r] && st[r * 5 + c] === 0) st[r * 5 + c] = 1;
+      paint();
+    });
+    $("dk-reset").addEventListener("click", () => { st.fill(0); paint(); });
+    paint();
+  }
+
+  /* ---------- 6. Copy the email address ---------- */
+  const cp = $("copy-email");
+  if (cp) cp.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = "Copied"; $("live").textContent = "Email address copied."; }
+    catch (e) { location.href = "mailto:" + cp.dataset.copy; }
+    setTimeout(() => { cp.textContent = "Copy"; }, 2000);
+  });
+})();

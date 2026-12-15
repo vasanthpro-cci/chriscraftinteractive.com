@@ -6,7 +6,84 @@
 
   /* ---------- 1. Grow field: steer the orb, absorb what's smaller, avoid what's bigger ---------- */
   const cv = $("grow");
-  if (cv) {
+  /* ---------- 1b. Spark constellation (home): tiny sparks drift, then gather into our logo spark where you point ---------- */
+  if (cv && cv.dataset.mode === "spark") {
+    const ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, ps = [], ptr = null, last = 0, raf = 0, vis = true, cx = 0, cy = 0, k = 0, R = 100;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // a point on the logo spark: four curved arms; most on the outline, some inside
+    const q = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b;
+    const C = .07, ARMS = [[0, -1, C, -C, 1, 0], [1, 0, C, C, 0, 1], [0, 1, -C, C, -1, 0], [-1, 0, -C, -C, 0, -1]];
+    const shapePt = () => {
+      const [x0, y0, x1, y1, x2, y2] = ARMS[(Math.random() * 4) | 0], t = Math.random();
+      const sc = Math.random() < .62 ? 1 : Math.sqrt(Math.random()) * .92;
+      return [q(x0, x1, x2, t) * sc, q(y0, y1, y2, t) * sc];
+    };
+    const home = () => W >= 760 ? [W * .76, H * .48] : [W * .5, H * .84];
+    const size = () => {
+      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = Math.min(W, H) * (W >= 760 ? .3 : .17);
+      const n = Math.round(Math.min(260, Math.max(110, W * H / 4200)));
+      ps = Array.from({ length: n }, (_, i) => {
+        const [sx, sy] = shapePt();
+        return { x: rnd(0, W), y: rnd(0, H), vx: rnd(-.18, .18), vy: rnd(-.14, .14), sx, sy, r: rnd(1.4, 3.6) * (Math.random() < .08 ? 1.8 : 1),
+          ember: Math.random() < .55, a: rnd(0, 6.28), tw: rnd(.6, 1.6), joins: i % 5 !== 0 };
+      });
+      [cx, cy] = home();
+    };
+    const star = (x, y, r) => { const c = r * .18; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + c, y - c, x + r, y);
+      ctx.quadraticCurveTo(x + c, y + c, x, y + r); ctx.quadraticCurveTo(x - c, y + c, x - r, y); ctx.quadraticCurveTo(x - c, y - c, x, y - r); };
+    const frame = now => {
+      raf = 0; if (!vis) return;
+      ctx.clearRect(0, 0, W, H);
+      const live = ptr && now - last < 3500;
+      // gather: follows the pointer; idle, it forms on the right every few seconds, then lets go
+      let goal;
+      if (reduce) goal = 1;
+      else if (live) goal = 1;
+      else { const ph = (now / 1000) % 11; goal = ph > 2 && ph < 7.5 ? 1 : 0; }
+      k += (goal - k) * (reduce ? 1 : .035);
+      const [hx, hy] = live ? [ptr.x, ptr.y] : home();
+      cx += (hx - cx) * (reduce ? 1 : .08); cy += (hy - cy) * (reduce ? 1 : .08);
+      const rot = reduce ? 0 : Math.sin(now / 3000) * .06;
+      const cs = Math.cos(rot), sn = Math.sin(rot);
+      for (const p of ps) {
+        if (!reduce) { p.x += p.vx; p.y += p.vy; p.a += .02 * p.tw; }
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+        if (p.joins) {
+          const tx = cx + (p.sx * cs - p.sy * sn) * R, ty = cy + (p.sx * sn + p.sy * cs) * R;
+          const pull = reduce ? k : k * .09;
+          p.x += (tx - p.x) * pull; p.y += (ty - p.y) * pull;
+        }
+      }
+      // faint lines between close sparks, stronger once they have gathered
+      const L = W >= 760 ? 34 : 26;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < ps.length; i++) { const a = ps[i]; if (!a.joins) continue;
+        for (let j = i + 1; j < ps.length; j++) { const b = ps[j]; const dx = a.x - b.x, dy = a.y - b.y;
+          if (dx > L || dx < -L || dy > L || dy < -L) continue; const d = Math.hypot(dx, dy); if (d > L) continue;
+          ctx.strokeStyle = `rgba(255,120,70,${(.05 + .22 * k) * (1 - d / L)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      // soft glow at the heart of the spark
+      if (k > .05) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .55);
+        g.addColorStop(0, `rgba(255,95,38,${.22 * k})`); g.addColorStop(1, "rgba(255,95,38,0)"); ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
+      for (const p of ps) {
+        const tw = .55 + .45 * Math.sin(p.a);
+        ctx.fillStyle = p.ember ? `rgba(255,110,55,${.55 + .45 * tw})` : `rgba(241,237,230,${.35 + .45 * tw})`;
+        ctx.beginPath(); star(p.x, p.y, p.r * (.8 + .3 * tw)); ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const move = e => { const r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; last = performance.now(); if (reduce) go(); };
+    const hero = cv.parentElement;
+    hero.addEventListener("pointermove", move); hero.addEventListener("pointerdown", move);
+    hero.addEventListener("pointerleave", () => { ptr = null; });
+    new ResizeObserver(() => { size(); go(); }).observe(cv);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) go(); }).observe(cv);
+    size(); go();
+  }
+  if (cv && !cv.dataset.mode) {
     const ctx = cv.getContext("2d");
     // On the studio home page (data-mode="studio") the player is our Spark and the pieces mix ScaleUp cubes with Dockit boats.
     const STUDIO = cv.dataset.mode === "studio";

@@ -387,3 +387,5 @@ body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
   .lightup .w { color: inherit; transition: none; }
   .ladder-orb, .harbour .cell.b::after, .harbour.won .cell.b::after { transition: none; animation: none; }
 }
+/* Home hero: spark constellation (no custom cursor) */
+.grow-field[data-mode="spark"] { cursor: auto; }

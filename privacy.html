@@ -4,249 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · ChrisCraft Interactive</title>
-<meta name="description" content="Privacy policy for ChrisCraft Interactive and the game ScaleUp: Cosmic Growth: what data is collected, how ads work and how to contact us.">
+<meta name="description" content="How ChrisCraft Interactive&#x27;s games, ScaleUp: Cosmic Growth and Dockit!, handle your information: what is collected, by whom, why, how long it is kept and your rights.">
 <link rel="canonical" href="https://chriscraftinteractive.com/privacy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070912">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/jpeg" href="/assets/icon.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow+Condensed:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: a quiet dark studio site; the ScaleUp page switches into the game's own purple, yellow and teal world. */
-:root {
-  --void: #070912;
-  --deep: #0e1222;
-  --line: #232a44;
-  --ice: #e8ecf7;
-  --mist: #9aa3bf;
-  --flare: #ffb547;
-  --flare-ink: #1a1203;
-  --display: "Anybody", "Arial Narrow", system-ui, sans-serif;
-  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --game: "Barlow Condensed", "Arial Narrow", sans-serif;
-  /* ScaleUp brand */
-  --su-bg: #1b1150;
-  --su-deep: #120a3a;
-  --su-card: #251a66;
-  --su-line: #3a2d8a;
-  --su-yellow: #ffcf2e;
-  --su-teal: #3fe0c8;
-  --su-pink: #ff8fc8;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--void); color: var(--ice); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-a { color: var(--flare); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--flare); outline-offset: 3px; border-radius: 4px; }
-img, video, canvas { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.02; text-wrap: balance; margin: 0; }
-.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--mist); }
-[hidden] { display: none !important; }
-
-/* Header */
-header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--void) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ice); }
-.brand-mark { width: 26px; height: 26px; }
-.brand-name { font-family: var(--display); font-weight: 800; font-stretch: 120%; font-size: 17px; letter-spacing: .02em; }
-.brand-name span { font-weight: 400; font-stretch: 100%; color: var(--mist); }
-nav.links { display: flex; gap: 22px; flex-wrap: wrap; }
-nav.links a { color: var(--mist); text-decoration: none; font-weight: 500; font-size: 15px; }
-nav.links a:hover, nav.links a[aria-current="page"] { color: var(--ice); }
-
-/* Studio home */
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-#cosmos { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero .wrap { position: relative; padding: 120px 0 104px; }
-.hero h1 { font-size: clamp(48px, 8.4vw, 112px); font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; }
-.hero h1 .wide { display: block; font-stretch: 150%; font-weight: 800; color: var(--flare); font-size: .72em; letter-spacing: .01em; }
-.hero p.lede { max-width: 40ch; color: var(--mist); font-size: 20px; margin: 24px 0 0; }
-section.block { padding: 88px 0; border-bottom: 1px solid var(--line); }
-.label { margin-bottom: 24px; }
-.label .mono { color: var(--flare); }
-h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 800; font-stretch: 80%; }
-.game-card { display: grid; grid-template-columns: 1.2fr 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ice); background: var(--deep); transition: transform .25s, border-color .25s; }
-.game-card:hover { transform: translateY(-3px); border-color: var(--su-teal); }
-.game-card img { width: 100%; height: 100%; object-fit: cover; }
-.game-card .info { padding: 32px; display: grid; gap: 14px; align-content: center; }
-.game-card .row { display: flex; align-items: center; gap: 14px; }
-.game-card .row img { width: 64px; height: 64px; border-radius: 14px; }
-.game-card h3 { font-family: var(--game); font-weight: 800; font-size: 34px; text-transform: uppercase; letter-spacing: .01em; }
-.game-card p { margin: 0; color: var(--mist); }
-.more { font-weight: 600; color: var(--su-teal); }
-.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font: 500 13px var(--mono); justify-self: start; }
-.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--flare); box-shadow: 0 0 10px var(--flare); }
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
-.about p { color: var(--mist); max-width: 52ch; margin: 0; font-size: 18px; }
-.contact-card { border: 1px solid var(--line); background: var(--deep); border-radius: 14px; padding: 28px; display: grid; gap: 14px; align-content: start; }
-.contact-card .addr { font-family: var(--mono); font-size: 18px; color: var(--ice); word-break: break-all; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font: 600 16px var(--body); text-decoration: none; border: 1px solid var(--line); color: var(--ice); background: var(--deep); cursor: pointer; justify-self: start; }
-.btn:hover { filter: brightness(1.1); }
-
-/* ScaleUp page */
-#scaleup-view { background: var(--su-bg); position: relative; overflow: hidden; }
-#scaleup-view::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.035) 0 6deg, transparent 6deg 12deg); }
-.su { position: relative; }
-.su-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
-.su-logo { width: 120px; height: auto;filter: drop-shadow(0 10px 30px rgba(255,143,200,.35)); }
-.su-title { font-family: var(--game); font-weight: 900; text-transform: uppercase; line-height: .88; font-size: clamp(64px, 11vw, 132px); margin-top: 18px; letter-spacing: .005em; }
-.su-title span { color: var(--su-yellow); }
-.su-sub { font-family: var(--game); font-weight: 800; letter-spacing: .32em; text-transform: uppercase; color: var(--su-teal); font-size: clamp(18px, 2.4vw, 26px); margin-top: 8px; }
-.su-hero p { font-size: 19px; color: #d8d3f5; max-width: 44ch; margin: 22px 0 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { font: 700 14px var(--body); padding: 7px 14px; border-radius: 999px; color: #1b1150; }
-.chip.y { background: var(--su-yellow); } .chip.t { background: var(--su-teal); } .chip.p { background: var(--su-pink); }
-.play { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 14px 24px 14px 18px; border-radius: 14px; background: #000; color: #fff; text-decoration: none; border: 1px solid #555; }
-.play small { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
-.play b { display: block; font-size: 20px; line-height: 1.1; }
-.play:hover { border-color: var(--su-yellow); }
-.soon { display: block; margin-top: 10px; font-size: 14px; color: #b9b2e6; }
-.phone { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 16; border-radius: 34px; padding: 10px; background: #0b0726; border: 2px solid var(--su-line); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 6px rgba(63,224,200,.08); }
-.phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; background: #000; }
-.su-section { padding: 64px 0; border-top: 1px solid var(--su-line); }
-.su-h { font-family: var(--game); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 6vw, 64px); line-height: .95; }
-.su-h span { color: var(--su-yellow); }
-.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px); gap: 18px; overflow-x: auto; padding: 28px 2px 18px; scroll-snap-type: x mandatory; scrollbar-color: var(--su-line) transparent; }
-.gallery img { width: 100%; height: auto; border-radius: 18px; scroll-snap-align: start; border: 1px solid var(--su-line); cursor: zoom-in; }
-.gallery button { all: unset; cursor: zoom-in; border-radius: 18px; }
-.gallery button:focus-visible { outline: 2px solid var(--su-yellow); outline-offset: 3px; }
-.hint { font-size: 14px; color: #b9b2e6; }
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-.feat { background: var(--su-card); border: 1px solid var(--su-line); border-radius: 18px; padding: 24px; display: grid; gap: 6px; align-content: start; }
-.feat b { font-family: var(--game); font-weight: 900; font-size: 48px; line-height: 1; color: var(--su-yellow); font-variant-numeric: tabular-nums; }
-.feat:nth-child(3n+2) b { color: var(--su-teal); }
-.feat:nth-child(3n) b { color: var(--su-pink); }
-.feat h3 { font-family: var(--game); font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: .01em; }
-.feat p { margin: 0; color: #cfc9f0; font-size: 16px; }
-.banner { border-radius: 22px; overflow: hidden; border: 1px solid var(--su-line); position: relative; }
-.banner img { width: 100%; height: auto; }
-.cta-end { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
-.cta-end p { margin: 0; font-size: 18px; color: #d8d3f5; max-width: 50ch; }
-
-/* Lightbox */
-.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8,4,24,.92); display: grid; place-items: center; padding: 24px; }
-.lightbox img { max-height: 90vh; width: auto; border-radius: 18px; }
-.lightbox button { position: absolute; top: 16px; right: 16px; background: var(--su-card); color: #fff; border: 1px solid var(--su-line); border-radius: 999px; width: 44px; height: 44px; font-size: 22px; cursor: pointer; }
-
-/* Privacy */
-.legal { padding: 72px 0 96px; }
-.legal .doc { max-width: 70ch; }
-.legal h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 900; font-stretch: 62%; text-transform: uppercase; }
-.legal h2 { font-size: 26px; font-stretch: 110%; font-weight: 700; margin: 40px 0 10px; }
-.legal p, .legal li { color: #c3c9dc; }
-.legal li { margin-bottom: 8px; }
-.legal .meta { margin: 14px 0 32px; }
-.legal table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
-.legal th, .legal td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.legal th { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--mist); text-transform: uppercase; letter-spacing: .06em; }
-.table-scroll { overflow-x: auto; }
-
-footer { padding: 40px 0 56px; border-top: 1px solid var(--line); }
-footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--mist); font-size: 14px; }
-footer a { color: var(--mist); }
-
-@media (max-width: 860px) {
-  .game-card, .about, .su-hero { grid-template-columns: 1fr; }
-  .features { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  nav.links { gap: 14px; }
-  nav.links a { font-size: 14px; }
-  .brand-name span { display: none; }
-  .features { grid-template-columns: 1fr; }
-  .game-card .info { padding: 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .game-card { transition: none; }
-}
-</style>
+<link rel="apple-touch-icon" href="/assets/icon.jpg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="preload" href="/assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChrisCraft Interactive">
+<meta property="og:title" content="Privacy policy · ChrisCraft Interactive">
+<meta property="og:description" content="How ChrisCraft Interactive&#x27;s games, ScaleUp: Cosmic Growth and Dockit!, handle your information: what is collected, by whom, why, how long it is kept and your rights.">
+<meta property="og:url" content="https://chriscraftinteractive.com/privacy">
+<meta property="og:image" content="https://chriscraftinteractive.com/assets/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy policy · ChrisCraft Interactive">
+<meta name="twitter:description" content="How ChrisCraft Interactive&#x27;s games, ScaleUp: Cosmic Growth and Dockit!, handle your information: what is collected, by whom, why, how long it is kept and your rights.">
+<meta name="twitter:image" content="https://chriscraftinteractive.com/assets/feature.jpg">
+<link rel="me" href="https://www.instagram.com/scaleup.cg/">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="ChrisCraft Interactive home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="5" fill="#ffb547"/>
-        <circle cx="16" cy="16" r="10" fill="none" stroke="#ffb547" stroke-opacity=".55" stroke-width="1.5"/>
-        <circle cx="16" cy="16" r="15" fill="none" stroke="#e8ecf7" stroke-opacity=".3" stroke-width="1.2"/>
-      </svg>
-      <span class="brand-name">CHRISCRAFT <span>Interactive</span></span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="/#games">Games</a>
-      <a href="/scaleup">ScaleUp</a>
-      <a href="/#contact">Contact</a>
-    </nav>
+    <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="#ffb547"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffb547" stroke-opacity=".55" stroke-width="1.5"/><circle cx="16" cy="16" r="15" fill="none" stroke="#eef1f9" stroke-opacity=".3" stroke-width="1.2"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
+    <nav class="links" aria-label="Main"><a href="/#games">Games</a><a href="/scaleup">ScaleUp</a><a href="/dockit">Dockit</a><a href="/support">Support</a></nav>
   </div>
 </header>
-<main id="privacy-view" class="legal">
-  <div class="wrap">
-    <article class="doc" aria-labelledby="privacy-title">
-      <h1 id="privacy-title">Privacy policy</h1>
-      <p class="mono meta">ChrisCraft Interactive · Effective 4 December 2026</p>
+<main id="main" class="legal">
+  <div class="wrap grid">
+    <nav class="toc" aria-labelledby="toc-title"><details open><summary><h2 id="toc-title">On this page</h2></summary>
+      <ol>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#games">Our games</a></li>
+        <li><a href="#collect">What is collected</a></li>
+        <li><a href="#why">Why, and our legal bases</a></li>
+        <li><a href="#ads">Ads and your choices</a></li>
+        <li><a href="#share">Who receives data</a></li>
+        <li><a href="#transfers">International transfers</a></li>
+        <li><a href="#keep">How long it is kept</a></li>
+        <li><a href="#rights">Your rights</a></li>
+        <li><a href="#us">US state privacy rights</a></li>
+        <li><a href="#india">India (DPDP Act)</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#website">This website</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact and complaints</a></li>
+      </ol>
+    </details></nav>
+    <article class="doc">
+      <h1>Privacy policy</h1>
+      <p class="meta">Effective 15 December 2026. Applies to ScaleUp: Cosmic Growth and Dockit! (listed as "Dockit: Harbour Logic Puzzle" on Google Play and "Dockit! Harbour Puzzle" on the App Store) on Android, iPhone and iPad, and to this website.</p>
 
-      <p>This policy explains what information is handled when you play games published by ChrisCraft Interactive on Google Play and the Apple App Store, including <strong>ScaleUp: Cosmic Growth</strong>. ChrisCraft Interactive is the trading name of an individual developer based in India.</p>
+      <section class="summary" aria-labelledby="short">
+        <h2 id="short">The short version</h2>
+        <ul>
+          <li>You don't need an account in any of our games. Your progress and settings are saved on your device, not on our servers.</li>
+          <li>Both games show ads from Google AdMob, which collects some device data. ScaleUp also uses Google analytics, Apple and Google game services and, on Android, Meta ad measurement. Dockit uses nothing but AdMob. The table below lists exactly what.</li>
+          <li>We never see your payment details, and we don't sell your information for money.</li>
+          <li>You can turn off personalised ads, reset your advertising ID, delete your game data and ask us to delete anything we hold. <a href="/data-deletion">Here's how</a>.</li>
+        </ul>
+      </section>
 
-      <h2>What we collect</h2>
-      <p>We do not ask you to create an account with us, and we do not collect your name, phone number or contacts. Your game progress and settings are stored on your device.</p>
-      <p>The game uses services from Google and Meta that collect some information to work. Each company handles this information under its own privacy policy.</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Service</th><th>What it uses</th><th>Why</th></tr></thead>
-          <tbody>
-            <tr><td>Google AdMob</td><td>Advertising ID, device and app information, IP address (used for approximate location), ad interactions</td><td>Showing ads, measuring them, and preventing fraud</td></tr>
-            <tr><td>Google Play Games Services</td><td>Your Play Games profile (player ID, gamer name, avatar), achievements</td><td>Sign-in and achievements</td></tr>
-            <tr><td>Meta (Facebook) SDK, Android only</td><td>Advertising ID, device and app information, IP address, app installs, app opens and in-app purchase events. No Facebook login, and we do not send your name or contacts.</td><td>Measuring how many people install and play the game after seeing our ads on Instagram and Facebook, and showing those ads to people likely to enjoy the game</td></tr>
-            <tr><td>Google Play Billing / Apple App Store</td><td>Purchase and order details. Google or Apple processes your payment; we never see your card or bank details.</td><td>In-app purchases such as Fusion Orbs</td></tr>
-          </tbody>
-        </table>
+      <h2 id="who">Who we are</h2>
+      <p>ChrisCraft Interactive is the trading name of an independent game developer based in India. It is not a registered company. In this policy, "we" and "us" mean that developer, who decides how your information is used (the "controller" under the GDPR and the "Data Fiduciary" under India's DPDP Act).</p>
+      <p>Contact us about privacy at <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a>.</p>
+
+      <h2 id="games">Our games</h2>
+      <h3 id="scaleup">ScaleUp: Cosmic Growth</h3>
+      <p>An arcade game for Android, iPhone and iPad, with ads, optional in-app purchases, achievements and gameplay analytics. Every row in the table below applies to ScaleUp unless it says otherwise.</p>
+      <h3 id="dockit">Dockit!</h3>
+      <p>A logic puzzle for Android phones and tablets, iPhone and iPad. Dockit keeps things simple:</p>
+      <ul>
+        <li>no account, no sign-in, no in-app purchases and no analytics of our own;</li>
+        <li>no permissions: it doesn't ask for notifications, location, camera, contacts or photos;</li>
+        <li>your levels, stars, shells, boats and settings are saved only on your device (in the app's own storage) and never sent to us;</li>
+        <li>the only outside service is <strong>Google AdMob</strong>, which shows a banner advert while you play a level and optional reward adverts for tips and undos, together with Google's consent message where the law requires it and, on iPhone and iPad, Apple's "Allow tracking" prompt;</li>
+        <li>the levels themselves play offline; adverts need a connection.</li>
+      </ul>
+
+      <h2 id="collect">What is collected</h2>
+      <p>We don't ask for your name, email, phone number, contacts, photos or precise location. ScaleUp asks for one optional permission: notifications (for reminders that are created on your phone). Dockit asks for none.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="What is collected, by service">
+      <table>
+        <caption>Information handled when you play, by service and game</caption>
+        <thead><tr><th scope="col">Service</th><th scope="col">What it collects</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your device (on-device storage)<br><small>Both games · Android and iOS</small></th><td data-label="What it collects">ScaleUp: game progress, vehicles, rewards, settings, the pilot name you choose and which purchases you own. Dockit: levels finished, stars, shells, boats, postcards, daily-puzzle streak and settings. This stays on your device; we never receive it.</td><td data-label="Why">To run the game and save your progress</td></tr>
+          <tr><th scope="row">Google Firebase Analytics<br><small>ScaleUp · Android</small></th><td data-label="What it collects">A random app-instance ID; gameplay events such as levels started and finished, rewards collected, the store being opened and purchase buttons tapped; your highest level and rebirth count; device model, operating system, language, app version; country and region worked out from your IP address.</td><td data-label="Why">To understand how the game is played, balance levels and fix problems</td></tr>
+          <tr><th scope="row">Google AdMob and Google's consent tool<br><small>Both games · Android and iOS</small></th><td data-label="What it collects">Advertising ID (on iPhone and iPad, only if you allow tracking), IP address and the approximate location worked out from it, device and app information, ad views and taps, crash and performance data from the ads code, and your consent choices.</td><td data-label="Why">To show ads that keep the game free, limit how often you see them, measure them and prevent fraud</td></tr>
+          <tr><th scope="row">Meta (Facebook) SDK app events<br><small>ScaleUp · Android only</small></th><td data-label="What it collects">Advertising ID, device and app information, IP address, the fact that the game was installed and opened, and purchase events (product, price and currency). No Facebook login; we don't send your name or contacts.</td><td data-label="Why">To measure our ads on Instagram and Facebook and show them to people likely to enjoy the game</td></tr>
+          <tr><th scope="row">Google Play Install Referrer<br><small>ScaleUp · Android</small></th><td data-label="What it collects">Which store page, link or ad led to the install.</td><td data-label="Why">To measure our own marketing</td></tr>
+          <tr><th scope="row">Google Play Games Services / Apple Game Center<br><small>ScaleUp</small></th><td data-label="What it collects">Your Play Games or Game Center player ID, gamer name, avatar and achievements.</td><td data-label="Why">To unlock achievements</td></tr>
+          <tr><th scope="row">Google Play Billing / Apple App Store<br><small>ScaleUp (Dockit has no purchases)</small></th><td data-label="What it collects">Order number, product, date and country of each purchase. Google or Apple takes the payment; we never see your card or bank details.</td><td data-label="Why">To deliver and restore purchases, handle refunds and keep the accounting records the law requires</td></tr>
+          <tr><th scope="row">Connection and update checks<br><small>ScaleUp</small></th><td data-label="What it collects">The game checks it is online by contacting Google and this website, and asks Google Play whether a newer version exists. These requests reveal your IP address to Google and to our web host.</td><td data-label="Why">The game needs a connection and the latest version to work</td></tr>
+          <tr><th scope="row">Email to us<br><small>Both games</small></th><td data-label="What it collects">Your email address, what you write and anything you attach, such as an order number or a screenshot. If you ask to join a test version (beta), the Google or Apple account email you give us, which we add to the tester list in Google Play Console or Apple TestFlight.</td><td data-label="Why">To answer you and to give you access to a beta</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Each of these companies also handles the data under its own policy: <a href="https://policies.google.com/privacy" rel="noopener">Google</a> (and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from apps</a>), <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> and <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta</a>. We choose partners who commit to protecting the data at least as well as this policy describes.</p>
+
+      <h2 id="why">Why we use it, and our legal bases</h2>
+      <p>If you are in the European Economic Area, the UK or Switzerland, the law asks us to name a legal basis for each use.</p>
+      <ul>
+        <li><strong>To provide the games and your purchases</strong> (saving progress, delivering and restoring items, achievements, betas, support): performance of our contract with you.</li>
+        <li><strong>Personalised ads, and tracking on iPhone</strong>: your consent, which you give or refuse in the consent message and the iPhone tracking prompt. You can change it at any time.</li>
+        <li><strong>Non-personalised ads, analytics, ad measurement, fraud prevention and security</strong>: our legitimate interest in keeping the game free, working and improving, and in knowing which of our ads work. Where the law requires consent for these, we ask for it. You can object at any time (see <a href="#rights">your rights</a>).</li>
+        <li><strong>Keeping purchase and tax records</strong>: our legal obligations.</li>
+      </ul>
+      <p>We don't use your information to make decisions about you that have legal or similarly significant effects, and we don't profile you beyond the ad personalisation described here.</p>
+
+      <h2 id="ads">Ads and your choices</h2>
+      <ul>
+        <li><strong>Consent message.</strong> In the EEA, the UK, Switzerland and other places where the law requires it, the game shows Google's consent message before any personalised ads. If you say no, you still see ads, but they aren't based on your interests. In Dockit you can change your choice any time in Settings → Privacy choices.</li>
+        <li><strong>iPhone and iPad.</strong> The game asks for permission to track. If you choose "Ask App Not to Track", your advertising ID isn't shared. You can change this in Settings → Privacy &amp; Security → Tracking.</li>
+        <li><strong>Android.</strong> You can reset or delete your advertising ID in Settings → Google → Ads (or Settings → Privacy → Ads). Deleting it stops Google and Meta from using it.</li>
+        <li><strong>Meta (ScaleUp on Android).</strong> If you have a Facebook or Instagram account, you can manage how Meta uses activity from apps in Accounts Center → Your information and permissions → Your activity off Meta technologies.</li>
+        <li><strong>Ad content.</strong> We block sensitive ad categories, and limit ads to content suitable for each game's age rating.</li>
+      </ul>
+
+      <h2 id="share">Who receives data</h2>
+      <p>Only the service providers in the table above, which process data to run the games, show and measure ads and handle payments: Google LLC and Google Ireland Limited, Apple Inc., and Meta Platforms, Inc. and Meta Platforms Ireland Limited. We may also disclose information if the law requires it, to protect players or the game from fraud or abuse, or to someone who takes over the game, who must keep to this policy.</p>
+      <p>We don't sell personal information for money. Some laws, such as California's, describe letting advertising partners collect device identifiers for targeted ads as "selling" or "sharing"; see <a href="#us">US state privacy rights</a> for how to opt out.</p>
+
+      <h2 id="transfers">International transfers</h2>
+      <p>We are based in India and our providers process data in the United States, Europe and other countries. Google and Meta take part in the EU-US, UK-US and Swiss-US Data Privacy Frameworks and also use the European Commission's standard contractual clauses for transfers from the EEA, UK and Switzerland.</p>
+
+      <h2 id="keep">How long it is kept</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Retention periods">
+      <table>
+        <thead><tr><th scope="col">Information</th><th scope="col">How long</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Game data on your device</th><td data-label="How long">Until you delete it in the game (ScaleUp: Settings → Your data → Delete all my data; Dockit: Settings → Reset progress) or uninstall the game</td></tr>
+          <tr><th scope="row">Analytics events (ScaleUp)</th><td data-label="How long">No more than 14 months, then deleted automatically</td></tr>
+          <tr><th scope="row">Ad and ad-measurement data</th><td data-label="How long">As set out in Google's (and, for ScaleUp, Meta's) policies; you can cut the link to you at any time by resetting or deleting your advertising ID</td></tr>
+          <tr><th scope="row">Purchase records (ScaleUp)</th><td data-label="How long">As long as tax and accounting law requires, generally up to 8 years</td></tr>
+          <tr><th scope="row">Support emails</th><td data-label="How long">Up to 2 years after your question is resolved, unless needed for a legal claim</td></tr>
+        </tbody>
+      </table>
       </div>
 
-      <h2>How we use it</h2>
+      <h2 id="rights">Your rights</h2>
+      <p>Wherever you live, you can ask us to:</p>
       <ul>
-        <li>To run the game, save your progress and unlock achievements.</li>
-        <li>To deliver purchases and handle refunds or support requests.</li>
-        <li>To show ads that help keep the game free.</li>
-        <li>To measure our own ads for the game on Instagram, Facebook and YouTube.</li>
-        <li>To fix crashes and improve the game.</li>
+        <li>tell you what information we hold about you and give you a copy;</li>
+        <li>correct it, or delete it;</li>
+        <li>stop or limit how we use it, or object to a use based on legitimate interests;</li>
+        <li>withdraw consent you gave (this doesn't affect anything done before);</li>
+        <li>receive it in a portable format, where that applies.</li>
       </ul>
-      <p>We do not sell your personal information.</p>
+      <p>Email <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a> with the subject "Privacy request". Because we don't know who you are, we may ask for details that help us find your data, such as which game you play, your order number or your pilot name. We reply within one month (we may extend this where the law allows and will tell you why). Requests are free.</p>
+      <p>To delete everything quickly, follow the steps on <a href="/data-deletion">Delete your data</a>.</p>
+      <p>If you are in the EEA, the UK or Switzerland, you can also complain to your data protection authority, for example the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ICO</a> in the UK. We'd appreciate the chance to fix things first.</p>
 
-      <h2>Ads and your choices</h2>
-      <p>Ads may be personalised using your advertising ID. You can reset or delete it, or opt out of personalised ads, in your Android settings under Google → Ads. Where the law requires it, the game will ask for your consent before showing personalised ads. The same Android setting limits what Meta can use for ad measurement. If you have a Facebook or Instagram account, you can also manage how Meta uses app activity in your Meta Accounts Centre under Your information and permissions → Your activity off Meta technologies.</p>
+      <h2 id="us">US state privacy rights</h2>
+      <p>If you live in California, Colorado, Connecticut, Virginia, Texas or another US state with a privacy law, you have the rights to know, access, correct and delete your personal information, and to opt out of targeted advertising and the "sale" or "sharing" of personal information. In the last 12 months our games have disclosed these categories to advertising partners for targeted advertising: identifiers (advertising ID, IP address), internet or app activity (ad and app events) and approximate location (both games, to Google), and, for ScaleUp only, commercial information (purchase events, to Meta). We don't collect sensitive personal information.</p>
+      <p><strong>To opt out:</strong> on Android, delete your advertising ID in Settings → Google → Ads; on iPhone, choose "Ask App Not to Track". You can also email us and we'll confirm what else we can do. We won't treat you differently for using your rights. You can use an authorised agent; we may ask them to show your permission.</p>
 
-      <h2>Children</h2>
-      <p>Our games are not directed at children under 13. If you believe a child has given us personal information, email us and we will delete it.</p>
+      <h2 id="india">India (DPDP Act, 2023)</h2>
+      <p>If you are in India, you have the right to a summary of the personal data we process and the people it's shared with, to correct, complete, update or erase it, to withdraw consent as easily as you gave it, to have your grievance answered and to nominate someone to exercise your rights if you die or can't. Send grievances to <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a>, subject "Grievance". If you aren't satisfied with our answer, you can complain to the Data Protection Board of India.</p>
 
-      <h2>How long we keep it</h2>
-      <p>Information on your phone stays until you uninstall the game. Emails you send us are kept only as long as needed to answer you and keep basic records.</p>
+      <h2 id="children">Children</h2>
+      <p>Our games are general-audience games and are not directed at children under 13. Dockit's content is suitable for all ages (rated 4+ on the App Store), but it shows adverts and is made for teens and adults, so we don't market it to children. We don't knowingly collect personal information from children under 13 (or the minimum age where you live, such as 16 in some EU countries, or 18 in India, where a parent's consent is needed). If you are under that age, please play only with a parent's or guardian's permission. If you believe a child has given us personal information, email us and we'll delete it, and we'll treat any request about a child's data as a priority.</p>
 
-      <h2>Your rights</h2>
-      <p>You can ask us to access, correct or delete personal information we hold about you, or withdraw consent you have given. Email us and we will reply within 30 days. For information held by Google, use your Google Account settings; for information held by Meta, use your Meta Accounts Centre.</p>
+      <h2 id="security">Security</h2>
+      <p>Data sent between our games and Google, Apple or Meta is encrypted in transit. We hold very little ourselves, and we protect our accounts with strong passwords and two-step sign-in. No system is perfectly secure. If a breach affects your information, we will tell you and the authorities as the law requires.</p>
 
-      <h2>Security</h2>
-      <p>Data sent between the game and Google or Meta services is encrypted in transit. No system is perfectly secure, but we take reasonable steps to protect your information.</p>
+      <h2 id="website">This website</h2>
+      <p>chriscraftinteractive.com sets no cookies and has no analytics, ads, trackers or embedded content from other companies; our fonts and code are served from our own site. It is hosted on GitHub Pages, which records visitors' IP addresses in server logs for security, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. Links to Google Play, the App Store and Instagram take you to sites with their own policies.</p>
 
-      <h2>Changes</h2>
-      <p>If we change this policy, we will update it on this page and change the effective date above.</p>
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If we change this policy, we'll update this page and the date at the top. If a change matters, we'll also say so in the game before it takes effect. Earlier versions are available on request.</p>
 
-      <h2>Contact</h2>
-      <p>ChrisCraft Interactive<br>Email: <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a></p>
-
-      <h2>Google's and Meta's policies</h2>
-      <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data from apps that use its services</a> · <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a></p>
+      <h2 id="contact">Contact and complaints</h2>
+      <p>ChrisCraft Interactive, India<br>Email: <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a></p>
     </article>
   </div>
 </main>
-<footer>
+<footer class="site">
   <div class="wrap">
-    <span>© 2026 ChrisCraft Interactive</span>
-    <span><a href="/scaleup">ScaleUp</a> · <a href="/privacy">Privacy policy</a> · <a href="https://www.instagram.com/scaleup.cg/" target="_blank" rel="noopener me">Instagram</a> · <a href="/#contact">Contact</a></span>
+    <div class="cols">
+      <div class="about">
+        <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="#ffb547"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffb547" stroke-opacity=".55" stroke-width="1.5"/><circle cx="16" cy="16" r="15" fill="none" stroke="#eef1f9" stroke-opacity=".3" stroke-width="1.2"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
+        <p>A small independent studio making mobile games. Made in India, played worldwide.</p>
+      </div>
+      <nav aria-labelledby="f-games"><h2 id="f-games">Games</h2><ul>
+        <li><a href="/scaleup">ScaleUp: Cosmic Growth</a></li>
+        <li><a href="/scaleup-levels">ScaleUp level map</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.chriscraft.scaleupio" rel="noopener">Google Play</a></li>
+        <li><a href="https://apps.apple.com/app/id6838663025" rel="noopener">App Store</a></li>
+        <li><a href="/dockit">Dockit!</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul>
+        <li><a href="/support">Player support</a></li>
+        <li><a href="/data-deletion">Delete your data</a></li>
+        <li><a href="mailto:support@chriscraftinteractive.com">Email us</a></li>
+        <li><a href="https://www.instagram.com/scaleup.cg/" rel="noopener me">Instagram</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/accessibility">Accessibility</a></li>
+      </ul></nav>
+    </div>
+    <div class="legal-line">
+      <p>© 2026 ChrisCraft Interactive. All rights reserved. This website sets no cookies and uses no tracking.</p>
+      <p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+    </div>
   </div>
 </footer>
+<script>if(matchMedia("(max-width: 1023px)").matches)document.querySelectorAll(".toc details").forEach(d=>d.open=false)</script>
 </body>
 </html>

@@ -40,10 +40,9 @@ body.paper :focus-visible { outline-color: var(--ember-ink); }
 /* Header on paper */
 body.paper header.top { background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom: 1px solid var(--rule); }
 body.paper .brand { color: var(--ink); }
-body.paper .brand-name span { color: var(--mute); }
-body.paper .brand-mark circle:first-child { fill: var(--ember); }
-body.paper .brand-mark circle:nth-child(2) { stroke: var(--ember); }
-body.paper .brand-mark circle:nth-child(3) { stroke: var(--ink); }
+body.paper .brand-mark { color: var(--ink); }
+body.paper { --mark-cut: var(--paper); --mark-cut-foot: var(--night); }
+body.paper .brand-name span { color: var(--ember-ink); }
 body.paper nav.links a { color: var(--ink-2); }
 body.paper nav.links a[aria-current="page"] { color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { body.paper nav.links a:hover { color: var(--ink); background: var(--paper-2); } }
@@ -191,8 +190,8 @@ body.paper .beta a { color: var(--ember-ink); }
 .st-dark .st-btn:focus-visible { outline-color: var(--ember-link); }
 .st ~ footer.site { border-top: 0; background: var(--night); }
 body.paper footer.site .brand { color: #eef1f9; }
-body.paper footer.site .brand-name span { color: var(--night-mute); }
-body.paper footer.site .brand-mark circle:nth-child(3) { stroke: #eef1f9; }
+body.paper footer.site .brand-mark { color: #eef1f9; }
+body.paper footer.site .brand-name span { color: var(--ember-link); }
 
 /* Game pages: extra pieces on the same frame */
 .st-sub { display: block; font: 500 clamp(15px, 1.6vw, 20px)/1 var(--gro); letter-spacing: .3em; text-transform: uppercase; color: var(--ember-ink); margin: 26px 0 0 .3em; }

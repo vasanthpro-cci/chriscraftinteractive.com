@@ -1,4 +1,4 @@
-/* Studio home page: the grow field (ScaleUp), the scroll thread, the manifesto, the size ladder
+/* Studio pages: the grow field (ScaleUp orb, or the studio Spark on the home page), the scroll thread, the manifesto, the size ladder
    and a playable Dockit harbour. No libraries. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6,20 +6,138 @@
 
   /* ---------- 1. Grow field: steer the orb, absorb what's smaller, avoid what's bigger ---------- */
   const cv = $("grow");
-  if (cv) {
+  /* ---------- 1b. Spark constellation (home): sparks gather into a studio shape while the pointer moves,
+     scatter the moment it stops, and come back as a different shape next time ---------- */
+  if (cv && cv.dataset.mode === "spark") {
     const ctx = cv.getContext("2d");
-    const NAMES = ["a speck", "a quark", "a proton", "an atom", "a molecule", "a virus", "a cell", "a grain of sand", "an ant",
+    let W = 0, H = 0, dpr = 1, ps = [], ptr = null, last = 0, raf = 0, vis = true, cx = 0, cy = 0, R = 100;
+    let gathering = false, shapeI = -1, autoAt = 0, autoOn = false;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // Shapes are drawn once on a small canvas, then read back as points (outline heavy, some fill).
+    const SHAPES = [
+      ["spark", c => { const r = 92, k = r * .07; c.beginPath(); c.moveTo(100, 100 - r); c.quadraticCurveTo(100 + k, 100 - k, 100 + r, 100);
+        c.quadraticCurveTo(100 + k, 100 + k, 100, 100 + r); c.quadraticCurveTo(100 - k, 100 + k, 100 - r, 100); c.quadraticCurveTo(100 - k, 100 - k, 100, 100 - r); c.fill(); }],
+      ["rocket", c => { c.translate(100, 100); c.rotate(.6); c.translate(-100, -100);
+        c.beginPath(); c.moveTo(100, 8); c.quadraticCurveTo(142, 48, 134, 132); c.lineTo(66, 132); c.quadraticCurveTo(58, 48, 100, 8); c.fill();
+        c.beginPath(); c.moveTo(68, 96); c.lineTo(38, 150); c.lineTo(70, 134); c.fill(); c.beginPath(); c.moveTo(132, 96); c.lineTo(162, 150); c.lineTo(130, 134); c.fill();
+        c.beginPath(); c.moveTo(80, 140); c.quadraticCurveTo(100, 200, 120, 140); c.fill();
+        c.globalCompositeOperation = "destination-out"; c.beginPath(); c.arc(100, 68, 15, 0, 7); c.fill(); }],
+      ["boat", c => { c.beginPath(); c.moveTo(14, 128); c.lineTo(186, 128); c.lineTo(158, 166); c.lineTo(42, 166); c.fill();
+        c.fillRect(56, 92, 64, 38); c.fillRect(130, 34, 7, 96); c.beginPath(); c.moveTo(137, 36); c.lineTo(178, 52); c.lineTo(137, 68); c.fill();
+        c.globalCompositeOperation = "destination-out"; c.fillRect(66, 101, 14, 14); c.fillRect(94, 101, 14, 14); }],
+      ["planet", c => { c.beginPath(); c.arc(100, 100, 50, 0, 7); c.fill();
+        c.save(); c.translate(100, 100); c.rotate(-.35); c.lineWidth = 9; c.beginPath(); c.ellipse(0, 0, 96, 26, 0, 0, 7); c.stroke(); c.restore();
+        c.beginPath(); c.arc(30, 40, 7, 0, 7); c.fill(); c.beginPath(); c.arc(172, 160, 5, 0, 7); c.fill(); }],
+      ["gull", c => { c.lineWidth = 15; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(14, 92);
+        c.quadraticCurveTo(58, 44, 100, 104); c.quadraticCurveTo(142, 44, 186, 92); c.stroke(); c.beginPath(); c.arc(100, 108, 13, 0, 7); c.fill(); }],
+      ["controller", c => { c.beginPath(); c.roundRect(24, 66, 152, 70, 35); c.fill(); c.beginPath(); c.arc(52, 134, 27, 0, 7); c.fill(); c.beginPath(); c.arc(148, 134, 27, 0, 7); c.fill();
+        c.globalCompositeOperation = "destination-out"; c.fillRect(45, 94, 30, 9); c.fillRect(55, 84, 9, 30);
+        for (const [x, y] of [[140, 86], [156, 101], [124, 101], [140, 116]]) { c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); } }],
+      ["anchor", c => { c.lineWidth = 10; c.lineCap = "round"; c.beginPath(); c.arc(100, 30, 15, 0, 7); c.stroke();
+        c.fillRect(94, 44, 12, 124); c.fillRect(62, 64, 76, 10); c.beginPath(); c.arc(100, 106, 62, .18 * Math.PI, .82 * Math.PI); c.stroke();
+        c.beginPath(); c.moveTo(150, 150); c.lineTo(170, 126); c.lineTo(176, 156); c.fill(); c.beginPath(); c.moveTo(50, 150); c.lineTo(30, 126); c.lineTo(24, 156); c.fill(); }],
+      ["cube", c => { const f = (pts, a) => { c.globalAlpha = 1; c.beginPath(); c.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); };
+        f([100, 14, 176, 56, 100, 98, 24, 56]); f([24, 64, 96, 104, 96, 188, 24, 146]); f([104, 104, 176, 64, 176, 146, 104, 188]); }],
+    ];
+    const clouds = SHAPES.map(([, draw]) => {
+      const oc = document.createElement("canvas"); oc.width = oc.height = 200; const c = oc.getContext("2d");
+      c.fillStyle = c.strokeStyle = "#000"; draw(c);
+      const d = c.getImageData(0, 0, 200, 200).data, on = (x, y) => x >= 0 && y >= 0 && x < 200 && y < 200 && d[(y * 200 + x) * 4 + 3] > 120;
+      const edge = [], fill = [];
+      for (let y = 0; y < 200; y += 2) for (let x = 0; x < 200; x += 2) if (on(x, y)) {
+        const e = !on(x - 3, y) || !on(x + 3, y) || !on(x, y - 3) || !on(x, y + 3);
+        (e ? edge : fill).push([(x - 100) / 100, (y - 100) / 100]); }
+      return { edge, fill };
+    });
+    const assign = i => {
+      const { edge, fill } = clouds[i];
+      for (const p of ps) { const src = Math.random() < .78 || !fill.length ? edge : fill; const [x, y] = src[(Math.random() * src.length) | 0];
+        p.sx = x + rnd(-.012, .012); p.sy = y + rnd(-.012, .012); }
+    };
+    const nextShape = () => { shapeI = (shapeI + 1) % SHAPES.length; assign(shapeI); };
+    const home = () => W >= 760 ? [W * .76, H * .5] : [W * .5, Math.min(185, H * .2)];
+    const size = () => {
+      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = W >= 760 ? Math.min(W, H) * .3 : Math.min(W * .24, H * .1);
+      const n = Math.round(Math.min(380, Math.max(170, W * H / 3200)));
+      ps = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.2, .2), dy: rnd(-.15, .15),
+        r: rnd(1.3, 3.2) * (Math.random() < .07 ? 1.8 : 1), ember: Math.random() < .55, a: rnd(0, 6.28), tw: rnd(.6, 1.6), sx: 0, sy: 0 }));
+      [cx, cy] = home(); shapeI = -1; assign(0);
+      if (reduce) for (const p of ps) { p.x = cx + p.sx * R; p.y = cy + p.sy * R; }
+    };
+    const scatter = () => { for (const p of ps) { const a = Math.atan2(p.y - cy, p.x - cx) + rnd(-.5, .5), v = rnd(2, 7); p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; } };
+    const star = (x, y, r) => { const c = r * .18; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + c, y - c, x + r, y);
+      ctx.quadraticCurveTo(x + c, y + c, x, y + r); ctx.quadraticCurveTo(x - c, y + c, x - r, y); ctx.quadraticCurveTo(x - c, y - c, x, y - r); };
+    let k = 0;
+    const frame = now => {
+      raf = 0; if (!vis) return;
+      ctx.clearRect(0, 0, W, H);
+      const moving = ptr && now - last < 160;
+      let want;
+      if (ptr && now - last < 3000) { want = moving; autoOn = false; }
+      else { // nobody steering: form a shape on the right, hold, scatter, next shape
+        if (!autoOn) { autoOn = true; autoAt = now + 600; }
+        want = now > autoAt && now < autoAt + 3400;
+        if (now > autoAt + 5600) autoAt = now;
+      }
+      if (want && !gathering) { if (k < .2) nextShape(); }
+      if (!want && gathering) scatter();
+      gathering = want;
+      k += ((want ? 1 : 0) - k) * .08;
+      const [hx, hy] = ptr && !autoOn ? [ptr.x, ptr.y] : home();
+      if (want || autoOn) { cx += (hx - cx) * .18; cy += (hy - cy) * .18; }
+      for (const p of ps) {
+        p.a += .02 * p.tw;
+        if (gathering) { const tx = cx + p.sx * R, ty = cy + p.sy * R; p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vx *= .82; p.vy *= .82; }
+        else { p.vx = p.vx * .94 + p.dx * .06; p.vy = p.vy * .94 + p.dy * .06; }
+        p.x += p.vx; p.y += p.vy;
+        if (!gathering) { if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; }
+      }
+      const L = W >= 760 ? 30 : 22;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < ps.length; i += 1) { const a = ps[i];
+        for (let j = i + 1; j < ps.length; j++) { const b = ps[j]; const dx = a.x - b.x, dy = a.y - b.y;
+          if (dx > L || dx < -L || dy > L || dy < -L) continue; const d = Math.hypot(dx, dy); if (d > L) continue;
+          ctx.strokeStyle = `rgba(255,120,70,${(.04 + .2 * k) * (1 - d / L)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      if (k > .05) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .7);
+        g.addColorStop(0, `rgba(255,95,38,${.2 * k})`); g.addColorStop(1, "rgba(255,95,38,0)"); ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
+      for (const p of ps) {
+        const tw = .55 + .45 * Math.sin(p.a), sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
+        ctx.fillStyle = p.ember ? `rgba(255,${110 + sp * 80 | 0},${55 + sp * 60 | 0},${.55 + .45 * tw})` : `rgba(241,237,230,${.35 + .45 * tw})`;
+        ctx.beginPath(); star(p.x, p.y, p.r * (.8 + .3 * tw + sp * .6)); ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    const draw = () => { if (reduce) { frame(performance.now()); } };
+    const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const move = e => { const r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; last = performance.now(); };
+    const hero = cv.parentElement;
+    if (!reduce) { hero.addEventListener("pointermove", move); hero.addEventListener("pointerdown", move); }
+    hero.addEventListener("pointerleave", () => { ptr = null; });
+    new ResizeObserver(() => { size(); reduce ? draw() : go(); }).observe(cv);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !reduce) go(); }).observe(cv);
+    size(); reduce ? draw() : go();
+  }
+  if (cv && !cv.dataset.mode) {
+    const ctx = cv.getContext("2d");
+    // On the studio home page (data-mode="studio") the player is our Spark and the pieces mix ScaleUp cubes with Dockit boats.
+    const STUDIO = cv.dataset.mode === "studio";
+    const NAMES = STUDIO ? Array.from({ length: 20 }, (_, i) => String(i + 1)) : ["a speck", "a quark", "a proton", "an atom", "a molecule", "a virus", "a cell", "a grain of sand", "an ant",
       "a mouse", "a cat", "a human", "a car", "a house", "a mountain", "a moon", "a planet", "a star", "a galaxy", "the universe"];
     const nameEl = $("grow-name"), countEl = $("grow-count"), hint = $("grow-hint");
     let W = 0, H = 0, dpr = 1, bits = [], me, eaten = 0, pointer = null, lastMove = 0, raf = 0, visible = true;
     const css = getComputedStyle(document.body), V = n => css.getPropertyValue(n).trim();
     const TONES = [V("--pc1"), V("--pc2"), V("--pc3")], SIDE_L = V("--pcl"), SIDE_R = V("--pcr"), THR = V("--thr"), ORB = [V("--orb1"), V("--orb2"), V("--orb3")];
+    const DK = ["#f3a6b8", "#86d9c4", "#9cc8f5", "#ffd36b", "#c7b2f2"];
     const rnd = (a, b) => a + Math.random() * (b - a);
     const spawn = (avoid) => {
       const base = me ? me.r : 12; const s = Math.random() < .7 ? rnd(6, base * .95) : rnd(base * 1.25, base * 2.6);
       let x, y, n = 0;
       do { x = rnd(0, W); y = rnd(0, H); n++; } while (avoid && Math.hypot(x - me.x, y - me.y) < me.r + s + 60 && n < 20);
-      return { x, y, s: Math.max(3, s), vx: rnd(-.25, .25), vy: rnd(-.2, .2), a: rnd(0, 6.28), va: rnd(-.01, .01), t: TONES[(Math.random() * 3) | 0] };
+      const boat = STUDIO && Math.random() < .5;
+      return { x, y, s: Math.max(3, s), vx: rnd(-.25, .25), vy: rnd(-.2, .2), a: rnd(0, 6.28), va: rnd(-.01, .01),
+        t: boat ? DK[(Math.random() * DK.length) | 0] : TONES[(Math.random() * 3) | 0], boat };
     };
     const reset = () => {
       me = { x: W * .7, y: H * .62, r: 12, tx: W * .7, ty: H * .62, flash: 0 };
@@ -48,6 +166,24 @@
       face([w, -h / 2, 0, 0, 0, h, w, h / 2], SIDE_R);
       ctx.restore();
     };
+    // A Dockit piece: a rounded harbour tile with a little boat on it.
+    const boatTile = (b) => {
+      const s = b.s * .9, r = s * .22;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(b.a) * .3);
+      ctx.globalAlpha = .9; ctx.fillStyle = b.t; ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, r); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = "#1d2a44";
+      const w = s * .62, h = s * .2, y = s * .08;
+      ctx.beginPath(); ctx.moveTo(-w / 2, y - h / 2); ctx.lineTo(w / 2, y - h / 2); ctx.lineTo(w / 2 - h * .7, y + h / 2); ctx.lineTo(-w / 2 + h * .7, y + h / 2); ctx.closePath(); ctx.fill();
+      ctx.fillRect(-s * .06, y - h / 2 - s * .22, s * .12, s * .22);
+      ctx.restore();
+    };
+    // The Spark from our logo: a four-point star with curved sides.
+    const spark = (x, y, r, rot) => {
+      const c = r * .07;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(c, -c, r, 0); ctx.quadraticCurveTo(c, c, 0, r); ctx.quadraticCurveTo(-c, c, -r, 0); ctx.quadraticCurveTo(-c, -c, 0, -r);
+      ctx.closePath(); ctx.restore();
+    };
     const frame = () => {
       raf = 0; if (!visible) return;
       ctx.clearRect(0, 0, W, H);
@@ -73,15 +209,25 @@
             me.r = Math.min(Math.min(W, H) * .22, Math.sqrt(me.r * me.r + b.s * b.s * .35)); eaten++;
             bits.splice(i, 1); bits.push(spawn(true));
             const before = nameEl.textContent; const lvl = paintHud();
-            if (nameEl.textContent !== before && pointer) $("live").textContent = "You are now " + nameEl.textContent + ".";
-            if (lvl >= NAMES.length - 1) { hint.textContent = "You became the universe. It starts again, as all good things do."; setTimeout(reset, 1800); }
+            if (nameEl.textContent !== before && pointer) $("live").textContent = STUDIO ? "Level " + nameEl.textContent + "." : "You are now " + nameEl.textContent + ".";
+            if (lvl >= NAMES.length - 1) { hint.textContent = STUDIO ? "Top level. New round starting." : "You became the universe. It starts again, as all good things do."; setTimeout(reset, 1800); }
             continue;
           } else if (pointer && now - lastMove < 6000) { // bigger: you get bumped away
             const ang = Math.atan2(me.y - b.y, me.x - b.x); me.x += Math.cos(ang) * 14; me.y += Math.sin(ang) * 14; me.flash = 1;
           }
         }
-        cube(b);
+        if (b.boat) boatTile(b); else cube(b);
         if (b.s >= me.r * 1.05 && d < me.r + b.s + 40) { ctx.strokeStyle = `rgba(${THR},.85)`; ctx.lineWidth = 1.5; ctx.strokeRect(b.x - b.s * .6, b.y - b.s * .6, b.s * 1.2, b.s * 1.2); }
+      }
+      if (STUDIO) { // the Spark, turning slowly
+        const R = me.r * 1.8, rot = reduce ? 0 : now / 4000;
+        const g = ctx.createRadialGradient(me.x, me.y, R * .05, me.x, me.y, R);
+        g.addColorStop(0, ORB[0]); g.addColorStop(.35, ORB[1]); g.addColorStop(1, me.flash > 0 ? "#5a1400" : ORB[2]);
+        spark(me.x, me.y, R, rot); ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = `rgba(${THR},.35)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(me.x, me.y, me.r + 10, 0, 6.283); ctx.stroke();
+        me.flash = Math.max(0, me.flash - .05);
+        if (!reduce) raf = requestAnimationFrame(frame);
+        return;
       }
       // The orb
       const g = ctx.createRadialGradient(me.x - me.r * .35, me.y - me.r * .4, me.r * .1, me.x, me.y, me.r);
@@ -148,7 +294,9 @@
     const p = Math.max(0, Math.min(1, -r.top / span));
     const i = Math.min(steps.length - 1, Math.floor(p * steps.length * .999));
     steps.forEach((s, k) => s.classList.toggle("on", k <= i));
-    orb.style.setProperty("--o", (.06 + (i / (steps.length - 1)) * .94).toFixed(3));
+    const objs = orb.querySelectorAll("img");
+    if (objs.length) { objs.forEach((im, k) => im.classList.toggle("on", k === i)); orb.style.setProperty("--o", (.45 + (i / (steps.length - 1)) * .55).toFixed(3)); }
+    else orb.style.setProperty("--o", (.06 + (i / (steps.length - 1)) * .94).toFixed(3));
   };
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener("resize", onScroll);

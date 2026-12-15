@@ -222,3 +222,11 @@
     setTimeout(() => { cp.textContent = "Copy"; }, 2000);
   });
 })();
+
+// Pause button for the home page gameplay video.
+(() => {
+  const v = document.getElementById("su-video"), b = document.getElementById("su-pause"); if (!v || !b) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "Play the gameplay video"); }
+  b.addEventListener("click", () => { const p = b.getAttribute("aria-pressed") !== "true";
+    p ? v.pause() : v.play(); b.setAttribute("aria-pressed", String(p)); b.setAttribute("aria-label", (p ? "Play" : "Pause") + " the gameplay video"); });
+})();

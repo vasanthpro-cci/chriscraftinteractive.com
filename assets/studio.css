@@ -34,6 +34,17 @@ body.paper.dk-theme {
   --rule: #bcdbe6; --dim: #5f8099; --pin: #8db7cb;
   --pc1: #f3a6b8; --pc2: #86d9c4; --pc3: #9cc8f5; --pcl: #5f9fbf; --pcr: #7fb8d4; --orb1: #ffd2c4; --orb2: #ff7a55; --orb3: #c43f1c; --thr: 232, 83, 47;
 }
+body.paper.ink-theme {
+  --paper: #121110; --paper-2: #1c1a18; --ink: #f1ede6; --ink-2: #cfc9bf; --mute: #a39c91;
+  --ember: #ff5f26; --ember-ink: #ff7d4d; --ember-soft: #ff7d4d; --ember-link: #ff9a73;
+  --night: #0a0908; --night-2: #161412; --night-line: #2a2724; --night-text: #d6d0c6; --night-mute: #a39c91; --hi: #f6f2eb;
+  --rule: #2c2925; --dim: #6f695f; --pin: #4a453f;
+  --pc1: #34302c; --pc2: #2a2723; --pc3: #221f1c; --pcl: #3d3833; --pcr: #2a2723; --orb1: #ffd2b3; --orb2: #ff6a33; --orb3: #b8380b; --thr: 255, 95, 38;
+  color-scheme: dark;
+}
+body.paper.ink-theme .st-btn { color: #121110; }
+body.paper.ink-theme .st-btn.ghost { color: var(--ink); }
+body.paper.ink-theme .store:not(.soon) { background: #000; border-color: rgba(255,255,255,.28); color: #fff; }
 body.paper ::selection { background: var(--ember); color: #fff; }
 body.paper :focus-visible { outline-color: var(--ember-ink); }
 
@@ -284,6 +295,63 @@ body.dk-theme .capn { font-family: var(--gro); }
   .st-index { grid-template-columns: 1fr; }
   .st-help { grid-template-columns: 1fr; padding: 40px 0; gap: 14px; }
   .st-help-h { position: static; }
+}
+
+/* Home v3: clean studio layout */
+.st-hero-home .st-hero-in { grid-template-columns: 1fr; padding: 120px 0 96px; }
+.st-hero-home .st-display { font-size: clamp(56px, 9.5vw, 148px); line-height: .92; }
+.st-hero-home .st-display span { display: block; }
+.st-hero-home .st-display .l2 { padding-left: 0; }
+.st-lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 44ch; margin: 28px 0 0; }
+.st-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.st-hero-home .st-hint { margin-top: 64px; }
+.st-hero-home .grow-hud { margin-top: 10px; }
+.st-h2 { font: 500 clamp(36px, 4.4vw, 60px)/1.02 var(--gro); letter-spacing: -.035em; margin: 0 0 40px; }
+.st-games { position: relative; z-index: 1; padding: 12vh 0 6vh; }
+.st-game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center;
+  padding: clamp(28px, 4vw, 56px); margin-bottom: 24px; border-radius: 28px; background: var(--paper-2); border: 1px solid var(--rule); }
+.st-game.su { background: linear-gradient(135deg, #1b1150, #120a3a); border-color: #33287a; }
+.st-game.dk { background: linear-gradient(135deg, #0f3a5e, #0d2c47); border-color: #2a5478; }
+.st-game-icon { width: 88px; height: 88px; border-radius: 22px; display: block; }
+.st-game h3 { font: 500 clamp(30px, 3.2vw, 44px)/1.05 var(--gro); letter-spacing: -.03em; margin: 22px 0 12px; color: #fff; }
+.st-game p { color: #d9d6ea; max-width: 40ch; margin: 0; font-size: 17px; }
+.st-game.dk p { color: #d3e6f2; }
+.st-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 20px 0 26px; }
+.st-tags li { font: 500 13px/1 var(--gro); letter-spacing: .06em; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; }
+.st-game .stores .store { background: #000; border-color: rgba(255,255,255,.3); color: #fff; }
+.st-game .store.soon { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+.st-game .beta a { color: #ffd9c9; }
+.st-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; min-height: 44px; font: 600 16px/1 var(--gro); color: #fff; text-decoration: none; }
+.st-more .go { width: 18px; height: 18px; transition: transform .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .st-more:hover .go { transform: translateX(4px); } .st-game-art img { transition: transform .5s var(--ease-out); } .st-game:hover .st-game-art img { transform: scale(1.03); } }
+.st-more:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.st-game-art { position: relative; border-radius: 20px; overflow: hidden; }
+.su-art { justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 16; border-radius: 30px; border: 8px solid #0b0726; background: #000; }
+.su-art video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dk-art img { width: 100%; height: auto; display: block; }
+.st-pause { all: unset; position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,.55); cursor: pointer; display: grid; place-items: center; }
+.st-pause span { width: 12px; height: 14px; border-left: 4px solid #fff; border-right: 4px solid #fff; box-sizing: border-box; }
+.st-pause[aria-pressed="true"] span { width: 0; height: 0; border: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
+.st-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.st-values { position: relative; z-index: 1; padding: 10vh 0 16vh; }
+.st-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); border-top: 1px solid var(--rule); padding-top: 36px; }
+.st-cols .ico { display: block; width: 28px; height: 28px; color: var(--ember); }
+.st-cols h3 { font: 500 22px/1.2 var(--gro); margin: 18px 0 8px; letter-spacing: -.01em; }
+.st-cols p { margin: 0; color: var(--ink-2); max-width: 34ch; }
+.st-end { padding-top: 14vh !important; }
+/* Legal pages on the ink theme */
+body.legal-ink .legal h1 { font-family: var(--gro); font-weight: 500; font-stretch: 100%; text-transform: none; letter-spacing: -.04em; font-size: clamp(44px, 6vw, 80px); line-height: 1; }
+body.legal-ink .legal h2, body.legal-ink .legal h3 { font-family: var(--gro); font-stretch: 100%; font-weight: 500; letter-spacing: -.02em; }
+body.legal-ink .legal .toc h2 { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+body.legal-ink .legal a { color: var(--ember-link); }
+body.legal-ink .legal .summary, body.legal-ink .callout { background: var(--paper-2); border-color: var(--rule); }
+body.legal-ink .legal li::marker { color: var(--ember); }
+body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
+@media (max-width: 900px) {
+  .st-game { grid-template-columns: 1fr; }
+  .su-art { width: min(240px, 80%); }
+  .st-cols { grid-template-columns: 1fr; }
+  .st-hero-home .st-hero-in { padding: 80px 0 72px; }
 }
 
 /* Small screens */

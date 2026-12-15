@@ -1,4 +1,4 @@
-/* Studio home page: the grow field (ScaleUp), the scroll thread, the manifesto, the size ladder
+/* Studio pages: the grow field (ScaleUp orb, or the studio Spark on the home page), the scroll thread, the manifesto, the size ladder
    and a playable Dockit harbour. No libraries. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,18 +8,23 @@
   const cv = $("grow");
   if (cv) {
     const ctx = cv.getContext("2d");
-    const NAMES = ["a speck", "a quark", "a proton", "an atom", "a molecule", "a virus", "a cell", "a grain of sand", "an ant",
+    // On the studio home page (data-mode="studio") the player is our Spark and the pieces mix ScaleUp cubes with Dockit boats.
+    const STUDIO = cv.dataset.mode === "studio";
+    const NAMES = STUDIO ? Array.from({ length: 20 }, (_, i) => String(i + 1)) : ["a speck", "a quark", "a proton", "an atom", "a molecule", "a virus", "a cell", "a grain of sand", "an ant",
       "a mouse", "a cat", "a human", "a car", "a house", "a mountain", "a moon", "a planet", "a star", "a galaxy", "the universe"];
     const nameEl = $("grow-name"), countEl = $("grow-count"), hint = $("grow-hint");
     let W = 0, H = 0, dpr = 1, bits = [], me, eaten = 0, pointer = null, lastMove = 0, raf = 0, visible = true;
     const css = getComputedStyle(document.body), V = n => css.getPropertyValue(n).trim();
     const TONES = [V("--pc1"), V("--pc2"), V("--pc3")], SIDE_L = V("--pcl"), SIDE_R = V("--pcr"), THR = V("--thr"), ORB = [V("--orb1"), V("--orb2"), V("--orb3")];
+    const DK = ["#f3a6b8", "#86d9c4", "#9cc8f5", "#ffd36b", "#c7b2f2"];
     const rnd = (a, b) => a + Math.random() * (b - a);
     const spawn = (avoid) => {
       const base = me ? me.r : 12; const s = Math.random() < .7 ? rnd(6, base * .95) : rnd(base * 1.25, base * 2.6);
       let x, y, n = 0;
       do { x = rnd(0, W); y = rnd(0, H); n++; } while (avoid && Math.hypot(x - me.x, y - me.y) < me.r + s + 60 && n < 20);
-      return { x, y, s: Math.max(3, s), vx: rnd(-.25, .25), vy: rnd(-.2, .2), a: rnd(0, 6.28), va: rnd(-.01, .01), t: TONES[(Math.random() * 3) | 0] };
+      const boat = STUDIO && Math.random() < .5;
+      return { x, y, s: Math.max(3, s), vx: rnd(-.25, .25), vy: rnd(-.2, .2), a: rnd(0, 6.28), va: rnd(-.01, .01),
+        t: boat ? DK[(Math.random() * DK.length) | 0] : TONES[(Math.random() * 3) | 0], boat };
     };
     const reset = () => {
       me = { x: W * .7, y: H * .62, r: 12, tx: W * .7, ty: H * .62, flash: 0 };
@@ -48,6 +53,24 @@
       face([w, -h / 2, 0, 0, 0, h, w, h / 2], SIDE_R);
       ctx.restore();
     };
+    // A Dockit piece: a rounded harbour tile with a little boat on it.
+    const boatTile = (b) => {
+      const s = b.s * .9, r = s * .22;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(b.a) * .3);
+      ctx.globalAlpha = .9; ctx.fillStyle = b.t; ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, r); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = "#1d2a44";
+      const w = s * .62, h = s * .2, y = s * .08;
+      ctx.beginPath(); ctx.moveTo(-w / 2, y - h / 2); ctx.lineTo(w / 2, y - h / 2); ctx.lineTo(w / 2 - h * .7, y + h / 2); ctx.lineTo(-w / 2 + h * .7, y + h / 2); ctx.closePath(); ctx.fill();
+      ctx.fillRect(-s * .06, y - h / 2 - s * .22, s * .12, s * .22);
+      ctx.restore();
+    };
+    // The Spark from our logo: a four-point star with curved sides.
+    const spark = (x, y, r, rot) => {
+      const c = r * .07;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(c, -c, r, 0); ctx.quadraticCurveTo(c, c, 0, r); ctx.quadraticCurveTo(-c, c, -r, 0); ctx.quadraticCurveTo(-c, -c, 0, -r);
+      ctx.closePath(); ctx.restore();
+    };
     const frame = () => {
       raf = 0; if (!visible) return;
       ctx.clearRect(0, 0, W, H);
@@ -73,15 +96,25 @@
             me.r = Math.min(Math.min(W, H) * .22, Math.sqrt(me.r * me.r + b.s * b.s * .35)); eaten++;
             bits.splice(i, 1); bits.push(spawn(true));
             const before = nameEl.textContent; const lvl = paintHud();
-            if (nameEl.textContent !== before && pointer) $("live").textContent = "You are now " + nameEl.textContent + ".";
-            if (lvl >= NAMES.length - 1) { hint.textContent = "You became the universe. It starts again, as all good things do."; setTimeout(reset, 1800); }
+            if (nameEl.textContent !== before && pointer) $("live").textContent = STUDIO ? "Level " + nameEl.textContent + "." : "You are now " + nameEl.textContent + ".";
+            if (lvl >= NAMES.length - 1) { hint.textContent = STUDIO ? "Top level. New round starting." : "You became the universe. It starts again, as all good things do."; setTimeout(reset, 1800); }
             continue;
           } else if (pointer && now - lastMove < 6000) { // bigger: you get bumped away
             const ang = Math.atan2(me.y - b.y, me.x - b.x); me.x += Math.cos(ang) * 14; me.y += Math.sin(ang) * 14; me.flash = 1;
           }
         }
-        cube(b);
+        if (b.boat) boatTile(b); else cube(b);
         if (b.s >= me.r * 1.05 && d < me.r + b.s + 40) { ctx.strokeStyle = `rgba(${THR},.85)`; ctx.lineWidth = 1.5; ctx.strokeRect(b.x - b.s * .6, b.y - b.s * .6, b.s * 1.2, b.s * 1.2); }
+      }
+      if (STUDIO) { // the Spark, turning slowly
+        const R = me.r * 1.8, rot = reduce ? 0 : now / 4000;
+        const g = ctx.createRadialGradient(me.x, me.y, R * .05, me.x, me.y, R);
+        g.addColorStop(0, ORB[0]); g.addColorStop(.35, ORB[1]); g.addColorStop(1, me.flash > 0 ? "#5a1400" : ORB[2]);
+        spark(me.x, me.y, R, rot); ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = `rgba(${THR},.35)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(me.x, me.y, me.r + 10, 0, 6.283); ctx.stroke();
+        me.flash = Math.max(0, me.flash - .05);
+        if (!reduce) raf = requestAnimationFrame(frame);
+        return;
       }
       // The orb
       const g = ctx.createRadialGradient(me.x - me.r * .35, me.y - me.r * .4, me.r * .1, me.x, me.y, me.r);

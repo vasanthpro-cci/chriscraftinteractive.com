@@ -392,3 +392,39 @@ body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%); }
 @media (max-width: 759px) { .grow-field[data-mode="spark"] { --ext: 200px; } }
+
+/* ScaleUp page v2: hero with the trailer in a phone, "How you play" cards */
+.su-hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: 56px; align-items: center; padding: 64px 0 80px; pointer-events: none; }
+.su-hero-in a, .su-hero-in button { pointer-events: auto; }
+.su-app { display: flex; align-items: center; gap: 14px; margin: 0 0 30px; font: 500 12px/1 var(--gro); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.su-app img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .6); }
+.su-lede { margin: 34px 0 26px; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 40ch; }
+.su-stores { margin: 0; }
+.su-try { margin-top: 44px; display: grid; gap: 12px; }
+.su-try .st-hint, .su-try .grow-hud { margin: 0; }
+.su-phone { position: relative; justify-self: center; width: min(330px, 100%); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #0b0726;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .14), 0 40px 80px -24px rgba(0, 0, 0, .7), 0 0 140px -10px rgba(255, 214, 64, .28); }
+.su-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.su-phone .st-pause { right: 14px; bottom: 14px; }
+.su-top .st-small, .su-try .st-hint { font-size: 14px; }
+.su-try .grow-hud { font-size: 12px; }
+.su-play { padding: 120px 0; }
+.su-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+.su-card { padding: 16px 16px 24px; border: 1px solid var(--rule); border-radius: 24px; background: rgba(255, 255, 255, .04); transition: transform .25s var(--ease-out), border-color .25s; }
+.su-card:hover { transform: translateY(-2px); border-color: rgba(255, 214, 64, .45); }
+.su-shot { aspect-ratio: 346 / 600; overflow: hidden; border-radius: 16px; background: #0b0726; }
+.su-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .45s var(--ease-out); }
+.su-card:hover .su-shot img { transform: scale(1.03); }
+.su-card h3 { margin: 20px 4px 8px; font: 500 22px/1.15 var(--gro); letter-spacing: -.02em; color: var(--ink); }
+.su-card p { margin: 0 4px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 1024px) { .su-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .su-hero-in { grid-template-columns: 1fr; gap: 48px; padding: 64px 0 72px; }
+  .su-phone { width: min(260px, 72vw); }
+  .su-play { padding: 80px 0; }
+}
+@media (max-width: 560px) { .su-cards { gap: 14px; } .su-card { padding: 10px 10px 16px; border-radius: 18px; } .su-card h3 { font-size: 17px; margin-top: 14px; } .su-card p { font-size: 13.5px; line-height: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .su-card, .su-shot img { transition: none; } }
+
+body.su-theme .st-scale { min-height: 210vh; }
+@media (max-width: 900px) { body.su-theme .st-scale { min-height: 0; } }

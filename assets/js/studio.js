@@ -25,9 +25,6 @@
       ["boat", c => { c.beginPath(); c.moveTo(14, 128); c.lineTo(186, 128); c.lineTo(158, 166); c.lineTo(42, 166); c.fill();
         c.fillRect(56, 92, 64, 38); c.fillRect(130, 34, 7, 96); c.beginPath(); c.moveTo(137, 36); c.lineTo(178, 52); c.lineTo(137, 68); c.fill();
         c.globalCompositeOperation = "destination-out"; c.fillRect(66, 101, 14, 14); c.fillRect(94, 101, 14, 14); }],
-      ["planet", c => { c.beginPath(); c.arc(100, 100, 50, 0, 7); c.fill();
-        c.save(); c.translate(100, 100); c.rotate(-.35); c.lineWidth = 9; c.beginPath(); c.ellipse(0, 0, 96, 26, 0, 0, 7); c.stroke(); c.restore();
-        c.beginPath(); c.arc(30, 40, 7, 0, 7); c.fill(); c.beginPath(); c.arc(172, 160, 5, 0, 7); c.fill(); }],
       ["gull", c => { c.lineWidth = 15; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(14, 92);
         c.quadraticCurveTo(58, 44, 100, 104); c.quadraticCurveTo(142, 44, 186, 92); c.stroke(); c.beginPath(); c.arc(100, 108, 13, 0, 7); c.fill(); }],
       ["controller", c => { c.beginPath(); c.roundRect(24, 66, 152, 70, 35); c.fill(); c.beginPath(); c.arc(52, 134, 27, 0, 7); c.fill(); c.beginPath(); c.arc(148, 134, 27, 0, 7); c.fill();
@@ -36,10 +33,9 @@
       ["anchor", c => { c.lineWidth = 10; c.lineCap = "round"; c.beginPath(); c.arc(100, 30, 15, 0, 7); c.stroke();
         c.fillRect(94, 44, 12, 124); c.fillRect(62, 64, 76, 10); c.beginPath(); c.arc(100, 106, 62, .18 * Math.PI, .82 * Math.PI); c.stroke();
         c.beginPath(); c.moveTo(150, 150); c.lineTo(170, 126); c.lineTo(176, 156); c.fill(); c.beginPath(); c.moveTo(50, 150); c.lineTo(30, 126); c.lineTo(24, 156); c.fill(); }],
-      ["cube", c => { const f = (pts, a) => { c.globalAlpha = 1; c.beginPath(); c.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); };
-        f([100, 14, 176, 56, 100, 98, 24, 56]); f([24, 64, 96, 104, 96, 188, 24, 146]); f([104, 104, 176, 64, 176, 146, 104, 188]); }],
     ];
-    const clouds = SHAPES.map(([, draw]) => {
+    // flat shapes get a little thickness so they can sway in 3D
+    const flat = SHAPES.map(([name, draw]) => {
       const oc = document.createElement("canvas"); oc.width = oc.height = 200; const c = oc.getContext("2d");
       c.fillStyle = c.strokeStyle = "#000"; draw(c);
       const d = c.getImageData(0, 0, 200, 200).data, on = (x, y) => x >= 0 && y >= 0 && x < 200 && y < 200 && d[(y * 200 + x) * 4 + 3] > 120;
@@ -47,14 +43,44 @@
       for (let y = 0; y < 200; y += 2) for (let x = 0; x < 200; x += 2) if (on(x, y)) {
         const e = !on(x - 3, y) || !on(x + 3, y) || !on(x, y - 3) || !on(x, y + 3);
         (e ? edge : fill).push([(x - 100) / 100, (y - 100) / 100]); }
-      return { edge, fill };
+      return { name, spin: false, pt: () => { const src = Math.random() < .78 || !fill.length ? edge : fill; const [x, y] = src[(Math.random() * src.length) | 0];
+        return [x + rnd(-.012, .012), y + rnd(-.012, .012), rnd(-.09, .09)]; } };
     });
+    // true 3D shapes, built from points and turned in space
+    const T = 6.2832, pick = a => a[(Math.random() * a.length) | 0];
+    const sph = r => { const u = rnd(-1, 1), t = rnd(0, T), q = Math.sqrt(1 - u * u); return [q * Math.cos(t) * r, u * r, q * Math.sin(t) * r]; };
+    const seg = (a, b) => { const t = Math.random(); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    const ring = (n, r, y) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * T) * r, y, Math.sin(i / n * T) * r]);
+    const GIR = ring(8, .82, -.22), TAB = ring(8, .46, -.58), CUL = [0, .95, 0];
+    const GEM = [...GIR.map((v, i) => [v, GIR[(i + 1) % 8]]), ...TAB.map((v, i) => [v, TAB[(i + 1) % 8]]), ...GIR.map((v, i) => [v, TAB[i]]), ...GIR.map(v => [v, CUL])];
+    const S3 = [
+      { name: "cube", spin: true, pt: () => { const s = .6;
+        if (Math.random() < .68) { const ax = (Math.random() * 3) | 0, p = [0, 0, 0]; p[ax] = rnd(-s, s); p[(ax + 1) % 3] = Math.random() < .5 ? -s : s; p[(ax + 2) % 3] = Math.random() < .5 ? -s : s; return p; }
+        const ax = (Math.random() * 3) | 0, p = [rnd(-s, s), rnd(-s, s), rnd(-s, s)]; p[ax] = Math.random() < .5 ? -s : s; return p; } },
+      { name: "globe", spin: true, pt: () => { if (Math.random() < .45) return sph(.82);
+        const t = rnd(0, T), m = (Math.random() * 5) | 0;
+        if (m === 0) return [Math.cos(t) * .82, 0, Math.sin(t) * .82];
+        if (m < 3) { const y = m === 1 ? .45 : -.45, r = Math.sqrt(.82 * .82 - y * y); return [Math.cos(t) * r, y, Math.sin(t) * r]; }
+        const ph = m === 3 ? 0 : 1.5708; return [Math.cos(t) * .82 * Math.cos(ph), Math.sin(t) * .82, Math.cos(t) * .82 * Math.sin(ph)]; } },
+      { name: "saturn", spin: true, pitch: .5, pt: () => { if (Math.random() < .42) { const t = rnd(0, T), y = pick([-.36, -.18, 0, .18, .36]), r = Math.sqrt(.46 * .46 - y * y); return Math.random() < .7 ? [Math.cos(t) * r, y, Math.sin(t) * r] : sph(.46); }
+        const t = rnd(0, T), r = rnd(.66, 1.02), x = Math.cos(t) * r, z = Math.sin(t) * r; return [x, 0, z]; } },
+      { name: "torus", spin: true, pitch: 1.05, pt: () => { const w = Math.random() < .55; const u = w ? ((Math.random() * 14) | 0) / 14 * T : rnd(0, T), v = w ? rnd(0, T) : pick([0, 1.5708, 3.1416, 4.7124]), Rm = .62, r = .26;
+        const x = (Rm + r * Math.cos(v)) * Math.cos(u), z = (Rm + r * Math.cos(v)) * Math.sin(u), y = r * Math.sin(v), a = 0;
+        return [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)]; } },
+      { name: "helix", spin: true, pt: () => { const y = rnd(-.95, .95), a = y * 6.5;
+        if (Math.random() < .76) { const o = Math.random() < .5 ? 0 : Math.PI; return [Math.cos(a + o) * .36, y, Math.sin(a + o) * .36]; }
+        const yy = Math.round(y / .16) * .16, aa = yy * 6.5, t = rnd(-1, 1); return [Math.cos(aa) * .36 * t, yy, Math.sin(aa) * .36 * t]; } },
+      { name: "gem", spin: true, pt: () => { const [a, b] = pick(GEM); return seg(a, b); } },
+    ];
+    // order: flat and 3D take turns
+    const byName = n => [...flat, ...S3].find(x => x.name === n);
+    const ORDER = ["spark", "cube", "rocket", "globe", "boat", "torus", "gull", "saturn", "controller", "helix", "anchor", "gem"].map(byName);
+    let shapeT = 0;
     const assign = i => {
-      const { edge, fill } = clouds[i];
-      for (const p of ps) { if (p.orb || p.amb) continue; const src = Math.random() < .78 || !fill.length ? edge : fill; const [x, y] = src[(Math.random() * src.length) | 0];
-        p.sx = x + rnd(-.012, .012); p.sy = y + rnd(-.012, .012); }
+      const sh = ORDER[i];
+      for (const p of ps) { if (p.orb || p.amb) continue; [p.sx, p.sy, p.sz] = sh.pt(); }
     };
-    const nextShape = () => { shapeI = (shapeI + 1) % SHAPES.length; assign(shapeI); };
+    const nextShape = () => { shapeI = (shapeI + 1) % ORDER.length; assign(shapeI); shapeT = performance.now(); };
     // the canvas runs past the hero into the next section and fades out there (EXT px)
     const EXT = () => parseFloat(getComputedStyle(cv).getPropertyValue("--ext")) || 0;
     let HH = 0;
@@ -63,22 +89,22 @@
       const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
       W = r.width; H = r.height; HH = H - EXT(); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       R = W >= 760 ? Math.min(W, HH) * .3 : Math.min(W * .24, HH * .1);
-      const n = Math.round(Math.min(380, Math.max(170, W * H / 3200)));
+      const n = Math.round(Math.min(480, Math.max(170, W * H / 3000)));
       ps = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.2, .2), dy: rnd(-.15, .15),
-        r: rnd(1.3, 3.2) * (Math.random() < .07 ? 1.8 : 1), ember: Math.random() < .55, a: rnd(0, 6.28), tw: rnd(.6, 1.6), sx: 0, sy: 0 }));
+        r: rnd(1.3, 3.2) * (Math.random() < .07 ? 1.8 : 1), ember: Math.random() < .55, a: rnd(0, 6.28), tw: rnd(.6, 1.6), sx: 0, sy: 0, sz: 0, f: 1 }));
       // ambient sparks: never join a shape, keep the whole field alive down to the next section
       const na = Math.round(W * H / 14000);
       for (let i = 0; i < na; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.22, .22), dy: rnd(-.18, .18), r: rnd(1, 2.4),
-        ember: Math.random() < .45, a: rnd(0, 6.28), tw: rnd(.6, 1.6), amb: true, sx: 0, sy: 0 });
+        ember: Math.random() < .45, a: rnd(0, 6.28), tw: rnd(.6, 1.6), amb: true, sx: 0, sy: 0, f: 1 });
       // orbiters: fly around the formation on tilted rings while it holds
       const no = W >= 760 ? 60 : 30;
       for (let i = 0; i < no; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.25, .25), dy: rnd(-.2, .2), r: rnd(1.2, 2.6),
         ember: Math.random() < .7, a: rnd(0, 6.28), tw: rnd(.6, 1.6), orb: true, oa: rnd(0, 6.28), os: rnd(.008, .018) * (Math.random() < .5 ? -1 : 1),
-        orx: rnd(1.08, 1.4), ory: rnd(.28, .55), ot: rnd(-.6, .6), px: 0, py: 0 });
+        orx: rnd(1.08, 1.4), ory: rnd(.28, .55), ot: rnd(-.6, .6), px: 0, py: 0, f: 1 });
       [cx, cy] = home(); shapeI = -1; assign(0);
       if (reduce) for (const p of ps) { p.x = cx + p.sx * R; p.y = cy + p.sy * R; }
     };
-    const scatter = () => { for (const p of ps) { if (p.amb) continue; const a = Math.atan2(p.y - cy, p.x - cx) + rnd(-.6, .6), v = rnd(3, 11); p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; } };
+    const scatter = () => { for (const p of ps) { if (p.amb) continue; const a = Math.atan2(p.y - cy, p.x - cx) + rnd(-.8, .8), v = rnd(6, 19); p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; } };
     const star = (x, y, r) => { const c = r * .18; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + c, y - c, x + r, y);
       ctx.quadraticCurveTo(x + c, y + c, x, y + r); ctx.quadraticCurveTo(x - c, y + c, x - r, y); ctx.quadraticCurveTo(x - c, y - c, x, y - r); };
     let k = 0;
@@ -99,13 +125,18 @@
       k += ((want ? 1 : 0) - k) * .08;
       const [hx, hy] = ptr && !autoOn ? [ptr.x, ptr.y] : home();
       if (want || autoOn) { cx += (hx - cx) * .18; cy += (hy - cy) * .18; }
+      // turn the shape: 3D shapes spin, flat ones sway
+      const sh = ORDER[Math.max(0, shapeI)], tt = (now - shapeT) / 1000;
+      const yaw = reduce ? .5 : sh.spin ? tt * .9 + .4 : Math.sin(tt * 1.2) * .5, pit = sh.spin ? (sh.pitch || .38) : Math.sin(tt * .8) * .16;
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw), cpt = Math.cos(pit), spt = Math.sin(pit);
       for (const p of ps) {
         p.a += .02 * p.tw;
         p.px = p.x; p.py = p.y;
         if (gathering && p.orb) { p.oa += p.os; const ex = Math.cos(p.oa) * p.orx * R, ey = Math.sin(p.oa) * p.ory * R, c = Math.cos(p.ot), s2 = Math.sin(p.ot);
           const tx = cx + ex * c - ey * s2, ty = cy + ex * s2 + ey * c; p.vx += (tx - p.x) * .05; p.vy += (ty - p.y) * .05; p.vx *= .8; p.vy *= .8; }
-        else if (gathering && !p.amb) { const tx = cx + p.sx * R, ty = cy + p.sy * R; p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vx *= .82; p.vy *= .82; }
-        else { p.vx = p.vx * .94 + p.dx * .06; p.vy = p.vy * .94 + p.dy * .06; }
+        else if (gathering && !p.amb) { const x1 = p.sx * cyw + p.sz * syw, z1 = -p.sx * syw + p.sz * cyw, y2 = p.sy * cpt - z1 * spt, z2 = p.sy * spt + z1 * cpt;
+          const f = 2.8 / (2.8 + z2); p.f += (f - p.f) * .2; const tx = cx + x1 * R * f, ty = cy + y2 * R * f; p.vx += (tx - p.x) * .04; p.vy += (ty - p.y) * .04; p.vx *= .78; p.vy *= .78; }
+        else { p.vx = p.vx * .976 + p.dx * .024; p.vy = p.vy * .976 + p.dy * .024; p.f += (1 - p.f) * .05; }
         p.x += p.vx; p.y += p.vy;
         if (!gathering) { if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; }
       }
@@ -124,7 +155,7 @@
       for (const p of ps) {
         const tw = .55 + .45 * Math.sin(p.a), sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
         ctx.fillStyle = p.ember ? `rgba(255,${110 + sp * 80 | 0},${55 + sp * 60 | 0},${.55 + .45 * tw})` : `rgba(241,237,230,${.35 + .45 * tw})`;
-        ctx.beginPath(); star(p.x, p.y, p.r * (.8 + .3 * tw + sp * .6)); ctx.fill();
+        ctx.globalAlpha = Math.min(1, Math.max(.25, (p.f - .72) * 2.2)); ctx.beginPath(); star(p.x, p.y, p.r * p.f * (.8 + .3 * tw + sp * .6)); ctx.fill(); ctx.globalAlpha = 1;
       }
       if (!reduce) raf = requestAnimationFrame(frame);
     };

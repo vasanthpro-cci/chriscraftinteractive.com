@@ -387,5 +387,8 @@ body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
   .lightup .w { color: inherit; transition: none; }
   .ladder-orb, .harbour .cell.b::after, .harbour.won .cell.b::after { transition: none; animation: none; }
 }
-/* Home hero: spark constellation (no custom cursor) */
-.grow-field[data-mode="spark"] { cursor: auto; }
+/* Home hero: spark constellation. The field runs past the hero into the next section and fades out softly. */
+.grow-field[data-mode="spark"] { --ext: 320px; cursor: auto; pointer-events: none; bottom: auto; height: calc(100% + var(--ext));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%); }
+@media (max-width: 759px) { .grow-field[data-mode="spark"] { --ext: 200px; } }

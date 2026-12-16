@@ -51,22 +51,34 @@
     });
     const assign = i => {
       const { edge, fill } = clouds[i];
-      for (const p of ps) { const src = Math.random() < .78 || !fill.length ? edge : fill; const [x, y] = src[(Math.random() * src.length) | 0];
+      for (const p of ps) { if (p.orb || p.amb) continue; const src = Math.random() < .78 || !fill.length ? edge : fill; const [x, y] = src[(Math.random() * src.length) | 0];
         p.sx = x + rnd(-.012, .012); p.sy = y + rnd(-.012, .012); }
     };
     const nextShape = () => { shapeI = (shapeI + 1) % SHAPES.length; assign(shapeI); };
-    const home = () => W >= 760 ? [W * .76, H * .5] : [W * .5, Math.min(185, H * .2)];
+    // the canvas runs past the hero into the next section and fades out there (EXT px)
+    const EXT = () => parseFloat(getComputedStyle(cv).getPropertyValue("--ext")) || 0;
+    let HH = 0;
+    const home = () => W >= 760 ? [W * .76, HH * .5] : [W * .5, Math.min(185, HH * .2)];
     const size = () => {
       const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      R = W >= 760 ? Math.min(W, H) * .3 : Math.min(W * .24, H * .1);
+      W = r.width; H = r.height; HH = H - EXT(); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = W >= 760 ? Math.min(W, HH) * .3 : Math.min(W * .24, HH * .1);
       const n = Math.round(Math.min(380, Math.max(170, W * H / 3200)));
       ps = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.2, .2), dy: rnd(-.15, .15),
         r: rnd(1.3, 3.2) * (Math.random() < .07 ? 1.8 : 1), ember: Math.random() < .55, a: rnd(0, 6.28), tw: rnd(.6, 1.6), sx: 0, sy: 0 }));
+      // ambient sparks: never join a shape, keep the whole field alive down to the next section
+      const na = Math.round(W * H / 14000);
+      for (let i = 0; i < na; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.22, .22), dy: rnd(-.18, .18), r: rnd(1, 2.4),
+        ember: Math.random() < .45, a: rnd(0, 6.28), tw: rnd(.6, 1.6), amb: true, sx: 0, sy: 0 });
+      // orbiters: fly around the formation on tilted rings while it holds
+      const no = W >= 760 ? 60 : 30;
+      for (let i = 0; i < no; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.25, .25), dy: rnd(-.2, .2), r: rnd(1.2, 2.6),
+        ember: Math.random() < .7, a: rnd(0, 6.28), tw: rnd(.6, 1.6), orb: true, oa: rnd(0, 6.28), os: rnd(.008, .018) * (Math.random() < .5 ? -1 : 1),
+        orx: rnd(1.08, 1.4), ory: rnd(.28, .55), ot: rnd(-.6, .6), px: 0, py: 0 });
       [cx, cy] = home(); shapeI = -1; assign(0);
       if (reduce) for (const p of ps) { p.x = cx + p.sx * R; p.y = cy + p.sy * R; }
     };
-    const scatter = () => { for (const p of ps) { const a = Math.atan2(p.y - cy, p.x - cx) + rnd(-.5, .5), v = rnd(2, 7); p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; } };
+    const scatter = () => { for (const p of ps) { if (p.amb) continue; const a = Math.atan2(p.y - cy, p.x - cx) + rnd(-.6, .6), v = rnd(3, 11); p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v; } };
     const star = (x, y, r) => { const c = r * .18; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + c, y - c, x + r, y);
       ctx.quadraticCurveTo(x + c, y + c, x, y + r); ctx.quadraticCurveTo(x - c, y + c, x - r, y); ctx.quadraticCurveTo(x - c, y - c, x, y - r); };
     let k = 0;
@@ -89,19 +101,26 @@
       if (want || autoOn) { cx += (hx - cx) * .18; cy += (hy - cy) * .18; }
       for (const p of ps) {
         p.a += .02 * p.tw;
-        if (gathering) { const tx = cx + p.sx * R, ty = cy + p.sy * R; p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vx *= .82; p.vy *= .82; }
+        p.px = p.x; p.py = p.y;
+        if (gathering && p.orb) { p.oa += p.os; const ex = Math.cos(p.oa) * p.orx * R, ey = Math.sin(p.oa) * p.ory * R, c = Math.cos(p.ot), s2 = Math.sin(p.ot);
+          const tx = cx + ex * c - ey * s2, ty = cy + ex * s2 + ey * c; p.vx += (tx - p.x) * .05; p.vy += (ty - p.y) * .05; p.vx *= .8; p.vy *= .8; }
+        else if (gathering && !p.amb) { const tx = cx + p.sx * R, ty = cy + p.sy * R; p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vx *= .82; p.vy *= .82; }
         else { p.vx = p.vx * .94 + p.dx * .06; p.vy = p.vy * .94 + p.dy * .06; }
         p.x += p.vx; p.y += p.vy;
         if (!gathering) { if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; }
       }
       const L = W >= 760 ? 30 : 22;
       ctx.lineWidth = 1;
-      for (let i = 0; i < ps.length; i += 1) { const a = ps[i];
+      for (let i = 0; i < ps.length; i += 1) { const a = ps[i]; if (a.orb) continue;
         for (let j = i + 1; j < ps.length; j++) { const b = ps[j]; const dx = a.x - b.x, dy = a.y - b.y;
           if (dx > L || dx < -L || dy > L || dy < -L) continue; const d = Math.hypot(dx, dy); if (d > L) continue;
           ctx.strokeStyle = `rgba(255,120,70,${(.04 + .2 * k) * (1 - d / L)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
       if (k > .05) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .7);
         g.addColorStop(0, `rgba(255,95,38,${.2 * k})`); g.addColorStop(1, "rgba(255,95,38,0)"); ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
+      // comet tails on the orbiters
+      ctx.lineCap = "round";
+      for (const p of ps) if (p.orb && gathering && k > .6) { const dx = p.x - p.px, dy = p.y - p.py;
+        ctx.strokeStyle = `rgba(255,140,90,${.3 * (k - .6) / .4})`; ctx.lineWidth = p.r * .9; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - dx * 3, p.y - dy * 3); ctx.stroke(); }
       for (const p of ps) {
         const tw = .55 + .45 * Math.sin(p.a), sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
         ctx.fillStyle = p.ember ? `rgba(255,${110 + sp * 80 | 0},${55 + sp * 60 | 0},${.55 + .45 * tw})` : `rgba(241,237,230,${.35 + .45 * tw})`;

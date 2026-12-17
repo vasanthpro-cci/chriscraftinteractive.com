@@ -212,7 +212,6 @@ body.paper footer.site .brand-name span { color: var(--ember-link); }
 .st-split-top { align-items: end; margin-bottom: 8px; }
 .st-video { border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
 .st-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.st-video-tall { aspect-ratio: 9 / 16; width: min(100%, 340px); justify-self: center; }
 .st .gallery.st-gallery { margin-top: 24px; }
 .st .gallery.st-gallery button { border-radius: 14px; border: 1px solid var(--rule); background: var(--paper-2); }
 .st .gallery.st-gallery button:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 3px; }

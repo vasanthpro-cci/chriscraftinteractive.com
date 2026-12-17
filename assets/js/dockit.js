@@ -16,9 +16,9 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/dockit/shot-${i + 1}.webp" alt="${alt}" width="720" height="1564" loading="lazy" decoding="async">`;
+    b.innerHTML = `<img src="/assets/dockit/s4/shot-${i + 1}.webp" alt="${alt}" width="720" height="1564" loading="lazy" decoding="async">`;
     b.addEventListener("click", () => {
-      opener = b; lbImg.src = `/assets/dockit/shot-${i + 1}.webp`; lbImg.alt = alt; lb.hidden = false;
+      opener = b; lbImg.src = `/assets/dockit/s4/shot-${i + 1}.webp`; lbImg.alt = alt; lb.hidden = false;
       document.body.style.overflow = "hidden"; lbClose.focus();
     });
     gal.appendChild(b);

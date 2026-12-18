@@ -1,0 +1,47 @@
+/* What's My Aura? page: the app's night-purple sky with pink-lilac glow. Loaded after studio.css. */
+body.paper.au-theme {
+  --paper: #1d1035; --paper-2: #2a1748; --ink: #f6f0ff; --ink-2: #e0d4f5; --mute: #b9a8d8;
+  --ember: #f6a6d8; --ember-ink: #f8b9e1; --ember-soft: #f6a6d8; --ember-link: #fbc8e8;
+  --night: #120923; --night-2: #1f1138; --night-line: #3b2660; --night-text: #e0d4f5; --night-mute: #b3a2d4; --hi: #ffffff;
+  --rule: #3e2866; --dim: #9a88bd; --pin: #6a4f99;
+  --pc1: #f6a6d8; --pc2: #c9a8ff; --pc3: #8fd3ff; --pcl: #3e2866; --pcr: #523481; --orb1: #ffe3f4; --orb2: #f6a6d8; --orb3: #a55bd6; --thr: 246, 166, 216;
+  color-scheme: dark;
+  background: radial-gradient(1200px 700px at 15% -10%, #4a2190 0%, transparent 60%),
+              radial-gradient(900px 700px at 100% 40%, #6b1f5c 0%, transparent 60%), var(--paper);
+}
+body.paper.au-theme .st-btn { color: #1d1035; }
+body.paper.au-theme .st-btn.ghost { color: var(--ink); }
+body.paper.au-theme .store:not(.soon) { background: #0d0618; border-color: rgba(255,255,255,.3); color: #fff; }
+body.au-theme .st-display .grad { background: linear-gradient(90deg, #ffb3dc, #d9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.au-theme .st-phone img { border-color: #0d0618; background: #0d0618; box-shadow: 0 30px 80px rgba(166, 76, 214, .35); }
+
+/* Home page card */
+.st-game.au { background: linear-gradient(135deg, #2a1456, #4a1748); border-color: #5b3a8f; }
+.st-game.au p { color: #e6daf7; }
+.au-art img { width: 100%; height: auto; display: block; }
+
+/* Try it: a small aura licence */
+.au-try { display: grid; gap: 14px; }
+.au-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.au-form input { flex: 1 1 220px; min-width: 0; font: 500 18px/1.2 var(--body); color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 999px; padding: 14px 20px; }
+.au-form input::placeholder { color: var(--dim); }
+.au-form input:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 2px; }
+.au-card { position: relative; border-radius: 26px; padding: 24px; border: 1px solid rgba(255,255,255,.16);
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)), linear-gradient(160deg, #6a3f8f, #3a1d5c);
+  box-shadow: 0 30px 70px rgba(10, 4, 24, .5); min-height: 340px; }
+.au-card .au-head { display: flex; justify-content: space-between; font: 600 11px/1.2 var(--gro); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.au-card .au-who { display: flex; gap: 16px; align-items: center; margin-top: 18px; }
+.au-card .au-emoji { width: 76px; height: 76px; flex: none; display: grid; place-items: center; font-size: 44px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.au-card h3 { font: 600 clamp(24px, 3vw, 30px)/1.1 var(--gro); margin: 6px 0 0; color: var(--hi); }
+.au-card .au-for { color: var(--mute); margin: 4px 0 0; font-size: 15px; }
+.au-rar { display: inline-block; font: 700 11px/1 var(--gro); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.au-rar[data-r="Common"] { color: #e6e1ef; } .au-rar[data-r="Rare"] { color: #8fd3ff; } .au-rar[data-r="Epic"] { color: #c9a8ff; }
+.au-rar[data-r="Legendary"] { color: #ffd36b; } .au-rar[data-r="Mythic"] { color: #ff9fd2; }
+.au-lines { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.au-lines li { background: rgba(10, 4, 24, .28); border-radius: 14px; padding: 12px 14px; font-size: 16px; color: var(--ink-2); }
+.au-lines b { display: block; font: 600 10px/1.2 var(--gro); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+.au-card.empty .au-who, .au-card.empty .au-lines { opacity: .35; filter: blur(2px); }
+.au-card.flip { animation: au-flip .7s var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+@keyframes au-flip { from { transform: perspective(900px) rotateY(80deg); opacity: .2; } to { transform: perspective(900px) rotateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .au-card.flip { animation: none; } }
+.au-fine { font-size: 14px; color: var(--mute); }

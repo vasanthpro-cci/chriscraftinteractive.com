@@ -14,6 +14,7 @@ Last updated: 18 December 2026.
 
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): free arcade game for Android and iPhone/iPad, out now. Start as a tiny speck, absorb everything smaller than you and grow into the whole universe.
 - [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android, iPhone and iPad, launching December 2026. Dock one boat in every row, column and colour of the harbour without letting boats touch.
+- [What's My Aura?](https://chriscraftinteractive.com/aura): free daily vibe check for Android and iPhone, launching December 2026. Type a name, flip the card and get today's aura, with 1,472 auras to collect.
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -52,6 +53,7 @@ Last updated: 18 December 2026.
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): trailer, screenshots, numbers and FAQ
 - [ScaleUp level map](https://chriscraftinteractive.com/scaleup-levels): all 113 levels, from a Planck speck (1.6 × 10⁻³⁵ m) to the observable universe (8.8 × 10²⁶ m)
 - [Dockit!](https://chriscraftinteractive.com/dockit): rules, harbours, a playable 5 × 5 harbour, FAQ
+- [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
 - [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads, Dockit help and beta
 
 ## Policies

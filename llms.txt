@@ -57,6 +57,7 @@ Last updated: 16 December 2026.
 
 - [Privacy policy](https://chriscraftinteractive.com/privacy): what each game collects, by service; GDPR, US state and India DPDP rights; children
 - [Dockit privacy policy](https://chriscraftinteractive.com/dockit-privacy): Dockit: Harbour Logic Puzzle only; progress stays on the device, Google AdMob is the only outside service
+- [What's My Aura? privacy policy](https://chriscraftinteractive.com/aura-privacy): What's My Aura? only; names and profiles stay on the device, Google AdMob ads, optional Remove ads purchase through the stores
 - [Terms of use](https://chriscraftinteractive.com/terms): licence, virtual items, purchases, refunds, fair play
 - [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Accessibility](https://chriscraftinteractive.com/accessibility)

@@ -2,7 +2,7 @@
 
 > ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, launching December 2026). Both games are free, need no account, and save progress on the player's own device.
 
-Last updated: 16 December 2026.
+Last updated: 18 December 2026.
 
 - Website: https://chriscraftinteractive.com/
 - Email (players, press and business): support@chriscraftinteractive.com
@@ -42,7 +42,8 @@ Last updated: 16 December 2026.
 - Help when stuck: tips that explain the next step, Captain's call, Auto X
 - Levels play offline; adverts need a connection
 - Privacy: no account, no sign-in, no permissions, no analytics; progress stays on the device; the only third-party service is Google AdMob (with Google's consent message and, on iPhone and iPad, Apple's tracking prompt)
-- Status: Android in closed testing on Google Play, iOS in App Store review; public release soon
+- Status: out now on the App Store (iPhone and iPad); Android in closed testing on Google Play, public release soon
+- App Store: https://apps.apple.com/app/id6847608234
 - Google Play (public once released): https://play.google.com/store/apps/details?id=app.dockit.game
 
 ## Pages

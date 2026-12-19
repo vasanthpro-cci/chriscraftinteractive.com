@@ -42,12 +42,11 @@
 
   /* ---------- Screenshot gallery ---------- */
   const shots = [
-    "Home: type any name and reveal today's aura",
+    "Home: today's aura, your streak and the name box",
     "The reveal: tap the mystic card to flip it",
-    "Your Aura Licence: rarity, prophecy, green flag, red flag and a dare",
-    "Vibe Match: two names, one match score for today",
-    "Collection: 1,472 auras from Common to Mythic",
-    "Weekly recap of your last seven auras"
+    "Your Aura Licence: rarity, stats, prophecy, green flag and red flag",
+    "Vibe Match: two names and today's match score",
+    "Collection: 1,472 auras from Common to Mythic"
   ];
   const gal = $("gallery"); if (!gal) return;
   const lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close");
@@ -56,9 +55,9 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/aura/shot-${i + 1}.jpg" alt="${alt}" width="720" height="1280" loading="lazy" decoding="async">`;
+    b.innerHTML = `<img src="/assets/aura/screen-${i + 1}.jpg" alt="${alt}" width="720" height="1152" loading="lazy" decoding="async">`;
     b.addEventListener("click", () => {
-      opener = b; lbImg.src = `/assets/aura/shot-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
+      opener = b; lbImg.src = `/assets/aura/screen-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
       document.body.style.overflow = "hidden"; lbClose.focus();
     });
     gal.appendChild(b);

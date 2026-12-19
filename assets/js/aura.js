@@ -42,10 +42,10 @@
 
   /* ---------- Screenshot gallery ---------- */
   const shots = [
-    "Home: today's aura, your streak and the name box",
     "The reveal: tap the mystic card to flip it",
     "Your Aura Licence: rarity, stats, prophecy, green flag and red flag",
-    "Vibe Match: two names and today's match score",
+    "Vibe Match: type two names to check your vibe",
+    "Vibe Match result: today's match score and a dare for you both",
     "Collection: 1,472 auras from Common to Mythic"
   ];
   const gal = $("gallery"); if (!gal) return;
@@ -55,9 +55,9 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/aura/screen-${i + 1}.jpg" alt="${alt}" width="720" height="1152" loading="lazy" decoding="async">`;
+    b.innerHTML = `<img src="/assets/aura/tall-${i + 1}.jpg" alt="${alt}" width="720" height="1560" loading="lazy" decoding="async">`;
     b.addEventListener("click", () => {
-      opener = b; lbImg.src = `/assets/aura/screen-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
+      opener = b; lbImg.src = `/assets/aura/tall-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
       document.body.style.overflow = "hidden"; lbClose.focus();
     });
     gal.appendChild(b);

@@ -105,9 +105,9 @@ body.au-theme .st { background:
 .au-r.rare { --c: #8fd3ff; } .au-r.epic { --c: #d2b6ff; } .au-r.leg { --c: #ffd36b; } .au-r.myth { --c: #ff9fd2; }
 
 /* Screenshot gallery and viewer */
-.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 236px); gap: 18px; overflow-x: auto; padding: 32px 4px 20px; margin: 0 -4px;
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 210px); gap: 18px; overflow-x: auto; padding: 32px 4px 20px; margin: 0 -4px;
   scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
-.gallery button { all: unset; cursor: zoom-in; border-radius: 26px; scroll-snap-align: start; overflow: hidden; border: 6px solid #0b0516; background: #0b0516;
+.gallery button { all: unset; cursor: zoom-in; border-radius: 22px; scroll-snap-align: start; overflow: hidden; aspect-ratio: 9 / 19.5; background: #0b0516;
   box-shadow: 0 24px 50px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
 .gallery img { width: 100%; height: auto; display: block; transition: transform 400ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .gallery button:hover img { transform: scale(1.03); } }

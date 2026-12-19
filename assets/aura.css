@@ -27,18 +27,26 @@ body.au-theme .st { background:
   background-size: auto, auto, 340px 340px, 420px 420px, 520px 520px, 380px 380px, auto; }
 
 /* Hero phone with a soft orbit, like the store art */
-.au-hero-art { position: relative; justify-self: center; width: min(310px, 100%); pointer-events: none; isolation: isolate; }
+.au-hero-art { position: relative; justify-self: center; width: min(290px, 100%); pointer-events: none; isolation: isolate; }
 .au-hero-art::before { content: ""; position: absolute; inset: -14% -42%; border-radius: 50%; border: 1.5px solid rgba(228, 181, 255, .35); transform: rotate(-18deg); z-index: -1; }
 .au-hero-art::after { content: ""; position: absolute; inset: 8% -10%; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(214, 109, 214, .45), transparent); filter: blur(10px); }
-.au-hero-art img { position: relative; width: 100%; height: auto; display: block; border-radius: 38px; border: 8px solid #0b0516; background: #0b0516;
-  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255,255,255,.08); }
+/* Galaxy S25 Ultra style frame: flat titanium sides, squarer corners, a small centred camera hole */
+.s25 { position: relative; aspect-ratio: 9 / 19.5; border-radius: 30px; padding: 3px;
+  background: linear-gradient(135deg, #d9d6df 0%, #8d8996 22%, #5b5763 50%, #a9a5b1 78%, #e4e1ea 100%);
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(255,255,255,.35); }
+.s25-screen { position: relative; height: 100%; border-radius: 27px; overflow: hidden; background: #000; border: 6px solid #050308; }
+.s25-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 21px; }
+.s25-cam { position: absolute; top: 9px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a2f45 0 25%, #07080d 55%); box-shadow: 0 0 0 1.5px #000; }
+.s25-btn { position: absolute; right: -2px; width: 3px; border-radius: 0 2px 2px 0; background: linear-gradient(90deg, #6e6a77, #b7b3bf); }
+.s25-btn.b1 { top: 18%; height: 11%; } .s25-btn.b2 { top: 32%; height: 6%; }
 .au-chip { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px;
   background: rgba(20, 10, 38, .85); border: 1px solid var(--au-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   font: 600 13px/1 var(--gro); color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.35); white-space: nowrap; }
-.au-chip i { width: 9px; height: 9px; border-radius: 50%; }
+.au-chip i { display: block; flex: none; width: 9px; height: 9px; border-radius: 50%; }
 .au-chip.c1 { top: 14%; left: -30%; animation: au-float 6s ease-in-out infinite; }
-.au-chip.c2 { bottom: 16%; right: -24%; animation: au-float 7s ease-in-out -2s infinite; }
+.au-chip.c2 { bottom: 5%; right: -24%; animation: au-float 7s ease-in-out -2s infinite; }
 .au-chip .lg { background: #ffd36b; box-shadow: 0 0 10px #ffd36b; } .au-chip .my { background: #ff9fd2; box-shadow: 0 0 10px #ff9fd2; }
 @keyframes au-float { 50% { transform: translateY(-10px); } }
 

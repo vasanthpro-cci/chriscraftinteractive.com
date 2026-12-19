@@ -1,47 +1,128 @@
-/* What's My Aura? page: the app's night-purple sky with pink-lilac glow. Loaded after studio.css. */
+/* What's My Aura? page: the app's night-purple sky with a pink-lilac glow. Loaded after studio.css. */
 body.paper.au-theme {
-  --paper: #1d1035; --paper-2: #2a1748; --ink: #f6f0ff; --ink-2: #e0d4f5; --mute: #b9a8d8;
+  --paper: #1a0e31; --paper-2: #26163f; --ink: #f6f0ff; --ink-2: #ddd0f3; --mute: #b5a4d6;
   --ember: #f6a6d8; --ember-ink: #f8b9e1; --ember-soft: #f6a6d8; --ember-link: #fbc8e8;
-  --night: #120923; --night-2: #1f1138; --night-line: #3b2660; --night-text: #e0d4f5; --night-mute: #b3a2d4; --hi: #ffffff;
-  --rule: #3e2866; --dim: #9a88bd; --pin: #6a4f99;
-  --pc1: #f6a6d8; --pc2: #c9a8ff; --pc3: #8fd3ff; --pcl: #3e2866; --pcr: #523481; --orb1: #ffe3f4; --orb2: #f6a6d8; --orb3: #a55bd6; --thr: 246, 166, 216;
+  --night: #100720; --night-2: #1c1034; --night-line: #33215a; --night-text: #ddd0f3; --night-mute: #ab9acd; --hi: #ffffff;
+  --rule: #38255e; --dim: #9a88bd; --pin: #6a4f99;
+  --au-card: rgba(255, 255, 255, .055); --au-line: rgba(255, 255, 255, .11);
+  --au-grad: linear-gradient(95deg, #ffb3dc 0%, #e4b5ff 55%, #b9c4ff 100%);
   color-scheme: dark;
-  background: radial-gradient(1200px 700px at 15% -10%, #4a2190 0%, transparent 60%),
-              radial-gradient(900px 700px at 100% 40%, #6b1f5c 0%, transparent 60%), var(--paper);
 }
-body.paper.au-theme .st-btn { color: #1d1035; }
-body.paper.au-theme .st-btn.ghost { color: var(--ink); }
-body.paper.au-theme .store:not(.soon) { background: #0d0618; border-color: rgba(255,255,255,.3); color: #fff; }
-body.au-theme .st-display .grad { background: linear-gradient(90deg, #ffb3dc, #d9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-body.au-theme .st-phone img { border-color: #0d0618; background: #0d0618; box-shadow: 0 30px 80px rgba(166, 76, 214, .35); }
+body.paper.au-theme .st-btn { background: var(--au-grad); color: #1a0e31; }
+body.paper.au-theme .st-btn.ghost { background: transparent; color: var(--ink); }
+body.paper.au-theme .store:not(.soon) { background: #0b0516; border-color: rgba(255,255,255,.3); color: #fff; }
+body.au-theme .grad, body.au-theme .st em { background: var(--au-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.au-theme .st-display .dot { color: #e4b5ff; }
+
+/* A starry sky behind the light sections */
+body.au-theme .st { background:
+  radial-gradient(1100px 700px at 12% -5%, rgba(122, 61, 214, .45), transparent 60%),
+  radial-gradient(900px 800px at 105% 30%, rgba(176, 54, 140, .32), transparent 60%),
+  radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.7), transparent 1.5px),
+  radial-gradient(1px 1px at 70% 12%, rgba(255,255,255,.55), transparent 1.5px),
+  radial-gradient(1.5px 1.5px at 85% 60%, rgba(255,255,255,.5), transparent 2px),
+  radial-gradient(1px 1px at 40% 75%, rgba(255,255,255,.5), transparent 1.5px),
+  var(--paper);
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, no-repeat;
+  background-size: auto, auto, 340px 340px, 420px 420px, 520px 520px, 380px 380px, auto; }
+
+/* Hero phone with a soft orbit, like the store art */
+.au-hero-art { position: relative; justify-self: center; width: min(310px, 100%); pointer-events: none; isolation: isolate; }
+.au-hero-art::before { content: ""; position: absolute; inset: -14% -42%; border-radius: 50%; border: 1.5px solid rgba(228, 181, 255, .35); transform: rotate(-18deg); z-index: -1; }
+.au-hero-art::after { content: ""; position: absolute; inset: 8% -10%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 109, 214, .45), transparent); filter: blur(10px); }
+.au-hero-art img { position: relative; width: 100%; height: auto; display: block; border-radius: 38px; border: 8px solid #0b0516; background: #0b0516;
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255,255,255,.08); }
+.au-chip { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px;
+  background: rgba(20, 10, 38, .85); border: 1px solid var(--au-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font: 600 13px/1 var(--gro); color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.35); white-space: nowrap; }
+.au-chip i { width: 9px; height: 9px; border-radius: 50%; }
+.au-chip.c1 { top: 14%; left: -30%; animation: au-float 6s ease-in-out infinite; }
+.au-chip.c2 { bottom: 16%; right: -24%; animation: au-float 7s ease-in-out -2s infinite; }
+.au-chip .lg { background: #ffd36b; box-shadow: 0 0 10px #ffd36b; } .au-chip .my { background: #ff9fd2; box-shadow: 0 0 10px #ff9fd2; }
+@keyframes au-float { 50% { transform: translateY(-10px); } }
+
+/* How it works: three steps */
+.au-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+.au-step { background: var(--au-card); border: 1px solid var(--au-line); border-radius: 22px; overflow: hidden; }
+.au-step figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #120824; border-bottom: 1px solid var(--au-line); }
+.au-step figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.au-step .t { padding: 22px 24px 26px; }
+.au-step .t span { font: 600 12px/1 var(--gro); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.au-step h3 { font: 500 24px/1.15 var(--gro); letter-spacing: -.015em; margin: 10px 0 8px; color: var(--hi); }
+.au-step p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+/* Try it */
+.au-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; max-width: 460px; }
+.au-form input { flex: 1 1 220px; min-width: 0; font: 500 17px/1.2 var(--body); color: var(--ink); background: rgba(255,255,255,.07); border: 1px solid var(--au-line); border-radius: 999px; padding: 15px 22px; }
+.au-form input::placeholder { color: var(--dim); }
+.au-form input:focus-visible { outline: 2px solid #e4b5ff; outline-offset: 2px; }
+.au-form .st-btn { padding-inline: 26px; }
+.au-fine { font-size: 14px; color: var(--mute); margin: 12px 0 0; }
+.au-try { display: grid; justify-items: center; }
+.au-card { position: relative; width: min(420px, 100%); border-radius: 28px; padding: 24px; border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)), linear-gradient(160deg, #6b3f93, #3b1c60 70%, #4a1a55);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 80px -20px rgba(214, 109, 214, .4); min-height: 400px; }
+.au-card .au-head { display: flex; justify-content: space-between; gap: 12px; font: 600 11px/1.2 var(--gro); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.6); padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.au-card .au-who { display: flex; gap: 16px; align-items: center; margin-top: 20px; }
+.au-card .au-emoji { width: 78px; height: 78px; flex: none; display: grid; place-items: center; font-size: 44px; border-radius: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); }
+.au-card h3 { font: 600 clamp(24px, 3vw, 30px)/1.1 var(--gro); margin: 8px 0 0; color: #fff; letter-spacing: -.01em; }
+.au-card .au-for { color: rgba(255,255,255,.7); margin: 4px 0 0; font-size: 15px; }
+.au-rar { display: inline-block; font: 700 11px/1 var(--gro); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.au-rar[data-r="Common"] { color: #e6e1ef; } .au-rar[data-r="Rare"] { color: #8fd3ff; } .au-rar[data-r="Epic"] { color: #d2b6ff; }
+.au-rar[data-r="Legendary"] { color: #ffd36b; } .au-rar[data-r="Mythic"] { color: #ff9fd2; }
+.au-lines { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.au-lines li { background: rgba(10, 4, 24, .3); border-radius: 14px; padding: 12px 14px; font-size: 16px; color: #f1e9ff; }
+.au-lines b { display: block; font: 600 10px/1.2 var(--gro); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+/* Sealed card before the first reveal */
+.au-seal { position: absolute; inset: 0; display: none; place-items: center; align-content: center; gap: 22px; text-align: center; border-radius: inherit;
+  background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.12), transparent 55%), linear-gradient(160deg, #241040, #120824); }
+.au-seal .orb { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font: 600 64px/1 var(--gro); color: #fff;
+  background: radial-gradient(circle at 35% 30%, #fff 0, #cdb6ff 18%, #7a54c8 55%, #2a1550 100%);
+  box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 0 0 22px rgba(255,255,255,.03), 0 0 60px rgba(205, 182, 255, .5); }
+.au-seal p { margin: 0; font: 600 13px/1.4 var(--gro); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.au-card.empty .au-seal { display: grid; }
+.au-card.flip { animation: au-flip .7s var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+@keyframes au-flip { from { transform: perspective(900px) rotateY(80deg); opacity: .2; } to { transform: perspective(900px) rotateY(0); opacity: 1; } }
+
+/* Rarities */
+.au-rars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 44px; }
+.au-r { --c: #e6e1ef; position: relative; padding: 24px 20px 22px; border-radius: 20px; background: var(--au-card); border: 1px solid var(--au-line); overflow: hidden; }
+.au-r::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
+.au-r::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 30%, transparent), transparent); }
+.au-r .e { font-size: 34px; line-height: 1; }
+.au-r h3 { font: 600 13px/1 var(--gro); letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin: 18px 0 8px; }
+.au-r b { display: block; font: 500 40px/1 var(--gro); letter-spacing: -.03em; color: var(--hi); }
+.au-r p { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
+.au-r.rare { --c: #8fd3ff; } .au-r.epic { --c: #d2b6ff; } .au-r.leg { --c: #ffd36b; } .au-r.myth { --c: #ff9fd2; }
+
+/* Screenshot gallery and viewer */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 236px); gap: 18px; overflow-x: auto; padding: 32px 4px 20px; margin: 0 -4px;
+  scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
+.gallery button { all: unset; cursor: zoom-in; border-radius: 26px; scroll-snap-align: start; overflow: hidden; border: 6px solid #0b0516; background: #0b0516;
+  box-shadow: 0 24px 50px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+.gallery img { width: 100%; height: auto; display: block; transition: transform 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .gallery button:hover img { transform: scale(1.03); } }
+.gallery button:focus-visible { outline: 2px solid #e4b5ff; outline-offset: 3px; }
+.gal-nav { display: flex; gap: 8px; justify-content: flex-end; margin-top: -4px; }
+.st .gal-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--au-line); background: var(--au-card); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform 160ms var(--ease-out); }
+.gal-nav button:active { transform: scale(.94); }
+.gal-nav svg { width: 18px; height: 18px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(8, 3, 18, .92); }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-height: calc(100dvh - 48px); max-width: 100%; width: auto; border-radius: 24px; }
+.lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--au-line); background: #26163f; color: #fff; font-size: 28px; cursor: pointer; }
 
 /* Home page card */
 .st-game.au { background: linear-gradient(135deg, #2a1456, #4a1748); border-color: #5b3a8f; }
 .st-game.au p { color: #e6daf7; }
 .au-art img { width: 100%; height: auto; display: block; }
 
-/* Try it: a small aura licence */
-.au-try { display: grid; gap: 14px; }
-.au-form { display: flex; gap: 10px; flex-wrap: wrap; }
-.au-form input { flex: 1 1 220px; min-width: 0; font: 500 18px/1.2 var(--body); color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 999px; padding: 14px 20px; }
-.au-form input::placeholder { color: var(--dim); }
-.au-form input:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 2px; }
-.au-card { position: relative; border-radius: 26px; padding: 24px; border: 1px solid rgba(255,255,255,.16);
-  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)), linear-gradient(160deg, #6a3f8f, #3a1d5c);
-  box-shadow: 0 30px 70px rgba(10, 4, 24, .5); min-height: 340px; }
-.au-card .au-head { display: flex; justify-content: space-between; font: 600 11px/1.2 var(--gro); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
-.au-card .au-who { display: flex; gap: 16px; align-items: center; margin-top: 18px; }
-.au-card .au-emoji { width: 76px; height: 76px; flex: none; display: grid; place-items: center; font-size: 44px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
-.au-card h3 { font: 600 clamp(24px, 3vw, 30px)/1.1 var(--gro); margin: 6px 0 0; color: var(--hi); }
-.au-card .au-for { color: var(--mute); margin: 4px 0 0; font-size: 15px; }
-.au-rar { display: inline-block; font: 700 11px/1 var(--gro); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
-.au-rar[data-r="Common"] { color: #e6e1ef; } .au-rar[data-r="Rare"] { color: #8fd3ff; } .au-rar[data-r="Epic"] { color: #c9a8ff; }
-.au-rar[data-r="Legendary"] { color: #ffd36b; } .au-rar[data-r="Mythic"] { color: #ff9fd2; }
-.au-lines { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
-.au-lines li { background: rgba(10, 4, 24, .28); border-radius: 14px; padding: 12px 14px; font-size: 16px; color: var(--ink-2); }
-.au-lines b { display: block; font: 600 10px/1.2 var(--gro); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
-.au-card.empty .au-who, .au-card.empty .au-lines { opacity: .35; filter: blur(2px); }
-.au-card.flip { animation: au-flip .7s var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
-@keyframes au-flip { from { transform: perspective(900px) rotateY(80deg); opacity: .2; } to { transform: perspective(900px) rotateY(0); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .au-card.flip { animation: none; } }
-.au-fine { font-size: 14px; color: var(--mute); }
+@media (max-width: 900px) {
+  .au-steps { grid-template-columns: 1fr; max-width: 480px; }
+  .au-rars { grid-template-columns: repeat(2, 1fr); } .au-r.myth { grid-column: span 2; }
+  .au-chip.c1 { left: -14%; } .au-chip.c2 { right: -10%; }
+  .au-hero-art { width: min(260px, 72%); margin-top: 24px; }
+}
+@media (max-width: 520px) { .au-r b { font-size: 30px; } .gal-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .au-card.flip, .au-chip { animation: none; } .gallery img { transition: none; } }

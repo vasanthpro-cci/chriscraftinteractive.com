@@ -55,9 +55,9 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/aura/tall-${i + 1}.jpg" alt="${alt}" width="720" height="1560" loading="lazy" decoding="async">`;
+    b.innerHTML = `<img src="/assets/aura/clean-${i + 1}.jpg" alt="${alt}" width="720" height="1560" loading="lazy" decoding="async">`;
     b.addEventListener("click", () => {
-      opener = b; lbImg.src = `/assets/aura/tall-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
+      opener = b; lbImg.src = `/assets/aura/clean-${i + 1}.jpg`; lbImg.alt = alt; lb.hidden = false;
       document.body.style.overflow = "hidden"; lbClose.focus();
     });
     gal.appendChild(b);

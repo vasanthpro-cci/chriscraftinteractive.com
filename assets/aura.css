@@ -37,7 +37,7 @@ body.au-theme .st { background:
   box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(255,255,255,.35); }
 .s25-screen { position: relative; height: 100%; border-radius: 27px; overflow: hidden; background: #000; border: 6px solid #050308; }
 .s25-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 21px; }
-.s25-cam { position: absolute; top: 9px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+.s25-cam { position: absolute; top: 11px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #2a2f45 0 25%, #07080d 55%); box-shadow: 0 0 0 1.5px #000; }
 .s25-btn { position: absolute; right: -2px; width: 3px; border-radius: 0 2px 2px 0; background: linear-gradient(90deg, #6e6a77, #b7b3bf); }
 .s25-btn.b1 { top: 18%; height: 11%; } .s25-btn.b2 { top: 32%; height: 6%; }
@@ -109,6 +109,9 @@ body.au-theme .st { background:
   scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
 .gallery button { all: unset; cursor: zoom-in; border-radius: 22px; scroll-snap-align: start; overflow: hidden; aspect-ratio: 9 / 19.5; background: #0b0516;
   box-shadow: 0 24px 50px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+.gallery button { position: relative; }
+.gallery button::after { content: ""; position: absolute; top: 2.2%; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a2f45 0 25%, #050508 55%); box-shadow: 0 0 0 1.5px #000; pointer-events: none; }
 .gallery img { width: 100%; height: auto; display: block; transition: transform 400ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .gallery button:hover img { transform: scale(1.03); } }
 .gallery button:focus-visible { outline: 2px solid #e4b5ff; outline-offset: 3px; }

@@ -46,7 +46,7 @@
     "Your Aura Licence: rarity, stats, prophecy, green flag and red flag",
     "Vibe Match: type two names to check your vibe",
     "Vibe Match result: today's match score and a dare for you both",
-    "Collection: 1,472 auras from Common to Mythic"
+    "Collection: unlimited auras from Common to Mythic"
   ];
   const gal = $("gallery"); if (!gal) return;
   const lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close");

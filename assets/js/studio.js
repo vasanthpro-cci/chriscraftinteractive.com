@@ -10,7 +10,7 @@
      scatter the moment it stops, and come back as a different shape next time ---------- */
   if (cv && cv.dataset.mode === "spark") {
     const ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, ps = [], ptr = null, last = 0, raf = 0, vis = true, cx = 0, cy = 0, R = 100, deep = [], bokeh = [], objs = [], par = { x: 0, y: 0 };
+    let W = 0, H = 0, dpr = 1, ps = [], ptr = null, last = 0, raf = 0, vis = true, cx = 0, cy = 0, R = 100;
     let gathering = false, shapeI = -1, autoAt = 0, autoOn = false;
     const rnd = (a, b) => a + Math.random() * (b - a);
     // Shapes are drawn once on a small canvas, then read back as points (outline heavy, some fill).
@@ -71,10 +71,21 @@
         if (Math.random() < .76) { const o = Math.random() < .5 ? 0 : Math.PI; return [Math.cos(a + o) * .36, y, Math.sin(a + o) * .36]; }
         const yy = Math.round(y / .16) * .16, aa = yy * 6.5, t = rnd(-1, 1); return [Math.cos(aa) * .36 * t, yy, Math.sin(aa) * .36 * t]; } },
       { name: "gem", spin: true, pt: () => { const [a, b] = pick(GEM); return seg(a, b); } },
+      // What's My Aura?: the crystal ball on its stand, and the glowing aura ring
+      { name: "crystal", spin: true, pitch: .22, pt: () => { const m = Math.random();
+        if (m < .55) { const p = sph(.62); return [p[0], p[1] - .18, p[2]]; }
+        if (m < .7) { const t = rnd(0, T), y = rnd(-.5, .2), r = .22 * Math.sin((y + .5) * 4.5) + .05; return [Math.cos(t + y * 6) * r, y - .18, Math.sin(t + y * 6) * r]; }
+        const t = rnd(0, T), h = Math.random(); if (h < .35) return [Math.cos(t) * .34, .5, Math.sin(t) * .34];
+        if (h < .7) return [Math.cos(t) * .5, .78, Math.sin(t) * .5]; const y = rnd(.5, .78), r = .34 + (y - .5) / .28 * .16; return [Math.cos(t) * r, y, Math.sin(t) * r]; } },
+      { name: "aura", spin: true, pitch: .95, pt: () => { const m = Math.random(), t = rnd(0, T);
+        if (m < .4) return [Math.cos(t) * .9, rnd(-.02, .02), Math.sin(t) * .9];
+        if (m < .65) { const r = .72, a = .5; const x = Math.cos(t) * r, z = Math.sin(t) * r; return [x, z * Math.sin(a), z * Math.cos(a)]; }
+        if (m < .85) { const r = .55, a = -.55; const x = Math.cos(t) * r, z = Math.sin(t) * r; return [x * Math.cos(a), x * Math.sin(a), z]; }
+        const p = sph(rnd(.05, .3)); return p; } },
     ];
     // order: flat and 3D take turns
     const byName = n => [...flat, ...S3].find(x => x.name === n);
-    const ORDER = ["spark", "cube", "rocket", "globe", "boat", "torus", "gull", "saturn", "controller", "helix", "anchor", "gem"].map(byName);
+    const ORDER = ["spark", "crystal", "cube", "aura", "rocket", "globe", "boat", "torus", "gull", "saturn", "controller", "helix", "anchor", "gem"].map(byName);
     let shapeT = 0;
     const assign = i => {
       const sh = ORDER[i];
@@ -101,12 +112,6 @@
       for (let i = 0; i < no; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, dx: rnd(-.25, .25), dy: rnd(-.2, .2), r: rnd(1.2, 2.6),
         ember: Math.random() < .7, a: rnd(0, 6.28), tw: rnd(.6, 1.6), orb: true, oa: rnd(0, 6.28), os: rnd(.008, .018) * (Math.random() < .5 ? -1 : 1),
         orx: rnd(1.08, 1.4), ory: rnd(.28, .55), ot: rnd(-.6, .6), px: 0, py: 0, f: 1 });
-      // 3D depth field: particles fly slowly toward the viewer, plus a few soft out-of-focus embers up front
-      deep = Array.from({ length: W >= 760 ? 150 : 70 }, () => ({ x: rnd(-1.6, 1.6), y: rnd(-1, 1), z: rnd(.15, 1), ember: Math.random() < .6, a: rnd(0, 6.28) }));
-      bokeh = Array.from({ length: W >= 760 ? 9 : 4 }, () => ({ x: rnd(0, W), y: rnd(0, HH), r: rnd(14, 46), d: rnd(.4, 1), vx: rnd(-.12, .12), vy: rnd(-.1, .06), a: rnd(0, 6.28) }));
-      const globe = Array.from({ length: 110 }, (_, i) => { const y = 1 - 2 * (i + .5) / 110, rr = Math.sqrt(1 - y * y), th = i * 2.39996; return [Math.cos(th) * rr, y, Math.sin(th) * rr, Math.random() < .5]; });
-      const ring = Array.from({ length: 96 }, (_, i) => { const u = i / 96 * 6.283, v = (i % 6) / 6 * 6.283, rr = 1 + .22 * Math.cos(v); return [Math.cos(u) * rr, .22 * Math.sin(v), Math.sin(u) * rr, Math.random() < .65]; });
-      objs = [{ pts: globe, x: .47, y: .17, r: .07, sp: .35, tilt: .35, ph: 0 }, { pts: ring, x: .89, y: .2, r: .06, sp: -.5, tilt: 1.05, ph: 2 }];
       [cx, cy] = home(); shapeI = -1; assign(0);
       if (reduce) for (const p of ps) { p.x = cx + p.sx * R; p.y = cy + p.sy * R; }
     };
@@ -117,39 +122,6 @@
     const frame = now => {
       raf = 0; if (!vis) return;
       ctx.clearRect(0, 0, W, H);
-      // pointer parallax for the depth layers
-      const tpx = ptr ? (ptr.x / W - .5) : Math.sin(now / 5200) * .18, tpy = ptr ? (ptr.y / HH - .5) : Math.cos(now / 6100) * .12;
-      par.x += (tpx - par.x) * .04; par.y += (tpy - par.y) * .04;
-      const fx = W * .5, fy = HH * .5, fs = Math.max(W, HH) * .5;
-      for (const d of deep) {
-        if (!reduce) { d.z -= .0016; d.a += .03; }
-        if (d.z < .08) { d.z = 1; d.x = rnd(-1.6, 1.6); d.y = rnd(-1, 1); }
-        const iz = 1 / d.z, x = fx + (d.x * fs - par.x * 90) * iz * .5, y = fy + (d.y * fs - par.y * 70) * iz * .5;
-        if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
-        const near = 1 - d.z, al = Math.min(1, near * 1.6) * (.45 + .25 * Math.sin(d.a)), r = .5 + near * near * 3.2;
-        ctx.fillStyle = d.ember ? `rgba(255,128,70,${al})` : `rgba(241,237,230,${al * .8})`;
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
-        if (near > .7) { ctx.strokeStyle = d.ember ? `rgba(255,128,70,${al * .35})` : `rgba(241,237,230,${al * .3})`; ctx.lineWidth = r * .8; ctx.beginPath();
-          ctx.moveTo(x, y); ctx.lineTo(x - (x - fx) * .04 * near, y - (y - fy) * .04 * near); ctx.stroke(); }
-      }
-      for (const o of bokeh) {
-        if (!reduce) { o.x += o.vx; o.y += o.vy; o.a += .006; }
-        if (o.x < -60) o.x = W + 60; if (o.x > W + 60) o.x = -60; if (o.y < -60) o.y = HH + 60; if (o.y > HH + 60) o.y = -60;
-        const x = o.x - par.x * 160 * o.d, y = o.y - par.y * 110 * o.d, al = (.11 + .06 * Math.sin(o.a)) * o.d;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, o.r); g.addColorStop(0, `rgba(255,120,60,${al * 1.6})`); g.addColorStop(.6, `rgba(255,110,55,${al})`); g.addColorStop(1, "rgba(255,110,55,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, o.r, 0, 6.283); ctx.fill();
-      }
-      // two small 3D particle objects floating in the empty corners: a globe and a tilted ring
-      if (W >= 760) for (const ob of objs) {
-        const t = reduce ? 0 : now / 1000, ox = W * ob.x - par.x * 50, oy = HH * ob.y - par.y * 36 + Math.sin(t * .7 + ob.ph) * 8, r = Math.min(W, HH) * ob.r;
-        const yw = t * ob.sp + ob.ph, cyy = Math.cos(yw), syy = Math.sin(yw), ct = Math.cos(ob.tilt), st = Math.sin(ob.tilt);
-        for (const q of ob.pts) {
-          const x1 = q[0] * cyy + q[2] * syy, z1 = -q[0] * syy + q[2] * cyy, y2 = q[1] * ct - z1 * st, z2 = q[1] * st + z1 * ct;
-          const f = 2.6 / (2.6 + z2), dep = (1 - z2) / 2, al = .15 + .75 * dep;
-          ctx.fillStyle = q[3] ? `rgba(255,128,70,${al})` : `rgba(241,237,230,${al * .85})`;
-          ctx.beginPath(); ctx.arc(ox + x1 * r * f, oy + y2 * r * f, (.6 + 1.5 * dep) * f, 0, 6.283); ctx.fill();
-        }
-      }
       const moving = ptr && now - last < 160;
       let want;
       if (ptr && now - last < 3000) { want = moving; autoOn = false; }

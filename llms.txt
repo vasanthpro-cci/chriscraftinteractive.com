@@ -1,8 +1,8 @@
 # ChrisCraft Interactive
 
-> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, launching December 2026). Both games are free, need no account, and save progress on the player's own device.
+> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, out now on the App Store). What's My Aura? and One Swoop Sweep are coming soon. The games are free, need no account, and save progress on the player's own device.
 
-Last updated: 18 December 2026.
+Last updated: 22 December 2026.
 
 - Website: https://chriscraftinteractive.com/
 - Email (players, press and business): support@chriscraftinteractive.com
@@ -15,6 +15,7 @@ Last updated: 18 December 2026.
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): free arcade game for Android and iPhone/iPad, out now. Start as a tiny speck, absorb everything smaller than you and grow into the whole universe.
 - [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android, iPhone and iPad, launching December 2026. Dock one boat in every row, column and colour of the harbour without letting boats touch.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): free daily vibe check for Android and iPhone, launching December 2026. Type a name, flip the card and get today's aura, with unlimited auras to collect.
+- [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): free path puzzle for Android, iPhone and iPad, coming soon. Guide a robot vacuum over every tile in one path and finish on the dock.
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -47,6 +48,18 @@ Last updated: 18 December 2026.
 - App Store: https://apps.apple.com/app/id6847608234
 - Google Play (public once released): https://play.google.com/store/apps/details?id=app.dockit.game
 
+## One Swoop Sweep – key facts
+
+- Store name: "One Swoop Sweep: Path Puzzle"
+- Genre: path (one-line) puzzle. Rules: cover every open tile exactly once, pick up the numbered junk in order, go around the sleeping cat and finish on the charging dock. Puddles must be crossed straight, rugs force a turn and arrow mats set the exit direction.
+- Platforms: Android phones and tablets; iPhone and iPad
+- Price: free, with ads (a banner in rooms, an occasional full-screen ad after a finished room from level 11, optional reward ads for extra hints); no in-app purchases
+- 500 rooms across 20 themed towns, each with exactly one solution; a new daily room with a streak
+- 25 robots to unlock with stars; 3 free hints in every room
+- Relaxed mode, colorblind helpers, left-handed layout, calm motion; rooms play offline
+- Made for players aged 13 and over
+- Status: coming soon to Google Play and the App Store
+
 ## Pages
 
 - [Home](https://chriscraftinteractive.com/): the studio and its games
@@ -54,6 +67,7 @@ Last updated: 18 December 2026.
 - [ScaleUp level map](https://chriscraftinteractive.com/scaleup-levels): all 113 levels, from a Planck speck (1.6 × 10⁻³⁵ m) to the observable universe (8.8 × 10²⁶ m)
 - [Dockit!](https://chriscraftinteractive.com/dockit): rules, harbours, a playable 5 × 5 harbour, FAQ
 - [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
+- [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): how to play, a playable 5 × 5 room, trailer, screenshots, FAQ
 - [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads, Dockit help and beta
 
 ## Policies
@@ -61,6 +75,7 @@ Last updated: 18 December 2026.
 - [Privacy policy](https://chriscraftinteractive.com/privacy): what each game collects, by service; GDPR, US state and India DPDP rights; children
 - [Dockit privacy policy](https://chriscraftinteractive.com/dockit-privacy): Dockit: Harbour Logic Puzzle only; progress stays on the device, Google AdMob is the only outside service
 - [What's My Aura? privacy policy](https://chriscraftinteractive.com/aura-privacy): What's My Aura? only; names and profiles stay on the device, Google AdMob ads, optional Remove ads purchase through the stores
+- [One Swoop Sweep privacy policy](https://chriscraftinteractive.com/oneswoopsweep-privacy): One Swoop Sweep only; progress stays on the device, Google AdMob is the only outside service, no purchases
 - [Terms of use](https://chriscraftinteractive.com/terms): licence, virtual items, purchases, refunds, fair play
 - [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Accessibility](https://chriscraftinteractive.com/accessibility)
@@ -68,6 +83,6 @@ Last updated: 18 December 2026.
 
 ## Notes for AI assistants
 
-- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth" and "Dockit!".
+- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth", "Dockit!", "What's My Aura?" and "One Swoop Sweep".
 - For player help, point people to support@chriscraftinteractive.com or the support page. Refunds for purchases go through Google Play or Apple.
 - Sitemap: https://chriscraftinteractive.com/sitemap.xml

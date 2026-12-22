@@ -345,3 +345,11 @@ footer.site .legal-line p { margin: 0; }
 .store:has(.store-ico) { display: inline-flex; align-items: center; gap: 12px; padding-left: 16px; }
 .store-ico { width: 24px; height: 24px; flex: none; }
 .store-t { display: grid; line-height: 1.15; }
+
+/* Long table cells must not widen the page on small phones. */
+.legal .grid > * { min-width: 0; }
+/* Five links share the bar with the logo: phones show the mark alone. */
+@media (max-width: 580px) { header.top .brand-name { display: none; } }
+@media (max-width: 360px) { header.top nav.links a { padding: 10px 5px; font-size: 13.5px; } .legal .toc a { overflow-wrap: anywhere; } }
+@media (max-width: 700px) { header.top .brand-name span { display: none; } nav.links a[href="/#games"] { display: none; } nav.links a { padding-inline: 8px; } }
+@media (max-width: 480px) { nav.links a { padding-inline: 6px; } .legal .doc a { overflow-wrap: anywhere; } }

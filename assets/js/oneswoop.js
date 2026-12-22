@@ -1,70 +1,120 @@
-/* One Swoop Sweep page: a small playable room, and the screenshot gallery. */
+/* One Swoop Sweep page: three small playable rooms, and the screenshot gallery. */
 (() => {
-  const room = document.getElementById("os-room"); if (!room) return;
-  const N = 5, START = 15, DOCK = 4, TOTAL = 22;
-  const BLOCK = { 13: "🐈", 6: "🪴", 18: "📦" }, JUNK = { 10: ["🧦", 1], 8: ["🥫", 2], 24: ["🍪", 3] };
-  const SOL = [15,20,21,16,11,10,5,0,1,2,3,8,7,12,17,22,23,24,19,14,9,4]; // the only answer
-  const status = document.getElementById("os-status");
-  const cells = [];
-  let path = [START], won = false, drag = false, tipT = 0;
-  for (let i = 0; i < N * N; i++) {
-    const c = document.createElement("div"); c.className = "c"; c.dataset.i = i; c.setAttribute("aria-hidden", "true");
-    if (BLOCK[i]) { c.classList.add("no"); c.innerHTML = `<span class="e">${BLOCK[i]}</span>`; }
-    if (JUNK[i]) c.innerHTML = `<span class="e">${JUNK[i][0]}</span><b>${JUNK[i][1]}</b>`;
-    if (i === DOCK) { c.classList.add("dock"); c.innerHTML = '<span class="e">🔌</span>'; }
-    room.appendChild(c); cells.push(c);
-  }
-  room.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 50 50"><polyline fill="none" stroke="#3cc8c2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg><div class="bot"><img src="/assets/oneswoop/robot-top.webp" alt="" width="160" height="160"></div>');
-  const line = room.querySelector("polyline"), bot = room.querySelector(".bot");
-  const nextNo = () => 1 + path.filter(i => JUNK[i]).length;
-  const draw = () => {
-    const n = nextNo();
-    cells.forEach((c, i) => { const on = path.includes(i); c.classList.toggle("on", on); c.classList.toggle("got", on && !!JUNK[i]); c.classList.toggle("next", !!JUNK[i] && JUNK[i][1] === n); c.classList.remove("tip"); });
-    line.setAttribute("points", path.map(i => `${i % N * 10 + 5},${(i / N | 0) * 10 + 5}`).join(" "));
-    const at = path[path.length - 1];
-    bot.style.transform = `translate(${at % N * 100}%, ${(at / N | 0) * 100}%)`;
-    room.classList.toggle("win", won);
+  const $ = id => document.getElementById(id), room = $("os-room"); if (!room) return;
+  const N = 5, P = "/assets/oneswoop/room/";
+  // Each room has exactly one answer (sol). b: cat, plant, box. j: junk 1, 2, 3.
+  const ROOMS = [
+    { b: [13, 6, 18], j: [10, 8, 24], sol: [15,20,21,16,11,10,5,0,1,2,3,8,7,12,17,22,23,24,19,14,9,4] },
+    { b: [12, 0, 11], j: [8, 21, 14], sol: [16,17,18,13,8,7,6,5,10,15,20,21,22,23,24,19,14,9,4,3,2,1] },
+    { b: [15, 0, 24], j: [18, 8, 10], sol: [3,4,9,14,19,18,23,22,17,12,13,8,7,2,1,6,5,10,11,16,21,20] }
+  ];
+  const JK = ["sock", "can", "cookie"], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let n = 0, R, path, won, drag = false, face = 1, tiles, junk, bot, tipT = 0, winT = 0, hints = 0;
+  const xy = i => [i % N, i / N | 0], last = () => path[path.length - 1], total = () => R.sol.length, dock = () => R.sol[R.sol.length - 1];
+  const say = t => { $("os-status").textContent = t; };
+  const pic = f => `<img src="${P + f}.webp" alt="" width="240" height="240" draggable="false">`;
+  const put = (i, cls, html) => { const [x, y] = xy(i), e = document.createElement("div"); e.className = "sp " + cls; e.style.cssText = `left:${x * 20}%;top:${y * 20}%;z-index:${4 + y * 2}`; e.innerHTML = html; room.appendChild(e); return e; };
+
+  // Trail with rounded corners, like the one in the game
+  const curve = p => {
+    const q = p.map(i => { const [x, y] = xy(i); return [x * 10 + 5, y * 9.2 + 4.6]; }); let d = `M${q[0]}`;
+    for (let k = 1; k < q.length; k++) {
+      const a = q[k - 1], b = q[k], c = q[k + 1];
+      if (!c) { d += `L${b}`; break; }
+      const m = (u, v) => [u[0] + (v[0] - u[0]) * .55, u[1] + (v[1] - u[1]) * .55];
+      d += `L${m(a, b)}Q${b} ${m(c, b)}`;
+    }
+    return d;
   };
-  const near = (a, b) => Math.abs(a % N - b % N) + Math.abs((a / N | 0) - (b / N | 0)) === 1;
-  const say = t => { status.textContent = t; };
-  const left = () => { const k = TOTAL - path.length; say(`${k} ${k === 1 ? "tile" : "tiles"} to clean.`); };
+  const got = () => R.j.filter(i => path.includes(i)).length;
+  const draw = () => {
+    const g = got();
+    tiles.forEach((t, i) => t.classList.toggle("on", path.includes(i)));
+    junk.forEach((e, k) => { e.classList.toggle("got", path.includes(R.j[k])); e.classList.toggle("nx", k === g); });
+    [...$("os-chips").children].forEach((e, k) => { e.className = k < g ? "ok" : k === g ? "nx" : ""; });
+    $("os-prog").style.width = path.length / total() * 100 + "%";
+    const d = curve(path); room.querySelectorAll(".tr path:not(.g)").forEach(e => e.setAttribute("d", path.length > 1 ? d : ""));
+    room.querySelector(".g").setAttribute("d", "");
+    const [x, y] = xy(last()); bot.style.transform = `translate(${x * 100}%, ${y * 100}%)`; bot.style.zIndex = 5 + y * 2;
+    if (path.length > 1) { const v = last() - path[path.length - 2]; face = v === 1 ? 0 : v === N ? 1 : v === -1 ? 2 : 3; } else face = 1;
+    if (won) face = 1;
+    [...bot.querySelectorAll("img")].forEach((e, k) => { e.style.visibility = k === face ? "visible" : "hidden"; });
+    bot.classList.toggle("idle", path.length === 1); room.classList.toggle("win", won); $("os-undo").disabled = path.length < 2 || won; $("os-hint").disabled = won;
+  };
+  const anim = c => { bot.classList.remove("hop", "no"); void bot.offsetWidth; bot.classList.add(c); };
+  const burst = (i, many) => {
+    if (reduce) return; const [x, y] = xy(i), C = ["#ffd65e", "#3cc8c2", "#ff9f87", "#fff", "#b8a8f6"];
+    for (let k = 0; k < many; k++) { const e = document.createElement("i"), a = Math.random() * 6.3, r = 24 + Math.random() * (many > 12 ? 130 : 26);
+      e.className = "pop"; e.style.cssText = `left:${x * 20 + 9}%;top:${y * 20 + 7}%;background:${C[k % 5]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`; e.addEventListener("animationend", () => e.remove()); room.appendChild(e); }
+  };
+  const next = () => {
+    const l = total() - path.length, g = got();
+    say(path.length === 1 ? "Drag the robot to start." : g < 3 ? `Next: number ${g + 1}, the ${JK[g]}.` : l === 1 ? "Now back to the dock." : `All picked up! ${l} tiles to go.`);
+  };
+  const near = (a, b) => { const [x, y] = xy(a), [u, v] = xy(b); return Math.abs(x - u) + Math.abs(y - v) === 1; };
+  const no = t => { say(t); anim("no"); return false; };
   const go = i => {
-    if (won || i < 0 || i >= N * N) return;
-    const at = path[path.length - 1];
-    if (i === at) return;
+    if (won || i < 0 || i >= N * N) return false;
+    const at = last(); if (i === at) return false;
     const back = path.indexOf(i);
-    if (back >= 0) { if (drag && !near(i, at)) return; path.length = back + 1; draw(); left(); return; }
-    if (!near(i, at)) return;
-    if (BLOCK[i]) { say(i === 13 ? "Shh. The cat is asleep." : "Something is in the way."); return; }
-    if (JUNK[i] && JUNK[i][1] !== nextNo()) { say(`Pick up number ${nextNo()} first.`); return; }
-    if (i === DOCK && path.length !== TOTAL - 1) { say("Clean every tile before you dock."); return; }
-    path.push(i); left();
-    if (path.length === TOTAL) { won = true; say("Spotless! You did it in one swoop."); }
-    draw();
+    if (back >= 0) { if (drag && !near(i, at)) return false; path.length = back + 1; draw(); next(); return true; }
+    if (!near(i, at)) return false;
+    if (i === R.b[0]) return no("Shh. The cat is asleep.");
+    if (R.b.includes(i)) return no("Something is in the way.");
+    const k = R.j.indexOf(i), g = got();
+    if (k >= 0 && k !== g) return no(`Get the ${JK[g]} first. It's number ${g + 1}.`);
+    if (i === dock() && path.length !== total() - 1) return no("Clean every tile before you dock.");
+    path.push(i); won = path.length === total(); draw(); if (won) return finish(), true;
+    anim("hop"); if (k >= 0) burst(i, 9); next();
+    if (R.sol.every((_, q) => q >= path.length || path[q] === R.sol[q])) return true;
+    // A dead end: every neighbour is used or blocked
+    const free = [-N, -1, 1, N].some(v => { const t = i + v; return t >= 0 && t < N * N && near(t, i) && !path.includes(t) && !R.b.includes(t); });
+    if (!free) say("Dead end. Undo or tap Hint.");
+    return true;
+  };
+  const finish = () => {
+    drag = false; room.classList.remove("drag"); burst(last(), 34); say("Spotless! Charging up.");
+    const end = n === ROOMS.length - 1;
+    $("os-done-t").textContent = end ? "That's all three. The game has 500 more." : hints ? "One path, every tile, and the cat slept through it." : "One path, no hints, and the cat slept through it.";
+    $("os-next").textContent = end ? "Play again" : "Next room";
+    winT = setTimeout(() => { $("os-done").hidden = false; $("os-next").focus({ preventScroll: true }); }, reduce ? 200 : 1300);
+  };
+  const load = k => {
+    n = k; R = ROOMS[n]; path = [R.sol[0]]; won = false; drag = false; hints = 0; clearTimeout(winT); clearTimeout(tipT); $("os-done").hidden = true;
+    $("os-room-no").textContent = `Room ${n + 1} of ${ROOMS.length}`;
+    $("os-chips").innerHTML = JK.map((f, q) => `<span>${pic(f)}<u>${q + 1}</u></span>`).join("");
+    room.innerHTML = ""; tiles = [];
+    for (let i = 0; i < N * N; i++) { const [x, y] = xy(i), t = document.createElement("div"); t.className = "t" + (i === R.b[0] ? " cat" : i === dock() ? " dock" : ""); t.style.cssText = `left:${x * 20}%;top:${y * 20}%`; room.appendChild(t); tiles.push(t); }
+    room.insertAdjacentHTML("beforeend", '<svg class="tr" viewBox="0 0 50 46" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="b"/><path class="d"/><path class="g"/></svg>');
+    put(R.b[0], "ct", pic("cat") + '<span class="zz">z z</span>'); put(R.b[1], "big", pic("plant")); put(R.b[2], "big", pic("box")); put(dock(), "dk", pic("dock"));
+    junk = R.j.map((i, q) => put(i, "jk", pic(JK[q]) + `<b>${q + 1}</b>`));
+    bot = document.createElement("div"); bot.className = "bot"; bot.innerHTML = "<span>" + [0, 1, 2, 3].map(f => pic("bot" + f)).join("") + "</span>"; bot.style.transition = "none"; room.appendChild(bot);
+    draw(); next(); void bot.offsetWidth; bot.style.transition = "";
   };
   // A fast drag can skip tiles, so walk there one tile at a time along the row or column.
-  const sweep = i => { for (let k = 0; k < N; k++) { const at = path[path.length - 1]; if (i === at) return;
-    const dx = i % N - at % N, dy = (i / N | 0) - (at / N | 0); if (dx && dy) return go(i);
-    const n = path.length; go(at + (dx ? Math.sign(dx) : N * Math.sign(dy))); if (path.length === n) return; } };
-  const hit = e => { const r = room.getBoundingClientRect(), b = room.clientLeft, x = (e.clientX - r.left - b) / room.clientWidth, y = (e.clientY - r.top - b) / room.clientHeight;
-    return x < 0 || y < 0 || x >= 1 || y >= 1 ? -1 : (y * N | 0) * N + (x * N | 0); };
-  room.addEventListener("pointerdown", e => { const i = hit(e); if (i === path[path.length - 1]) { drag = true; } else go(i); drag = true; try { room.setPointerCapture(e.pointerId); } catch (_) {} });
-  room.addEventListener("pointermove", e => { if (drag) { const i = hit(e); if (i >= 0) sweep(i); } });
-  ["pointerup", "pointercancel"].forEach(t => room.addEventListener(t, () => { drag = false; }));
+  const sweep = i => { for (let k = 0; k < N; k++) { const at = last(); if (i === at || won) return; const [x, y] = xy(at), [u, v] = xy(i), dx = u - x, dy = v - y;
+    if (dx && dy) return; if (!go(at + (dx ? Math.sign(dx) : N * Math.sign(dy)))) return; } };
+  const hit = e => { const r = room.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; return x < 0 || y < 0 || x >= 1 || y >= 1 ? -1 : (y * N | 0) * N + (x * N | 0); };
+  let seen = -1;
+  room.addEventListener("pointerdown", e => { if (won || e.button) return; const i = hit(e); if (i !== last()) go(i); seen = i; drag = true; room.classList.add("drag"); try { room.setPointerCapture(e.pointerId); } catch (_) {} });
+  room.addEventListener("pointermove", e => { if (!drag) return; const i = hit(e); if (i >= 0 && i !== seen) { seen = i; sweep(i); } });
+  ["pointerup", "pointercancel"].forEach(t => room.addEventListener(t, () => { drag = false; room.classList.remove("drag"); }));
   room.addEventListener("keydown", e => {
-    const at = path[path.length - 1], x = at % N, y = at / N | 0;
-    const m = { ArrowLeft: x > 0 ? at - 1 : -1, ArrowRight: x < N - 1 ? at + 1 : -1, ArrowUp: y > 0 ? at - N : -1, ArrowDown: y < N - 1 ? at + N : -1 };
+    const [x, y] = xy(last()), m = { ArrowLeft: x > 0 ? last() - 1 : -1, ArrowRight: x < N - 1 ? last() + 1 : -1, ArrowUp: y > 0 ? last() - N : -1, ArrowDown: y < N - 1 ? last() + N : -1 };
     if (e.key in m) { e.preventDefault(); go(m[e.key]); }
   });
-  document.getElementById("os-hint").addEventListener("click", () => {
-    if (won) return;
-    let k = 0; while (k < path.length && path[k] === SOL[k]) k++;
-    if (k < path.length) { path.length = k; draw(); say("That path gets stuck. I took you back to the last good tile."); }
-    else say("Go to the marked tile.");
-    clearTimeout(tipT); const c = cells[SOL[k]]; c.classList.add("tip"); tipT = setTimeout(() => c.classList.remove("tip"), 2500);
+  $("os-undo").addEventListener("click", () => { if (path.length > 1 && !won) { path.pop(); draw(); next(); } });
+  $("os-hint").addEventListener("click", () => {
+    if (won) return; hints++;
+    let k = 0; while (k < path.length && path[k] === R.sol[k]) k++;
+    const back = k < path.length; path.length = k; draw();
+    say(back ? "That way gets stuck. Try this from here." : "Follow the yellow path.");
+    room.querySelector(".g").setAttribute("d", curve(R.sol.slice(k - 1, k + 4)));
+    clearTimeout(tipT); tipT = setTimeout(() => room.querySelector(".g").setAttribute("d", ""), 6000);
   });
-  document.getElementById("os-reset").addEventListener("click", () => { path = [START]; won = false; draw(); left(); });
-  draw();
+  $("os-reset").addEventListener("click", () => load(n));
+  $("os-next").addEventListener("click", () => { load((n + 1) % ROOMS.length); room.focus({ preventScroll: true }); });
+  load(0);
 })();
 (() => {
   const shots = [

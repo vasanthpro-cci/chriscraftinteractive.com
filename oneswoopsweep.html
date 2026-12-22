@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://chriscraftinteractive.com/assets/oneswoop/og.jpg">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/studio.css?v=8">
-<link rel="stylesheet" href="/assets/oneswoop.css?v=1">
+<link rel="stylesheet" href="/assets/oneswoop.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "MobileApplication"], "@id": "https://chriscraftinteractive.com/oneswoopsweep#game", "name": "One Swoop Sweep", "url": "https://chriscraftinteractive.com/oneswoopsweep", "description": "One Swoop Sweep is a free, cozy path puzzle for Android, iPhone and iPad. Guide a robot vacuum over every tile in one path, pick up the junk in order, don't wake the cat and finish on the dock. 500 rooms and a new daily room.", "image": ["https://chriscraftinteractive.com/assets/oneswoop/og.jpg", "https://chriscraftinteractive.com/assets/oneswoop/shot-1.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-2.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-3.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-4.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-5.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-6.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-7.webp"], "screenshot": ["https://chriscraftinteractive.com/assets/oneswoop/shot-1.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-2.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-3.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-4.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-5.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-6.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-7.webp"], "applicationCategory": "GameApplication", "genre": ["Puzzle", "Casual"], "operatingSystem": "Android, iOS", "gamePlatform": ["Android", "iOS"], "playMode": "SinglePlayer", "inLanguage": "en", "author": {"@id": "https://chriscraftinteractive.com/#org"}, "publisher": {"@id": "https://chriscraftinteractive.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "trailer": {"@type": "VideoObject", "name": "One Swoop Sweep trailer", "description": "Gameplay trailer for One Swoop Sweep.", "thumbnailUrl": "https://chriscraftinteractive.com/assets/oneswoop/trailer-poster.webp", "contentUrl": "https://chriscraftinteractive.com/assets/oneswoop/trailer.mp4", "uploadDate": "2026-12-22"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ChrisCraft Interactive", "item": "https://chriscraftinteractive.com/"}, {"@type": "ListItem", "position": 2, "name": "One Swoop Sweep", "item": "https://chriscraftinteractive.com/oneswoopsweep"}]}]}</script>
 </head>
 <body class="paper os-theme">
@@ -81,18 +81,26 @@
       <div class="st-copy">
         <p class="st-eyebrow">Try one</p>
         <h2 class="st-h" id="try-title">Clean a room, <em>right here</em>.</h2>
-        <p>A tiny 5 by 5 room with exactly one answer. Cover all 22 open tiles, pick up 1, 2 and 3 in order, and stop on the dock.</p>
-        <p class="st-small">Drag from the robot, tap the next tile, or use the arrow keys. Go back over your trail to undo.</p>
+        <p>Three small rooms to try, each with exactly one answer. Cover every tile, pick up 1, 2 and 3 in order, and stop on the dock.</p>
+        <p class="st-small">Drag the robot, tap the next tile, or use the arrow keys. Go back over your trail to undo.</p>
       </div>
-      <div class="os-try">
-        <div class="os-room" id="os-room" tabindex="0" role="application" aria-label="A five by five puzzle room. Use the arrow keys to move the robot." aria-describedby="os-status"></div>
-        <div class="os-bar">
-          <p id="os-status" role="status" aria-live="polite">21 tiles to clean.</p>
-          <div>
-            <button type="button" class="st-btn" id="os-hint">Hint</button>
-            <button type="button" class="st-btn ghost" id="os-reset">Start again</button>
-          </div>
+      <div class="os-stage" id="os-stage">
+        <div class="os-hud"><div class="os-hud-t"><b id="os-room-no">Room 1 of 3</b><span class="os-prog"><i id="os-prog"></i></span></div><div class="os-chips" id="os-chips" aria-hidden="true"></div></div>
+        <div class="os-house">
+          <div class="os-wall" aria-hidden="true"><i class="os-win"></i></div>
+          <div class="os-room" id="os-room" tabindex="0" role="application" aria-label="A five by five puzzle room. Use the arrow keys to move the robot." aria-describedby="os-status"></div>
         </div>
+        <p class="os-say" id="os-status" role="status" aria-live="polite">Drag the robot to start.</p>
+        <div class="os-keys">
+          <button type="button" id="os-undo" class="u"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.500h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+          <button type="button" id="os-hint" class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.500h4M8.500 15a6.500 6.500 0 1 1 7 0c-.6.500-.8 1-.8 1.500H9.300c0-.5-.2-1-.8-1.500Z"/></svg>Hint</button>
+          <button type="button" id="os-reset" class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 3.500V8h4.500"/></svg>Restart</button>
+        </div>
+        <div class="os-done" id="os-done" hidden><div class="os-card">
+          <div class="os-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+          <b>Spotless!</b><p id="os-done-t"></p>
+          <button type="button" class="st-btn" id="os-next">Next room</button>
+        </div></div>
       </div>
     </div>
   </section>
@@ -193,7 +201,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/oneswoop.js?v=1" defer></script>
+<script src="/assets/js/oneswoop.js?v=2" defer></script>
 <script src="/assets/js/studio.js?v=3" defer></script>
 </body>
 </html>

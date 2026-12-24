@@ -76,6 +76,7 @@ Last updated: 22 December 2026.
 - [Dockit privacy policy](https://chriscraftinteractive.com/dockit-privacy): Dockit: Harbour Logic Puzzle only; progress stays on the device, Google AdMob is the only outside service
 - [What's My Aura? privacy policy](https://chriscraftinteractive.com/aura-privacy): What's My Aura? only; names and profiles stay on the device, Google AdMob ads, optional Remove ads purchase through the stores
 - [One Swoop Sweep privacy policy](https://chriscraftinteractive.com/oneswoopsweep-privacy): One Swoop Sweep only; progress stays on the device, Google AdMob is the only outside service, no purchases
+- [Quiet Move privacy policy](https://chriscraftinteractive.com/quietmove-privacy): Quiet Move only; progress stays on the device, no ads, no analytics, no purchases
 - [Terms of use](https://chriscraftinteractive.com/terms): licence, virtual items, purchases, refunds, fair play
 - [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Accessibility](https://chriscraftinteractive.com/accessibility)

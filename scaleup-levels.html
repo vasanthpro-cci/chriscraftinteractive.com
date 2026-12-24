@@ -309,8 +309,10 @@ footer a { color: var(--muted); }
   const flyToLevel = i => flyTo(LV[Math.max(0, Math.min(MAX, i))]);
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  let vis = [];
+  let vis = [], onScreen = true, ticking = true;   // the map rests while it is scrolled out of view
+  new IntersectionObserver(e => { onScreen = e[e.length - 1].isIntersecting; if (onScreen && !ticking) { ticking = true; requestAnimationFrame(frame); } }).observe(stage);
   function frame(now) {
+    if (!onScreen) { lastT = 0; ticking = false; return; }
     requestAnimationFrame(frame);
     const dt = Math.min(.05, Math.max(.001, (now - (lastT || now)) / 1000)); lastT = now;
     const prev = zL;
@@ -396,7 +398,7 @@ footer a { color: var(--muted); }
   WD.forEach(w => { const t = document.createElement("u"); t.style.top = ((LV[w.s] - LV[0]) / (LV[MAX] - LV[0]) * 100) + "%"; $("zTrack").appendChild(t); });
   // a marker at human size, so you always know where "you" are on the scale
   const HU = L.findIndex(o => o.n === "Human");
-  if (HU >= 0) { const b = document.createElement("button"); b.type = "button"; b.className = "you"; b.setAttribute("aria-label", "Jump to human size");
+  if (HU >= 0) { const b = document.createElement("button"); b.type = "button"; b.className = "you"; b.setAttribute("aria-label", "You: jump to human size");
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M7 21v-7H5.5v-4.5A2.5 2.5 0 0 1 8 7h8a2.5 2.5 0 0 1 2.5 2.5V14H17v7h-3.5v-6h-3v6z"/></svg><span>You</span>';
     b.style.top = ((LV[HU] - LV[0]) / (LV[MAX] - LV[0]) * 100) + "%";
     b.addEventListener("pointerdown", e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); show(HU); };
@@ -480,5 +482,6 @@ footer a { color: var(--muted); }
   requestAnimationFrame(frame);
 })();
 </script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

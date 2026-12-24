@@ -29,7 +29,7 @@ body.paper.su-theme {
 }
 body.paper.dk-theme {
   --paper: #e6f4f8; --paper-2: #d4ecf3; --ink: #0f3a5e; --ink-2: #24506f; --mute: #3f6683;
-  --ember: #e8532f; --ember-ink: #b93a17; --ember-soft: #ff8a6a; --ember-link: #ffb39e;
+  --ember: #e8532f; --ember-ink: #a83212; --ember-soft: #ff8a6a; --ember-link: #ffb39e;
   --night: #0f2f4d; --night-2: #163d60; --night-line: #2a5478; --night-text: #d3e6f2; --night-mute: #a3c2d8; --hi: #ffffff;
   --rule: #bcdbe6; --dim: #5f8099; --pin: #8db7cb;
   --pc1: #f3a6b8; --pc2: #86d9c4; --pc3: #9cc8f5; --pcl: #5f9fbf; --pcr: #7fb8d4; --orb1: #ffd2c4; --orb2: #ff7a55; --orb3: #c43f1c; --thr: 232, 83, 47;
@@ -392,3 +392,8 @@ body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - var(--ext) - 120px), transparent 100%); }
 @media (max-width: 759px) { .grow-field[data-mode="spark"] { --ext: 200px; } }
+
+/* Room between the hero note and the store buttons, and a full-height frame for portrait trailers */
+.st-hero .stores { margin-top: 26px; }
+.st-watch { margin-bottom: 20px; }
+.st-watch .st-video { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 16; border-radius: 28px; }

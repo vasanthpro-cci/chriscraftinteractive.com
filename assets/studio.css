@@ -269,12 +269,22 @@ body.dk-theme .capn { font-family: var(--gro); }
   font: 400 clamp(18px, 1.8vw, 22px)/1.25 var(--gro); letter-spacing: -.01em; }
 .st-index a::after { content: "↓"; color: var(--ember-ink); transition: transform .2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .st-index a:hover::after { transform: translateY(3px); } .st-index a:hover .what { color: var(--ember-ink); } }
-.st-index .no, .st-help .no { font: 500 13px/1 var(--gro); letter-spacing: .12em; color: var(--mute); }
+.st-index-games a { grid-template-columns: 44px 1fr auto; gap: 16px; min-height: 72px; }
+.st-index-games img { width: 44px; height: 44px; border-radius: 11px; display: block; }
+.st-index-plain a { grid-template-columns: 1fr auto; }
+.st-index-next { margin-top: 56px; }
 .st-index a:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 2px; }
 .st-helps { position: relative; z-index: 1; padding-bottom: 14vh; }
 .st-help { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); padding: 56px 0; border-top: 1px solid var(--rule); scroll-margin-top: 72px; }
 .st-help-h { align-self: start; position: sticky; top: 96px; }
-.st-help h2 { font: 500 clamp(28px, 3.2vw, 42px)/1.08 var(--gro); letter-spacing: -.03em; margin: 12px 0 0; max-width: 16ch; scroll-margin-top: 96px; }
+.st-help h3 { font: 500 clamp(28px, 3.2vw, 42px)/1.08 var(--gro); letter-spacing: -.03em; margin: 12px 0 0; max-width: 16ch; scroll-margin-top: 96px; }
+.st-help-h .st-game-icon + h3 { margin-top: 20px; }
+.st-help-more { margin: 12px 0 0; font-size: 16px; }
+.st-help-more a { color: var(--ember-ink); font-weight: 600; text-underline-offset: 3px; }
+.st-group { font: 500 clamp(40px, 5.6vw, 76px)/1 var(--gro); letter-spacing: -.04em; margin: 0 0 40px; color: var(--ink); scroll-margin-top: 96px; }
+.st-group-next { margin-top: 9vh; }
+.st-help-b h4 { font: 500 21px/1.25 var(--gro); letter-spacing: -.01em; color: var(--ink); margin: 34px 0 14px; scroll-margin-top: 96px; }
+.st-help-b h4:first-child { margin-top: 0; }
 .st-help-b { color: var(--ink-2); font-size: 17px; line-height: 1.6; max-width: 62ch; }
 .st-help-b p { margin: 0 0 14px; }
 .st-help-b ul, .st-help-b ol { margin: 0; padding-left: 1.2em; }

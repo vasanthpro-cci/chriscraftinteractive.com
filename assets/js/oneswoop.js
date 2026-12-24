@@ -108,7 +108,7 @@
     room.insertAdjacentHTML("beforeend", '<svg class="tr" viewBox="0 0 50 46" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="b"/><path class="d"/><path class="g"/></svg>');
     put(R.b[0], "ct", pic("cat") + '<span class="zz">z z</span>'); put(R.b[1], "big", pic("plant")); put(R.b[2], "big", pic("box")); put(dock(), "dk", pic("dock"));
     junk = R.j.map((i, q) => put(i, "jk", pic(JK[q]) + `<b>${q + 1}</b>`));
-    bot = document.createElement("div"); bot.className = "bot"; bot.innerHTML = "<span>" + [0, 1, 2, 3].map(f => pic("bot" + f)).join("") + "</span>"; bot.style.transition = "none"; room.appendChild(bot);
+    bot = document.createElement("div"); bot.className = "bot"; bot.innerHTML = "<span>" + [0, 1, 2, 3].map(f => pic("classic" + f)).join("") + "</span>"; bot.style.transition = "none"; room.appendChild(bot);
     draw(); next(); void bot.offsetWidth; bot.style.transition = "";
   };
   // A fast drag can skip tiles, so walk there one tile at a time along the row or column.

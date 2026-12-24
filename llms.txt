@@ -82,7 +82,7 @@ Last updated: 24 December 2026.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): how to play, three playable 5 × 5 rooms, trailer, screenshots, FAQ
 - [Quiet Move](https://chriscraftinteractive.com/quietmove): what each chess piece attacks, three playable boards, piece sets, regions, screenshots, FAQ
-- [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads, Dockit help and beta
+- [Player support](https://chriscraftinteractive.com/support): a help section for each game, then refunds, lost progress, ads and privacy for all games
 
 ## Policies
 

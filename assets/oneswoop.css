@@ -127,7 +127,7 @@ body.paper.os-theme .store.soon { background: rgba(27, 17, 64, .72); color: var(
 .os-room .bot { position: absolute; left: 0; top: 0; width: 20%; height: 20%; pointer-events: none; transition: transform .13s linear; }
 .os-room .bot > span { position: absolute; inset: 0; display: block; }
 .os-room .bot::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 52%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 240, 170, .85), transparent); }
-.os-room .bot img { position: absolute; width: 112%; left: -6%; top: -27%; height: auto; max-width: none; }
+.os-room .bot img { position: absolute; width: 108%; left: -4%; top: -9%; height: auto; max-width: none; }
 .os-room .bot.hop > span { animation: os-hop .22s ease-out; } .os-room .bot.no > span { animation: os-no .3s; }
 .os-room .bot.idle > span { animation: os-idle 1.5s ease-in-out infinite; }
 .os-room.win .bot > span { animation: os-win .55s ease-out 2; }

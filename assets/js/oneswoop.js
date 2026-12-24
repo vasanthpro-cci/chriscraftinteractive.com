@@ -1,4 +1,22 @@
-/* One Swoop Sweep page: three small playable rooms, and the screenshot gallery. */
+/* One Swoop Sweep page: the moving town, three small playable rooms, and the screenshot gallery. */
+(() => {
+  // The town clip starts by itself unless the visitor asked for less motion or less data. It stops when off screen.
+  const v = document.getElementById("os-town"), b = document.getElementById("os-motion"); if (!v || !b) return;
+  const small = matchMedia("(max-width: 900px)"), c = navigator.connection;
+  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(c && c.saveData), seen = true;
+  const run = () => {
+    b.setAttribute("aria-pressed", paused); b.setAttribute("aria-label", paused ? "Play the moving town" : "Pause the moving town");
+    if (paused || !seen) return v.pause();
+    const src = small.matches ? v.dataset.tall : v.dataset.wide;
+    if (v.getAttribute("src") !== src) { v.classList.remove("on"); v.src = src; }
+    const p = v.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") { paused = true; run(); } });
+  };
+  v.addEventListener("playing", () => v.classList.add("on"));
+  b.addEventListener("click", () => { paused = !paused; run(); });
+  small.addEventListener("change", run);
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }).observe(v);
+  b.hidden = false;
+})();
 (() => {
   const $ = id => document.getElementById(id), room = $("os-room"); if (!room) return;
   const N = 5, P = "/assets/oneswoop/room/";

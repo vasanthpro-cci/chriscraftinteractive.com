@@ -353,3 +353,7 @@ footer.site .legal-line p { margin: 0; }
 @media (max-width: 360px) { header.top nav.links a { padding: 10px 5px; font-size: 13.5px; } .legal .toc a { overflow-wrap: anywhere; } }
 @media (max-width: 700px) { header.top .brand-name span { display: none; } nav.links a[href="/#games"] { display: none; } nav.links a { padding-inline: 8px; } }
 @media (max-width: 480px) { nav.links a { padding-inline: 6px; } .legal .doc a { overflow-wrap: anywhere; } }
+/* Six games share the bar: phones shorten the last name and tighten the gaps. */
+@media (max-width: 860px) { nav.links .nav-long { display: none; } nav.links a { padding-inline: 8px; } }
+@media (max-width: 480px) { header.top .wrap { gap: 8px; } nav.links a { padding-inline: 5px; font-size: 13.5px; } }
+@media (max-width: 380px) { header.top nav.links a { padding-inline: 3.5px; font-size: 13px; } }

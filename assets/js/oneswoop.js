@@ -14,7 +14,9 @@
   v.addEventListener("playing", () => v.classList.add("on"));
   b.addEventListener("click", () => { paused = !paused; run(); });
   small.addEventListener("change", run);
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }).observe(v);
+  // The still picture and the text come first: the clip only downloads once the page has finished loading.
+  const start = () => new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }).observe(v);
+  if (document.readyState === "complete") start(); else addEventListener("load", () => setTimeout(start, 200), { once: true });
   b.hidden = false;
 })();
 (() => {
@@ -30,7 +32,7 @@
   let n = 0, R, path, won, drag = false, face = 1, tiles, junk, bot, tipT = 0, winT = 0, hints = 0;
   const xy = i => [i % N, i / N | 0], last = () => path[path.length - 1], total = () => R.sol.length, dock = () => R.sol[R.sol.length - 1];
   const say = t => { $("os-status").textContent = t; };
-  const pic = f => `<img src="${P + f}.webp" alt="" width="240" height="240" draggable="false">`;
+  const pic = f => `<img src="${P + f}.webp" alt="" width="240" height="240" loading="lazy" draggable="false">`;
   const put = (i, cls, html) => { const [x, y] = xy(i), e = document.createElement("div"); e.className = "sp " + cls; e.style.cssText = `left:${x * 20}%;top:${y * 20}%;z-index:${4 + y * 2}`; e.innerHTML = html; room.appendChild(e); return e; };
 
   // Trail with rounded corners, like the one in the game

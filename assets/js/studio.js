@@ -119,6 +119,7 @@
     const star = (x, y, r) => { const c = r * .18; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + c, y - c, x + r, y);
       ctx.quadraticCurveTo(x + c, y + c, x, y + r); ctx.quadraticCurveTo(x - c, y + c, x - r, y); ctx.quadraticCurveTo(x - c, y - c, x, y - r); };
     let k = 0;
+    const BANDS = [[], [], [], [], [], []];
     const frame = now => {
       raf = 0; if (!vis) return;
       ctx.clearRect(0, 0, W, H);
@@ -155,8 +156,13 @@
       ctx.lineWidth = 1;
       for (let i = 0; i < ps.length; i += 1) { const a = ps[i]; if (a.orb) continue;
         for (let j = i + 1; j < ps.length; j++) { const b = ps[j]; const dx = a.x - b.x, dy = a.y - b.y;
-          if (dx > L || dx < -L || dy > L || dy < -L) continue; const d = Math.hypot(dx, dy); if (d > L) continue;
-          ctx.strokeStyle = `rgba(255,120,70,${(.04 + .2 * k) * (1 - d / L)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+          if (dx > L || dx < -L || dy > L || dy < -L) continue; const d = Math.sqrt(dx * dx + dy * dy); if (d >= L) continue;
+          BANDS[(d / L * 6) | 0].push(a.x, a.y, b.x, b.y); } }
+      // threads of similar strength are drawn together: 6 strokes a frame instead of hundreds
+      for (let q = 0; q < 6; q++) { const s = BANDS[q]; if (!s.length) continue;
+        ctx.strokeStyle = `rgba(255,120,70,${(.04 + .2 * k) * (1 - (q + .5) / 6)})`; ctx.beginPath();
+        for (let i = 0; i < s.length; i += 4) { ctx.moveTo(s[i], s[i + 1]); ctx.lineTo(s[i + 2], s[i + 3]); }
+        ctx.stroke(); s.length = 0; }
       if (k > .05) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .7);
         g.addColorStop(0, `rgba(255,95,38,${.2 * k})`); g.addColorStop(1, "rgba(255,95,38,0)"); ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
       // comet tails on the orbiters
@@ -176,7 +182,7 @@
     const hero = cv.parentElement;
     if (!reduce) { hero.addEventListener("pointermove", move); hero.addEventListener("pointerdown", move); }
     hero.addEventListener("pointerleave", () => { ptr = null; });
-    new ResizeObserver(() => { size(); reduce ? draw() : go(); }).observe(cv);
+    new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (r.width !== W || r.height !== H) size(); reduce ? draw() : go(); }).observe(cv);
     new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !reduce) go(); }).observe(cv);
     size(); reduce ? draw() : go();
   }
@@ -307,6 +313,10 @@
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) go(); }).observe(cv);
     size(); go();
   }
+
+  /* Trailer pictures sit far down the page, so they wait until everything above them has loaded */
+  const posters = () => document.querySelectorAll("video[data-poster]").forEach(v => { v.poster = v.dataset.poster; });
+  if (document.readyState === "complete") posters(); else addEventListener("load", posters, { once: true });
 
   /* ---------- 2. The thread ---------- */
   const thread = document.querySelector(".thread");

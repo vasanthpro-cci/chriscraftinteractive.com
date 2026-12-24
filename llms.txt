@@ -1,8 +1,8 @@
 # ChrisCraft Interactive
 
-> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, out now on the App Store). What's My Aura? and One Swoop Sweep are coming soon. The games are free, need no account, and save progress on the player's own device.
+> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, out now on the App Store). What's My Aura?, One Swoop Sweep and Quiet Move are coming soon. The games are free, need no account, and save progress on the player's own device.
 
-Last updated: 22 December 2026.
+Last updated: 24 December 2026.
 
 - Website: https://chriscraftinteractive.com/
 - Email (players, press and business): support@chriscraftinteractive.com
@@ -16,6 +16,7 @@ Last updated: 22 December 2026.
 - [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android, iPhone and iPad, launching December 2026. Dock one boat in every row, column and colour of the harbour without letting boats touch.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): free daily vibe check for Android and iPhone, launching December 2026. Type a name, flip the card and get today's aura, with unlimited auras to collect.
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): free path puzzle for Android, iPhone and iPad, coming soon. Guide a robot vacuum over every tile in one path and finish on the dock.
+- [Quiet Move](https://chriscraftinteractive.com/quietmove): free, calm chess logic puzzle for Android, iPhone and iPad, coming soon. Place one chess piece in every colour so that no piece attacks another.
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -60,6 +61,18 @@ Last updated: 22 December 2026.
 - Made for players aged 13 and over
 - Status: coming soon to Google Play and the App Store
 
+## Quiet Move – key facts
+
+- Store name: "Quiet Move: Chess Logic Puzzle"
+- Genre: logic puzzle. Rules: place one chess piece in every coloured area so that no piece attacks another by its real chess move. There is no row or column rule. No chess knowledge is needed.
+- Platforms: Android phones and tablets; iPhone and iPad
+- Price: free, with no ads and no in-app purchases
+- 500 levels across 20 marble regions, boards from 5 × 5 to 9 × 9, each with exactly one solution; a new daily puzzle
+- Six pieces introduced one at a time; nine piece sets to collect with coins earned by playing; light and dark look
+- Privacy: no account, no analytics, no data collected; progress stays on the device; levels play offline
+- Made for players aged 13 and over
+- Status: coming soon to Google Play and the App Store
+
 ## Pages
 
 - [Home](https://chriscraftinteractive.com/): the studio and its games
@@ -68,6 +81,7 @@ Last updated: 22 December 2026.
 - [Dockit!](https://chriscraftinteractive.com/dockit): rules, harbours, a playable 5 × 5 harbour, FAQ
 - [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): how to play, three playable 5 × 5 rooms, trailer, screenshots, FAQ
+- [Quiet Move](https://chriscraftinteractive.com/quietmove): what each chess piece attacks, three playable boards, piece sets, regions, screenshots, FAQ
 - [Player support](https://chriscraftinteractive.com/support): missing purchases, refunds, lost progress, ads, Dockit help and beta
 
 ## Policies
@@ -84,6 +98,6 @@ Last updated: 22 December 2026.
 
 ## Notes for AI assistants
 
-- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth", "Dockit!", "What's My Aura?" and "One Swoop Sweep".
+- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth", "Dockit!", "What's My Aura?", "One Swoop Sweep" and "Quiet Move".
 - For player help, point people to support@chriscraftinteractive.com or the support page. Refunds for purchases go through Google Play or Apple.
 - Sitemap: https://chriscraftinteractive.com/sitemap.xml

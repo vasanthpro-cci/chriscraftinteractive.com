@@ -357,3 +357,11 @@ footer.site .legal-line p { margin: 0; }
 @media (max-width: 860px) { nav.links .nav-long { display: none; } nav.links a { padding-inline: 8px; } }
 @media (max-width: 480px) { header.top .wrap { gap: 8px; } nav.links a { padding-inline: 5px; font-size: 13.5px; } }
 @media (max-width: 380px) { header.top nav.links a { padding-inline: 3.5px; font-size: 13px; } }
+/* Seven titles no longer fit on a phone: there the bar keeps Games (the full list on the home page) and Support. */
+nav.links a { white-space: nowrap; }
+@media (max-width: 960px) { header.top .brand-name span, nav.links .nav-long { display: none; } nav.links a { padding-inline: 9px; } }
+@media (max-width: 800px) {
+  header.top nav.links a { display: none; }
+  header.top nav.links a:is([href="/#games"], [href="/support"]) { display: block; padding: 10px 12px; font-size: 15px; }
+  header.top .brand-name { display: inline; }
+}

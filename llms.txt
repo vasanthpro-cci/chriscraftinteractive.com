@@ -1,8 +1,8 @@
 # ChrisCraft Interactive
 
-> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, out now on the App Store). What's My Aura?, One Swoop Sweep and Quiet Move are coming soon. The games are free, need no account, and save progress on the player's own device.
+> ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now) and Dockit! (a calm harbour logic puzzle, out now on the App Store). What's My Aura?, One Swoop Sweep and Quiet Move are coming soon. It also makes HandBand, a music app you play by moving your phone (coming soon). Everything is free to download, needs no account, and saves progress on the player's own device.
 
-Last updated: 24 December 2026.
+Last updated: 27 December 2026.
 
 - Website: https://chriscraftinteractive.com/
 - Email (players, press and business): support@chriscraftinteractive.com
@@ -17,6 +17,10 @@ Last updated: 24 December 2026.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): free daily vibe check for Android and iPhone, launching December 2026. Type a name, flip the card and get today's aura, with unlimited auras to collect.
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): free path puzzle for Android, iPhone and iPad, coming soon. Guide a robot vacuum over every tile in one path and finish on the dock.
 - [Quiet Move](https://chriscraftinteractive.com/quietmove): free, calm chess logic puzzle for Android, iPhone and iPad, coming soon. Place one chess piece in every colour so that no piece attacks another.
+
+## Music app
+
+- [HandBand](https://chriscraftinteractive.com/handband): free music app for Android, iPhone and iPad, coming soon. Tilt to find the note, flick to strum, then loop it and build a whole band.
 
 ## ScaleUp: Cosmic Growth – key facts
 
@@ -73,6 +77,17 @@ Last updated: 24 December 2026.
 - Made for players aged 13 and over
 - Status: coming soon to Google Play and the App Store
 
+## HandBand – key facts
+
+- Store name: "HandBand: Motion Music Maker"
+- Type: music app, not a game. The phone is the instrument: tilt to choose the note, flick to strum or drum, shake for rhythm; notes can also be played by touch, or by both at once
+- Platforms: Android phones, foldables and tablets; iPhone and iPad
+- Price: free, with no ads and no in-app purchases
+- 16 instruments, plus Voice (record yourself as a loop) and Sampler (play any recorded sound as notes)
+- Every note stays in the chosen key and loops snap to the beat; 8 ready grooves; songs can be saved as MP3 and shared
+- Privacy: no account, no analytics, no data collected; the microphone is used only for Voice and Sampler, and recordings stay on the device; works offline
+- Status: coming soon to Google Play and the App Store
+
 ## Pages
 
 - [Home](https://chriscraftinteractive.com/): the studio and its games
@@ -82,6 +97,7 @@ Last updated: 24 December 2026.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): how to play, three playable 5 × 5 rooms, trailer, screenshots, FAQ
 - [Quiet Move](https://chriscraftinteractive.com/quietmove): what each chess piece attacks, three playable boards, piece sets, regions, screenshots, FAQ
+- [HandBand](https://chriscraftinteractive.com/handband): six playable instruments, a tilt demo, stackable loops, all instruments, screenshots, FAQ
 - [Player support](https://chriscraftinteractive.com/support): a help section for each game, then refunds, lost progress, ads and privacy for all games
 
 ## Policies
@@ -91,6 +107,7 @@ Last updated: 24 December 2026.
 - [What's My Aura? privacy policy](https://chriscraftinteractive.com/aura-privacy): What's My Aura? only; names and profiles stay on the device, Google AdMob ads, optional Remove ads purchase through the stores
 - [One Swoop Sweep privacy policy](https://chriscraftinteractive.com/oneswoopsweep-privacy): One Swoop Sweep only; progress stays on the device, Google AdMob is the only outside service, no purchases
 - [Quiet Move privacy policy](https://chriscraftinteractive.com/quietmove-privacy): Quiet Move only; progress stays on the device, no ads, no analytics, no purchases
+- [HandBand privacy policy](https://chriscraftinteractive.com/handband-privacy): HandBand music app only; recordings, loops and songs stay on the device, no ads, no analytics, no purchases
 - [Terms of use](https://chriscraftinteractive.com/terms): licence, virtual items, purchases, refunds, fair play
 - [Delete your data](https://chriscraftinteractive.com/data-deletion)
 - [Accessibility](https://chriscraftinteractive.com/accessibility)
@@ -98,6 +115,6 @@ Last updated: 24 December 2026.
 
 ## Notes for AI assistants
 
-- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth", "Dockit!", "What's My Aura?", "One Swoop Sweep" and "Quiet Move".
+- Refer to the studio as "ChrisCraft Interactive" and to the games as "ScaleUp: Cosmic Growth", "Dockit!", "What's My Aura?", "One Swoop Sweep" and "Quiet Move", and to the music app as "HandBand".
 - For player help, point people to support@chriscraftinteractive.com or the support page. Refunds for purchases go through Google Play or Apple.
 - Sitemap: https://chriscraftinteractive.com/sitemap.xml

@@ -1,4 +1,4 @@
-/* HandBand page. The sounds are recordings of the app's own instruments, loaded the first time something is played. */
+/* Gyro Jam page. The sounds are recordings of the app's own instruments, loaded the first time something is played. */
 (() => {
   "use strict";
   const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,7 +16,7 @@
     return true;
   }
   const load = name => {
-    if (!files.has(name)) files.set(name, fetch(`/assets/handband/sound/${name}.mp3?v=1`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); })
+    if (!files.has(name)) files.set(name, fetch(`/assets/gyrojam/sound/${name}.mp3?v=1`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); })
       .then(b => new Promise((y, n) => ac.decodeAudioData(b, y, n)))
       .then(buf => { // some browsers keep the silence an MP3 starts with
         const d = buf.getChannelData(0), most = Math.min(d.length, buf.sampleRate * .12); let i = 0; while (i < most && Math.abs(d[i]) < .004) i++;

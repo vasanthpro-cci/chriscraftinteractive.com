@@ -10,13 +10,14 @@
 <meta name="theme-color" content="#121110">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/icon.svg">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preload" href="/assets/fonts/anybody-basic.woff2" as="font" type="font/woff2" media="(min-width: 581px)" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChrisCraft Interactive">
 <meta property="og:title" content="Player support · ChrisCraft Interactive">
@@ -36,7 +37,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="t" x="4" y="4" width="92" height="92" rx="24" fill="currentColor"/><path fill="#e4501b" d="M46,24 C50.8,49.2 50.8,49.2 76,54 C50.8,58.8 50.8,58.8 46,84 C41.2,58.8 41.2,58.8 16,54 C41.2,49.2 41.2,49.2 46,24Z"/><path class="s2" d="M72,15 C73.76,24.24 73.76,24.24 83,26 C73.76,27.76 73.76,27.76 72,37 C70.24,27.76 70.24,27.76 61,26 C70.24,24.24 70.24,24.24 72,15Z"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
-    <nav class="links" aria-label="Main"><a href="/#games">Games</a><a href="/scaleup">ScaleUp</a><a href="/dockit">Dockit</a><a href="/aura">Aura</a><a href="/oneswoopsweep">Swoop</a><a href="/quietmove">Quiet<span class="nav-long"> Move</span></a><a href="/gyrojam">Gyro Jam</a><a href="/support" aria-current="page">Support</a></nav>
+    <nav class="menu" aria-label="Main"><details><summary>Games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panel"><ul><li><a href="/scaleup"><img src="/assets/scaleup-icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>ScaleUp: Cosmic Growth</b><small>Grow from a speck to the universe</small></span></a></li><li><a href="/dockit"><img src="/assets/dockit/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Dockit!</b><small>A calm harbour logic puzzle</small></span></a></li><li><a href="/aura"><img src="/assets/aura/icon-176.jpg" alt="" width="52" height="52" loading="lazy"><span><b>What's My Aura?</b><small>A playful daily vibe check</small></span></a></li><li><a href="/oneswoopsweep"><img src="/assets/oneswoop/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>One Swoop Sweep</b><small>Clean the room in one path</small></span></a></li><li><a href="/quietmove"><img src="/assets/quietmove/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Quiet Move</b><small>A logic puzzle with chess pieces</small></span></a></li><li><a href="/gyrojam"><img src="/assets/gyrojam/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Gyro Jam</b><small>Play music by moving your phone</small></span></a></li></ul></div></details><a href="/play">Play</a><a href="/studio">Studio</a><a href="/support" aria-current="page">Support</a></nav>
   </div>
 </header>
 <main id="main" class="st">
@@ -45,11 +46,12 @@
     <div class="st-wrap">
       <p class="st-eyebrow">Player support</p>
       <h1 class="st-display" id="sp-title"><span class="l1">How can</span> <span class="l2">we <em>help</em>?</span></h1>
-      <p class="st-note">Help with ScaleUp: Cosmic Growth, Dockit!, What's My Aura?, One Swoop Sweep and Quiet Move on Android, iPhone and iPad. Pick your game, or write to us. We read every message and usually reply within two working days.</p>
+      <p class="st-note">Search for your problem, pick your game, or write to us. We read every message and usually reply within two working days.</p>
       <div class="st-contact st-contact-hero">
         <a class="st-mail" href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a>
         <button class="st-btn" type="button" id="copy-email" data-copy="support@chriscraftinteractive.com">Copy</button>
       </div>
+      <div class="sp-find" role="search" id="sp-find" hidden><label for="sp-q">Search the help</label><input type="search" id="sp-q" placeholder="Try: refund, sound, new phone" autocomplete="off" enterkeyhint="search"><p id="sp-n" role="status"></p></div>
     </div>
   </section>
 
@@ -197,20 +199,19 @@
     </article>
   </div>
 
-  <section class="st-dark st-end" id="contact" aria-labelledby="contact-title">
+  <section class="st-dark st-end" id="contact" aria-labelledby="end-title">
     <div class="st-wrap">
-      <h2 class="st-display st-display-dark" id="contact-title">Still <em>stuck</em>?</h2>
-      <p class="st-lede-dark">Email <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a>. To help us help you faster, tell us:</p>
-      <ul class="st-ticks">
-        <li>which game you're playing;</li>
-        <li>your phone model and whether it's Android or iPhone;</li>
-        <li>the game version, shown at the bottom of the game's Settings;</li>
-        <li>for purchases, the order number from your Google Play or Apple receipt email.</li>
-      </ul>
-      <div class="st-contact">
-        <a class="st-btn" href="mailto:support@chriscraftinteractive.com">Write to us</a>
-        <a class="st-btn ghost" href="/privacy">Privacy policy</a>
-      </div>
+      <h2 class="st-display st-display-dark" id="end-title">Still <em>stuck</em>?</h2>
+      <p class="st-lede-dark">Fill this in and it opens as an email in your own mail app, with everything we need to help. Or write to <a href="mailto:support@chriscraftinteractive.com">support@chriscraftinteractive.com</a>.</p>
+      <form class="sp-form" id="sp-form" action="mailto:support@chriscraftinteractive.com" method="post" enctype="text/plain">
+        <div><label for="sf-g">Game or app</label><select id="sf-g" name="Game"><option>ScaleUp: Cosmic Growth</option><option>Dockit!</option><option>What's My Aura?</option><option>One Swoop Sweep</option><option>Quiet Move</option><option>Gyro Jam</option><option>Something else</option></select></div>
+        <div><label for="sf-t">What is it about?</label><select id="sf-t" name="About"><option>Something isn't working</option><option>A purchase or a refund</option><option>Adverts</option><option>Privacy request</option><option>An idea or feedback</option></select></div>
+        <div><label for="sf-d">Your phone or tablet</label><input id="sf-d" name="Device" placeholder="For example, Pixel 9 or iPhone 16" autocomplete="off"></div>
+        <div><label for="sf-v">Game version, or order number</label><input id="sf-v" name="Version or order" placeholder="At the bottom of Settings" autocomplete="off"></div>
+        <div class="full"><label for="sf-m">What happened?</label><textarea id="sf-m" name="Message" required></textarea></div>
+        <div class="full"><button class="st-btn" type="submit">Open the email</button></div>
+        <p class="full">This page sends nothing by itself. You can read the email and add a screenshot before you send it.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -220,9 +221,9 @@
     <div class="cols">
       <div class="about">
         <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="t" x="4" y="4" width="92" height="92" rx="24" fill="currentColor"/><path fill="#e4501b" d="M46,24 C50.8,49.2 50.8,49.2 76,54 C50.8,58.8 50.8,58.8 46,84 C41.2,58.8 41.2,58.8 16,54 C41.2,49.2 41.2,49.2 46,24Z"/><path class="s2" d="M72,15 C73.76,24.24 73.76,24.24 83,26 C73.76,27.76 73.76,27.76 72,37 C70.24,27.76 70.24,27.76 61,26 C70.24,24.24 70.24,24.24 72,15Z"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
-        <p>A small independent studio making mobile games. Made in India, played worldwide.</p>
+        <p>A small independent studio in India, making games for phones and tablets.</p>
       </div>
-      <nav aria-labelledby="f-games"><h2 id="f-games">Games</h2><ul>
+      <nav aria-labelledby="f-games"><h2 id="f-games">Games and apps</h2><ul>
         <li><a href="/scaleup">ScaleUp: Cosmic Growth</a></li>
         <li><a href="/dockit">Dockit!</a></li>
         <li><a href="/aura">What's My Aura?</a></li>
@@ -230,15 +231,18 @@
         <li><a href="/quietmove">Quiet Move</a></li>
         <li><a href="/gyrojam">Gyro Jam</a></li>
       </ul></nav>
-      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Studio</h2><ul>
+        <li><a href="/play">Play in your browser</a></li>
+        <li><a href="/studio">About the studio</a></li>
+        <li><a href="/studio#press">Press kit</a></li>
         <li><a href="/support">Player support</a></li>
-        <li><a href="/data-deletion">Delete your data</a></li>
-        <li><a href="mailto:support@chriscraftinteractive.com">Email us</a></li>
         <li><a href="https://www.instagram.com/scaleup.cg/" rel="noopener me">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@ScaleUpCosmicGrowth" rel="noopener me">YouTube</a></li>
       </ul></nav>
       <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul>
         <li><a href="/privacy">Privacy policy</a></li>
         <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/data-deletion">Delete your data</a></li>
         <li><a href="/accessibility">Accessibility</a></li>
       </ul></nav>
     </div>
@@ -248,7 +252,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/studio.js?v=15" defer></script>
+<script src="/assets/js/site.js?v=1" defer></script>
+<script src="/assets/js/support.js?v=1" defer></script>
+<script src="/assets/js/studio.js?v=16" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

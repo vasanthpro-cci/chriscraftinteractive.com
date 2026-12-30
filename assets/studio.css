@@ -403,3 +403,78 @@ body.legal-ink footer.site, body.legal-ink .nf { background: var(--paper); }
 .st-hero .stores { margin-top: 26px; }
 .st-watch { margin-bottom: 20px; }
 .st-watch .st-video { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 16; border-radius: 28px; }
+
+/* ---------- Game pages: each game's own lettering for its name and headings ---------- */
+.su-theme .st-display, .su-theme .st-h, .su-theme .st-big { font-family: var(--game); font-weight: 900; text-transform: uppercase; letter-spacing: -.005em; line-height: .86; }
+.su-theme .st-display { font-size: clamp(92px, min(13.4vw, 27vh), 204px); } .su-theme .st-display .l1, .su-theme .st-display .l2 { display: inline; padding: 0; } .su-theme .st-display .l2 { color: var(--ember); }
+.su-theme .st-hero-in { grid-template-columns: minmax(0, 620px); gap: 0; padding: 40px 0 56px; } .su-theme .st-hero { min-height: calc(100svh - 64px); }
+.su-theme .st-hero .st-note { border: 0; padding: 0; margin-top: 26px; font-size: 19px; max-width: 42ch; } .su-theme .grow-hud { margin-top: 30px; font-size: 14px; } .su-theme .grow-hud .k { letter-spacing: 0; }
+.su-theme .st-display-dark { font-size: clamp(84px, 13vw, 190px); }
+.su-theme .st-display .st-sub { font: 800 clamp(20px, 2.5vw, 36px)/1 var(--game); letter-spacing: .3em; color: #3fe0c8; margin: 22px 0 0 .1em; }
+.su-theme .st-h { font-size: clamp(52px, 6.2vw, 88px); line-height: .9; } .su-theme .st-big { font-size: clamp(52px, 6.8vw, 96px); line-height: .9; }
+.su-theme .st-nums b { font-family: var(--game); font-weight: 900; letter-spacing: -.01em; font-size: clamp(72px, 9vw, 124px); line-height: .85; }
+.dk-theme .st-display, .dk-theme .st-h, .dk-theme .st-big { font-family: "Rubik", var(--body); font-weight: 800; letter-spacing: -.035em; } .dk-theme .st-display { line-height: .86; }
+.dk-theme .st-nums b { font-family: "Rubik", var(--body); font-weight: 700; }
+
+/* ScaleUp: the playable taste */
+.su-play { padding: 12vh 0 6vh; position: relative; z-index: 1; }
+.su-play .st-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.su-play-stage { position: relative; border-radius: 28px; overflow: hidden; background: #1d1240; border: 1px solid var(--rule); height: min(720px, 82svh); min-height: 520px; display: grid; }
+.su-play-stage > * { grid-area: 1 / 1; } .su-play-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.su-play-stage .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.su-play-go { all: unset; box-sizing: border-box; place-self: center; z-index: 1; display: inline-flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 36px; border-radius: 999px; background: var(--ember); color: #1b1150; font: 900 28px/1 var(--game); text-transform: uppercase; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.su-play-go:active { transform: scale(.97); } .su-play-go:focus-visible { outline: 3px solid #fff; outline-offset: 4px; } .su-play-go svg { width: 20px; height: 20px; fill: currentColor; }
+.su-play .st-small { max-width: 44ch; }
+
+/* The rest of the studio's games, at the foot of every game page */
+.kin { background: var(--night); color: var(--night-text); position: relative; z-index: 1; padding: 0 0 clamp(64px, 10vh, 110px); }
+.kin h2 { font: 500 clamp(24px, 2.4vw, 32px)/1.1 var(--gro); letter-spacing: -.02em; color: var(--hi); margin: 0 0 20px; padding-top: 40px; border-top: 1px solid var(--night-line); }
+.kin ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.kin a { display: flex; flex-direction: column; gap: 12px; padding: 16px; height: 100%; border-radius: 22px; background: var(--night-2); color: var(--hi) !important; text-decoration: none; transition: transform 200ms var(--ease-out); }
+.kin a:active { transform: scale(.98); } .kin img { width: 72px; height: 72px; border-radius: 18px; } .kin b { display: block; font: 600 16px/1.25 var(--body); } .kin small { font-size: 14px; line-height: 1.35; color: var(--night-mute); }
+.kin a:focus-visible { outline: 2px solid var(--ember-link); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .kin a:hover { transform: translateY(-2px); } }
+@media (max-width: 900px) { .su-play .st-split { grid-template-columns: 1fr; } .su-play-stage { height: 600px; } .kin ul { grid-template-columns: 1fr; gap: 8px; } .kin a { flex-direction: row; align-items: center; padding: 10px; } .kin img { width: 52px; height: 52px; border-radius: 13px; } }
+
+/* Get bar: once the hero has gone, the store button stays within thumb reach */
+.getbar { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 15; width: min(440px, 100vw - 24px); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 10px; border-radius: 24px; background: var(--night-2); color: var(--hi); border: 1px solid var(--night-line);
+  box-shadow: 0 20px 50px -16px rgba(0, 0, 0, .6); translate: -50% 0; transition: transform 320ms var(--ease-out), opacity 200ms ease, visibility 0s; }
+.getbar.off { transform: translateY(130%); opacity: 0; visibility: hidden; transition: transform 200ms var(--ease-out), opacity 160ms ease, visibility 0s 200ms; }
+.getbar img { width: 48px; height: 48px; border-radius: 13px; flex: none; } .getbar span { flex: 1; min-width: 0; } .getbar b { display: block; font: 600 16px/1.2 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .getbar small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--night-mute); }
+.getbar a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 16px; background: var(--ember); color: #fff; font: 700 16px/1 var(--body); text-decoration: none; transition: transform 160ms var(--ease-out); } .getbar a:active { transform: scale(.97); }
+.su-theme .getbar a { color: #1b1150; } .dk-theme .getbar a { background: #c23a18; } .au-theme .getbar a { background: #f6d5ff; color: #2a1140; }
+.getbar a:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .getbar { transition: none; } }
+
+/* Play mode: a game page opened inside the "play it here" stage shows only its playable section */
+.solo header.top, .solo footer.site, .solo .skip, .solo .getbar, .solo .capn, .solo main > :not(.solo-on) { display: none !important; }
+.solo { scroll-behavior: auto; } .solo body { min-height: 0; } .solo .solo-on { padding: 36px 0 !important; min-height: 0 !important; }
+.solo .st-eyebrow, .solo .qm-sets { display: none; }
+.solo .st-h { font-size: clamp(30px, 4.4vw, 46px); margin-bottom: 14px; }
+@media (max-width: 700px) { .solo .solo-on { padding: 24px 0 !important; } .solo .st-split { gap: 20px; } .solo .st-copy > :not(.st-h):not(form):not(.dk-rules) { display: none; } }
+
+/* Support: search and the message helper */
+.sp-find { margin-top: 40px; max-width: 640px; } .sp-find label, .sp-form label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+.sp-find input, .sp-form :is(input, select, textarea) { width: 100%; min-height: 54px; padding: 12px 18px; border-radius: 16px; border: 1.5px solid var(--dim); background: var(--paper-2); color: var(--ink); font: 400 17px/1.4 var(--body); }
+.sp-find input:focus-visible, .sp-form :focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 2px; }
+.sp-find p { margin: 10px 0 0; color: var(--mute); font-size: 15px; min-height: 1.6em; }
+.st-help .hit { background: color-mix(in srgb, var(--ember) 26%, transparent); color: inherit; border-radius: 4px; }
+.sp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; max-width: 820px; margin: 8px 0 0; } .sp-form .full { grid-column: 1 / -1; } .sp-form textarea { min-height: 130px; resize: vertical; }
+.st-dark .sp-form label { color: var(--hi); } .st-dark .sp-form :is(input, select, textarea) { background: var(--night-2); border-color: #756e64; color: var(--hi); }
+.sp-form p { margin: 0; font-size: 15px; color: var(--night-mute); }
+@media (max-width: 640px) { .sp-form { grid-template-columns: 1fr; } }
+.capn { transition: bottom 300ms var(--ease-out); } .getbar:not(.off) ~ .capn { bottom: 88px; }
+
+/* Play page, wide stage: words beside the board, everything in one view */
+.solo body { display: flex; flex-direction: column; } .solo main { flex: 1; display: flex; flex-direction: column; } .solo .solo-on { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.solo .solo-on > .st-wrap, .solo .solo-on > .hb-wrap { width: 100%; }
+@media (min-width: 701px) {
+  .solo body { min-height: 720px; }
+  .solo .solo-on .st-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; }
+  .solo .st-wrap { padding-inline: 36px; max-width: none; width: 100%; }
+  .solo .harbour-wrap, .solo .qm-game { width: 100%; max-width: 480px; margin-inline: auto; } .solo .os-stage { width: 100%; max-width: 410px; margin-inline: auto; }
+  .solo .st-h { font-size: clamp(30px, 4.2vw, 44px); }
+}
+
+@media (max-width: 900px) { .su-theme .st-hero-in { padding: 48px 0 340px; } .su-theme .st-hero { min-height: 0; } }
+.su-theme .grow-field { -webkit-mask-image: linear-gradient(#000 calc(100% - 110px), transparent); mask-image: linear-gradient(#000 calc(100% - 110px), transparent); }

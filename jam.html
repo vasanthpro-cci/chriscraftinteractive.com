@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A jam for you · Gyro Jam</title>
+<meta name="description" content="A friend made this jam in Gyro Jam. Open it in the app, add your part and send it back.">
+<link rel="canonical" href="https://chriscraftinteractive.com/jam">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc94a">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gyro Jam">
+<meta property="og:title" content="A jam for you">
+<meta property="og:description" content="A friend made this in Gyro Jam. Open it, add your part and send it back.">
+<meta property="og:url" content="https://chriscraftinteractive.com/jam">
+<meta property="og:image" content="https://chriscraftinteractive.com/assets/gyrojam/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Syne;src:url(/assets/fonts/syne-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(/assets/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}:lang(ko){word-break:keep-all}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font:500 17px/1.4 Figtree,system-ui,sans-serif;color:#3a1206;background:#ffc94a;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-60vmax;z-index:-1;background:repeating-conic-gradient(#ffc94a 0 12deg,#ffd670 12deg 24deg);animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.in{animation:none!important}}
+main{max-width:460px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 18px max(26px,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:stretch}
+header{display:grid;justify-items:center;gap:10px;text-align:center;padding:6px 0 4px}
+header img{width:92px;height:92px;border-radius:24px}
+h1,h2{font-family:Syne,Figtree,sans-serif;font-weight:750;margin:0;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:34px}h2{font-size:26px;overflow-wrap:anywhere}
+.card{background:#fff;border-radius:28px;padding:22px 20px}
+.meta{margin:6px 0 0;opacity:.85}
+#ins{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+#ins li{height:38px;display:flex;align-items:center;padding:0 14px;border-radius:14px;font-weight:700;font-size:15px;background:var(--c);color:var(--i)}
+#say{margin:18px 0 0;font-weight:650}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:8px 22px;border-radius:31px;background:#d8321f;color:#fff;font:750 20px/1.15 Figtree,sans-serif;text-decoration:none;text-align:center;border:0;width:100%;cursor:pointer}
+.go svg{width:24px;height:24px;flex:none}
+.lite{min-height:52px;background:#fff3e6;color:#3a1206;font-size:17px}
+.go:focus-visible,a:focus-visible{outline:4px solid #2a3fa0;outline-offset:3px}
+.help h2{font-size:20px}.help ol{margin:12px 0 0;padding:0 0 0 22px;display:grid;gap:7px}.help p{margin:12px 0 0}
+.soon{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.soon span,.soon a{flex:1 1 150px;padding:10px 14px;border-radius:16px;background:#fff3e6;color:inherit;text-decoration:none;font-weight:700;line-height:1.2}.soon small{display:block;font-weight:500;font-size:13px}
+.fine{font-size:14px;text-align:center;margin:4px 6px 0}.fine a{color:inherit}
+#hint{font-size:16px;font-weight:650;background:#fff;border-radius:20px;padding:14px 16px;margin:0}#act{display:grid;gap:10px}[hidden]{display:none!important}.in{animation:in .5s cubic-bezier(.3,1.4,.5,1) backwards}.in:nth-child(2){animation-delay:.06s}.in:nth-child(3){animation-delay:.12s}.in:nth-child(4){animation-delay:.18s}@keyframes in{from{opacity:0;transform:translateY(22px)}}
+</style>
+</head>
+<body>
+<main>
+  <header class="in"><img src="/assets/gyrojam/icon-176.webp" alt="Gyro Jam" width="92" height="92"><h1 data-t="A jam for you">A jam for you</h1></header>
+  <section class="card in" id="jam" aria-live="polite" hidden><h2 id="nm"></h2><p class="meta" id="meta"></p><ul id="ins"></ul><p id="say" data-t="Listen to it, add your part and send it back.">Listen to it, add your part and send it back.</p></section>
+  <section class="card in" id="bad" hidden><h2 data-t="This link is not complete">This link is not complete</h2><p data-t="Some of it got lost on the way. Ask your friend to send it again.">Some of it got lost on the way. Ask your friend to send it again.</p></section>
+  <section class="card in" id="none"><h2 data-t="Make music with a friend">Make music with a friend</h2><p data-t="In Gyro Jam, open My jams and tap Jam with a friend. You get a link to send. This is the page your friend sees.">In Gyro Jam, open My jams and tap Jam with a friend. You get a link to send. This is the page your friend sees.</p></section>
+  <div class="in" id="act" hidden><a class="go" id="open" href="/gyrojam"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg><span data-t="Open in Gyro Jam">Open in Gyro Jam</span></a><button class="go lite" id="copy" type="button"><span data-t="Copy the link">Copy the link</span></button><p id="hint" class="fine" role="status" hidden data-t="Nothing happened? Get the app first. If you have it, copy the link and paste it in the app under Jam with a friend.">Nothing happened? Get the app first. If you have it, copy the link and paste it in the app under Jam with a friend.</p></div>
+  <section class="card help in" id="help"><h2 data-t="No Gyro Jam yet?">No Gyro Jam yet?</h2><p data-t="Get the free app first. Then come back to this message and tap the link again.">Get the free app first. Then come back to this message and tap the link again.</p><div class="soon"><span><small data-t="Coming soon to">Coming soon to</small>Google Play</span><span><small data-t="Coming soon to">Coming soon to</small>App Store</span></div></section>
+  <p class="fine" data-t="The music is inside the link itself. This page does not send it anywhere.">The music is inside the link itself. This page does not send it anywhere.</p>
+  <p class="fine"><a href="/gyrojam">Gyro Jam</a> · <a href="/gyrojam-privacy">Privacy</a></p>
+</main>
+<script src="/assets/js/jam-words.js?v=1"></script>
+<script src="/assets/js/jam-link.js?v=1"></script>
+<script src="/assets/js/jam.js?v=1"></script>
+</body>
+</html>

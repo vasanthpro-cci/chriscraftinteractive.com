@@ -212,10 +212,6 @@ body.paper footer.site .brand-name span { color: var(--ember-link); }
 .st-split-top { align-items: end; margin-bottom: 8px; }
 .st-video { border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
 .st-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.st .gallery.st-gallery { margin-top: 24px; }
-.st .gallery.st-gallery button { border-radius: 14px; border: 1px solid var(--rule); background: var(--paper-2); }
-.st .gallery.st-gallery button:focus-visible { outline: 2px solid var(--ember-ink); outline-offset: 3px; }
-.st .gal-nav button { background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); }
 .st-lvpromo.lvpromo { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: var(--paper-2); border: 1px solid var(--rule); color: var(--ink); }
 .st-lvpromo .lvp-txt b { font: 600 22px/1.1 var(--gro); text-transform: none; letter-spacing: -.01em; color: var(--ember); }
 .st-lvpromo .lvp-txt span { color: var(--ink-2); font-size: 15px; }

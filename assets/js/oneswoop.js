@@ -1,4 +1,4 @@
-/* One Swoop Sweep page: the moving town, three small playable rooms, and the screenshot gallery. */
+/* One Swoop Sweep page: the moving town and three small playable rooms. */
 (() => {
   // The town clip starts by itself unless the visitor asked for less motion or less data. It stops when off screen.
   const v = document.getElementById("os-town"), b = document.getElementById("os-motion"); if (!v || !b) return;
@@ -135,30 +135,4 @@
   $("os-reset").addEventListener("click", () => load(n));
   $("os-next").addEventListener("click", () => { load((n + 1) % ROOMS.length); room.focus({ preventScroll: true }); });
   load(0);
-})();
-(() => {
-  const shots = [
-    "A room: one path over every tile, with junk to pick up in order",
-    "Special tiles: rugs make you turn and puddles keep you straight",
-    "A hint shows the next few steps",
-    "Room finished: stars and a happy robot",
-    "The road through 20 towns and 500 rooms",
-    "The store: robots and floors to unlock with stars",
-    "Home: the robot's house in the city at dusk"
-  ];
-  const $ = id => document.getElementById(id), gal = $("gallery"), lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close");
-  if (!gal) return; let opener = null;
-  shots.forEach((alt, i) => {
-    const b = document.createElement("button"), src = `/assets/oneswoop/shot-${i + 1}.webp`; b.type = "button";
-    b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="${src}" alt="${alt}" width="720" height="1564" loading="lazy" decoding="async">`;
-    b.addEventListener("click", () => { opener = b; lbImg.src = src; lbImg.alt = alt; lb.hidden = false; document.body.style.overflow = "hidden"; lbClose.focus(); });
-    gal.appendChild(b);
-  });
-  const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; opener && opener.focus(); };
-  lbClose.addEventListener("click", close);
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); } });
-  const step = dir => gal.scrollBy({ left: dir * gal.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  $("gal-prev").addEventListener("click", () => step(-1)); $("gal-next").addEventListener("click", () => step(1));
 })();

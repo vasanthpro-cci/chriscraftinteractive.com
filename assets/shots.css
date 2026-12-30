@@ -1,0 +1,29 @@
+/* The screenshot slider and full-size viewer, shared by every app page. Colours come from each page's theme; size and behaviour do not. */
+.shots { margin-top: 32px; }
+.shots-row { --h: min(500px, 118vw); display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 4px 20px; margin: 0 -4px;
+  scroll-snap-type: x mandatory; scroll-padding-left: 4px; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
+.shots-row button { all: unset; box-sizing: border-box; flex: none; height: var(--h); cursor: zoom-in; border-radius: 22px; overflow: hidden; scroll-snap-align: start;
+  border: 1px solid var(--rule); background: var(--paper-2); }
+.shots-row img { display: block; height: 100%; width: auto; max-width: none; transition: transform .4s var(--ease-out); }
+.shots-row button:focus-visible { outline: 3px solid var(--ember-ink); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .shots-row button:hover img { transform: scale(1.03); } }
+
+/* The cards slide in from the right the first time the row is seen. shots.js adds .wait, so nothing is hidden without it. */
+.shots-row button { transition: transform .7s var(--ease-out), opacity .5s ease-out; transition-delay: calc(min(var(--i, 0), 6) * 70ms); }
+.shots-row.wait button { transform: translateX(90px); opacity: 0; }
+.shots-row.sliding { scroll-snap-type: none; } /* moving cards would pull the snap points along with them */
+
+.shots-nav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.st .shots-nav button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); cursor: pointer;
+  display: grid; place-items: center; transition: transform .16s var(--ease-out), opacity .2s; }
+.st .shots-nav button:active { transform: scale(.94); }
+.st .shots-nav button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.shots-nav svg { width: 18px; height: 18px; }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(12, 9, 22, .92); }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-height: calc(100dvh - 48px); max-width: 100%; width: auto; height: auto; border-radius: 24px; }
+.lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: #17181f; font-size: 28px; line-height: 1; cursor: pointer; }
+
+@media (max-width: 760px) { .shots-row { margin-right: calc(50% - 50vw); padding-right: 24px; } }
+@media (prefers-reduced-motion: reduce) { .shots-row button, .shots-row img { transition: none; } }

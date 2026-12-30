@@ -182,13 +182,4 @@
   cv.parentNode.addEventListener("pointermove", e => { const y = e.clientY - cv.getBoundingClientRect().top; if (py != null && (W < 700 || e.clientX > W * .5)) line.forEach((s, i) => { const l = yOf(i); if ((py - l) * (y - l) < 0) s.kick(clamp((y - py) * 26, -420, 420)); }); py = y; });
   cv.parentNode.addEventListener("pointerleave", () => { py = null; });
   new IntersectionObserver(e => { if (e[0].isIntersecting) line.forEach((s, i) => setTimeout(() => s.kick(330 - i * 40), i * 90)); }, { threshold: .4 }).observe(cv);
-
-  /* ---------- screenshots ---------- */
-  const lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close"); let opener = null;
-  all("#gallery button").forEach(b => b.addEventListener("click", () => {
-    const im = b.querySelector("img"); opener = b; lbImg.src = im.src; lbImg.alt = im.alt; lb.hidden = false; document.body.style.overflow = "hidden"; lbClose.focus();
-  }));
-  const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); };
-  lbClose.addEventListener("click", close); lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); } });
 })();

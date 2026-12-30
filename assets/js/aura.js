@@ -1,4 +1,4 @@
-/* What's My Aura? page: a small taste of the daily aura, and the screenshot gallery with a full-size viewer. */
+/* What's My Aura? page: a small taste of the daily aura. */
 (() => {
   const $ = id => document.getElementById(id);
 
@@ -39,38 +39,4 @@
       $("au-status").textContent = `${name}'s aura today: ${pick(WORDS, h3)} ${animal}, ${rar}.`;
     });
   }
-
-  /* ---------- Screenshot gallery ---------- */
-  const shots = [
-    "The reveal: tap the mystic card to flip it",
-    "Your Aura Licence: rarity, stats, prophecy, green flag and red flag",
-    "Vibe Match: type two names to check your vibe",
-    "Vibe Match result: today's match score and a dare for you both",
-    "Collection: unlimited auras from Common to Mythic"
-  ];
-  const gal = $("gallery"); if (!gal) return;
-  const lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close");
-  let opener = null;
-  shots.forEach((alt, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "View full size: " + alt);
-    b.innerHTML = `<img src="/assets/aura/clean-${i + 1}-440.webp" srcset="/assets/aura/clean-${i + 1}-440.webp 440w, /assets/aura/clean-${i + 1}.webp 720w" sizes="210px" alt="${alt}" width="720" height="1560" loading="lazy" decoding="async">`;
-    b.addEventListener("click", () => {
-      opener = b; lbImg.src = `/assets/aura/clean-${i + 1}.webp`; lbImg.alt = alt; lb.hidden = false;
-      document.body.style.overflow = "hidden"; lbClose.focus();
-    });
-    gal.appendChild(b);
-  });
-  const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; opener && opener.focus(); };
-  lbClose.addEventListener("click", close);
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") close();
-    if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); }
-  });
-  const step = dir => gal.scrollBy({ left: dir * gal.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  $("gal-prev").addEventListener("click", () => step(-1));
-  $("gal-next").addEventListener("click", () => step(1));
 })();

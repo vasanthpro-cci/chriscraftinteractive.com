@@ -156,17 +156,6 @@ body.paper.os-theme .store.soon { background: rgba(27, 17, 64, .72); color: var(
 .os-watch { margin-bottom: 20px; }
 .os-watch .st-video { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 16; border-radius: 28px; border: 6px solid #cdbdf0; }
 
-/* Screenshot gallery and viewer */
-.os-theme .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 210px); gap: 18px; overflow-x: auto; padding: 32px 4px 20px; margin: 0 -4px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
-.os-theme .gallery button { all: unset; cursor: zoom-in; border-radius: 22px; scroll-snap-align: start; overflow: hidden; }
-.os-theme .gallery img { width: 100%; height: auto; display: block; }
-.os-theme .gal-nav { display: flex; gap: 8px; justify-content: flex-end; }
-.os-theme .gal-nav button { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
-.os-theme .gal-nav svg { width: 18px; height: 18px; }
-.os-theme .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(24, 14, 56, .92); }
-.os-theme .lightbox[hidden] { display: none; }
-.os-theme .lightbox img { max-height: calc(100dvh - 48px); max-width: 100%; width: auto; border-radius: 24px; }
-.os-theme .lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff7e9; color: #33215f; font-size: 28px; cursor: pointer; }
 
 /* Home page card */
 .st-game.os { background: linear-gradient(135deg, #33246d, #5a3f8f); border-color: #7560b4; }
@@ -176,7 +165,6 @@ body.paper.os-theme .store.soon { background: rgba(27, 17, 64, .72); color: var(
 @media (max-width: 900px) {
   .os-steps, .os-tiles { grid-template-columns: 1fr; max-width: 480px; }
 }
-@media (max-width: 520px) { .os-theme .gal-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .os-stage, .os-stage *, .os-stage *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 420px) { .os-stage { padding: 11px; border-radius: 28px; } .os-chips span { width: 40px; height: 40px; } .os-keys button { font-size: 15px; gap: 6px; } .os-wall { height: 54px; } }
 @media (max-width: 370px) { .os-keys { gap: 7px; } .os-keys button { font-size: 14px; gap: 4px; } .os-keys svg { width: 18px; height: 18px; } .os-hud { gap: 8px; padding: 8px 10px; } .os-chips { gap: 5px; } .os-chips span { width: 36px; height: 36px; } .os-hud-t b { font-size: 14px; } }

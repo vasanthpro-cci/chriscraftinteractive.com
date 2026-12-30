@@ -80,13 +80,7 @@ body.paper.hb-theme {
 @keyframes hb-bop { to { transform: translateY(-5px) rotate(8deg); } }
 .hb-theme .hb-wall :focus-visible { outline-color: #17181f; }
 .hb-theme .hb-shots { margin: 13vh 0 28px; }
-.hb-theme .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(196px, 1fr); gap: 18px; overflow-x: auto; margin-right: calc(50% - 50vw); padding: 4px 24px 22px 4px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c9b4a4 transparent; }
-.hb-theme .gallery button { all: unset; cursor: zoom-in; border-radius: 26px; scroll-snap-align: start; overflow: hidden; }
-.hb-theme .gallery button:focus-visible { outline: 3px solid #17181f; outline-offset: 2px; }
-.hb-theme .gallery img { width: 100%; height: auto; display: block; }
-.hb-theme .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(23, 24, 31, .9); }
-.hb-theme .lightbox img { max-height: calc(100dvh - 48px); max-width: 100%; width: auto; border-radius: 28px; }
-.hb-theme .lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff3e6; color: #17181f; font-size: 28px; cursor: pointer; }
+.hb-theme .shots { --paper-2: #ffe3cc; --ink: #17181f; --rule: #ecd3bf; --pin: #c9b4a4; --ember-ink: #17181f; } /* this slider sits on cream */
 
 /* 5. The end: the five strings of the app's opening */
 .hb-end { overflow: hidden; }
@@ -115,7 +109,6 @@ body.paper.hb-theme {
   .hb-theme .hb-end { padding-bottom: 190px; }
   .hb-tilt { min-height: 500px; } .hb-phone { width: 236px; } .hb-screen { height: 440px; }
   .hb-tiles { gap: 10px; } .hb-tiles :is(button, div) { grid-template-columns: 1fr; gap: 4px; min-height: 142px; padding: 14px 14px 16px; border-radius: 22px; align-content: start; } .hb-tiles svg { grid-row: auto; margin-bottom: 6px; } .hb-tiles .mic :is(div) { min-height: 0; }
-  .hb-theme .gallery { grid-auto-columns: 58%; }
 }
 @media (max-width: 420px) { .hb-theme .stores { flex-wrap: nowrap; gap: 8px; } .hb-theme .store:has(.store-ico) { flex: 1; padding: 6px 10px; gap: 8px; } .hb-theme .store small { font-size: 10.5px; } .hb-theme .store b { font-size: 16px; } }
 @media (max-width: 350px) { .hb-theme .stores { flex-wrap: wrap; } }

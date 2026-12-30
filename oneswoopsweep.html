@@ -29,7 +29,8 @@
 <meta name="twitter:image" content="https://chriscraftinteractive.com/assets/oneswoop/og.jpg">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/studio.css?v=9">
-<link rel="stylesheet" href="/assets/oneswoop.css?v=7">
+<link rel="stylesheet" href="/assets/oneswoop.css?v=8">
+<link rel="stylesheet" href="/assets/shots.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "MobileApplication"], "@id": "https://chriscraftinteractive.com/oneswoopsweep#game", "name": "One Swoop Sweep", "url": "https://chriscraftinteractive.com/oneswoopsweep", "description": "One Swoop Sweep is a free, cozy path puzzle for Android, iPhone and iPad. Guide a robot vacuum over every tile in one path, pick up the junk in order, don't wake the cat and finish on the dock. 500 rooms and a new daily room.", "image": ["https://chriscraftinteractive.com/assets/oneswoop/og.jpg", "https://chriscraftinteractive.com/assets/oneswoop/shot-1.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-2.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-3.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-4.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-5.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-6.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-7.webp"], "screenshot": ["https://chriscraftinteractive.com/assets/oneswoop/shot-1.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-2.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-3.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-4.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-5.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-6.webp", "https://chriscraftinteractive.com/assets/oneswoop/shot-7.webp"], "applicationCategory": "GameApplication", "genre": ["Puzzle", "Casual"], "operatingSystem": "Android, iOS", "gamePlatform": ["Android", "iOS"], "playMode": "SinglePlayer", "inLanguage": "en", "author": {"@id": "https://chriscraftinteractive.com/#org"}, "publisher": {"@id": "https://chriscraftinteractive.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "trailer": {"@type": "VideoObject", "name": "One Swoop Sweep trailer", "description": "Gameplay trailer for One Swoop Sweep.", "thumbnailUrl": "https://chriscraftinteractive.com/assets/oneswoop/trailer-poster.webp", "contentUrl": "https://chriscraftinteractive.com/assets/oneswoop/trailer.mp4", "uploadDate": "2026-12-22"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ChrisCraft Interactive", "item": "https://chriscraftinteractive.com/"}, {"@type": "ListItem", "position": 2, "name": "One Swoop Sweep", "item": "https://chriscraftinteractive.com/oneswoopsweep"}]}]}</script>
 </head>
 <body class="paper os-theme">
@@ -125,10 +126,20 @@
         </div>
         <div class="st-video"><video src="/assets/oneswoop/trailer.mp4" data-poster="/assets/oneswoop/trailer-poster.webp" controls playsinline preload="none" aria-label="One Swoop Sweep gameplay trailer with music and no speech"></video></div>
       </div>
-      <div class="gallery st-gallery" id="gallery" tabindex="0" aria-label="Screenshots, scrolls sideways"></div>
-      <div class="gal-nav">
+      <div class="shots">
+      <div class="shots-row" id="gallery" role="group" aria-label="Screenshots, scrolls sideways">
+        <button type="button" aria-label="View full size: A room: one path over every tile, with junk to pick up in order"><img src="/assets/oneswoop/shot-1.webp" alt="A room: one path over every tile, with junk to pick up in order" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: Special tiles: rugs make you turn and puddles keep you straight"><img src="/assets/oneswoop/shot-2.webp" alt="Special tiles: rugs make you turn and puddles keep you straight" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: A hint shows the next few steps"><img src="/assets/oneswoop/shot-3.webp" alt="A hint shows the next few steps" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: Room finished: stars and a happy robot"><img src="/assets/oneswoop/shot-4.webp" alt="Room finished: stars and a happy robot" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: The road through 20 towns and 500 rooms"><img src="/assets/oneswoop/shot-5.webp" alt="The road through 20 towns and 500 rooms" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: The store: robots and floors to unlock with stars"><img src="/assets/oneswoop/shot-6.webp" alt="The store: robots and floors to unlock with stars" width="720" height="1564" loading="lazy" decoding="async"></button>
+        <button type="button" aria-label="View full size: Home: the robot's house in the city at dusk"><img src="/assets/oneswoop/shot-7.webp" alt="Home: the robot's house in the city at dusk" width="720" height="1564" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="shots-nav">
         <button type="button" id="gal-prev" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button type="button" id="gal-next" aria-label="Next screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
       </div>
     </div>
   </section>
@@ -213,7 +224,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/oneswoop.js?v=5" defer></script>
+<script src="/assets/js/oneswoop.js?v=6" defer></script>
+<script src="/assets/js/shots.js?v=1" defer></script>
 <script src="/assets/js/studio.js?v=15" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body>

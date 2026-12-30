@@ -176,13 +176,6 @@ body.qm-dark ::selection { color: #02150d; }
 .qm-road small { font-size: 14px; color: var(--mute); }
 
 /* 5. Screens */
-.qm-theme .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(174px, 1fr); gap: 18px; overflow-x: auto; padding: 8px 0 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--pin) transparent; }
-.qm-theme .gallery button { all: unset; cursor: zoom-in; border-radius: 18px; scroll-snap-align: start; overflow: hidden; }
-.qm-theme .gallery img { width: 100%; height: auto; display: block; transition: transform .4s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .qm-theme .gallery button:hover img { transform: scale(1.02); } }
-.qm-theme .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(20, 17, 14, .86); }
-.qm-theme .lightbox img { max-height: calc(100dvh - 48px); max-width: 100%; width: auto; border-radius: 24px; }
-.qm-theme .lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f4f1ec; color: #2b2825; font-size: 28px; cursor: pointer; }
 
 /* 6. The end, in the game's dark mode */
 .qm-theme .st-dark em { color: #13faa3; }
@@ -212,7 +205,6 @@ body.qm-dark ::selection { color: #02150d; }
   .qm-end .qm-iso { max-width: 460px; }
 }
 @media (max-width: 520px) {
-  .qm-theme .gallery { grid-auto-columns: 62%; }
   .qm-pick { gap: 8px; } .qm-pick button { font-size: 12px; border-radius: 15px; } .qm-pick svg { width: 34px; height: 34px; }
   .qm-setrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qm-acts { gap: 10px; } .qm-acts button { font-size: 15px; gap: 7px; }

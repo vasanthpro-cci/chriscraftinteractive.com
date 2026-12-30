@@ -240,12 +240,4 @@
     prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1)); row.addEventListener("scroll", ends, { passive: true }); addEventListener("resize", ends); ends();
   };
   slide($("qm-road"), $("qm-prev"), $("qm-nxt"));
-
-  const lb = $("lightbox"), lbImg = $("lightbox-img"), lbClose = $("lightbox-close"); let opener = null;
-  $("gallery").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    const im = b.querySelector("img"); opener = b; lbImg.src = im.src; lbImg.alt = im.alt; lb.hidden = false; document.body.style.overflow = "hidden"; lbClose.focus();
-  }));
-  const close = () => { if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); };
-  lbClose.addEventListener("click", close); lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); } });
 })();

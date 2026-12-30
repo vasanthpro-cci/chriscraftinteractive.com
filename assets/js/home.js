@@ -1,129 +1,59 @@
-/* Home page: copy-email button and the hero planet (three.js r128, self-hosted). */
+/* Home hero: the real art of each game in turn, picked from the dock. No libraries.
+   Also the "play it here" stage, which loads a game's own page in its small play mode. */
 (() => {
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const live = document.getElementById("live");
-  document.getElementById("copy-email")?.addEventListener("click", async e => {
-    const btn = e.currentTarget, text = btn.dataset.copy;
-    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; if (live) live.textContent = "Email address copied"; }
-    catch { btn.textContent = "Press and hold to copy"; }
-    setTimeout(() => { btn.textContent = "Copy"; }, 2200);
-  });
-  // Hero 3D scene
-  window.startScene = function () {
-    const canvas = document.getElementById("scene");
-    if (!canvas) return;
-    if (!window.THREE) { document.getElementById("hero-fallback").hidden = false; canvas.remove(); return; }
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
-    catch (e) { document.getElementById("hero-fallback").hidden = false; canvas.remove(); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, .1, 200);
-    camera.position.set(0, 0, 14);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hx");
+  if (hero) {
+    const worlds = [...hero.querySelectorAll(".hw")], dock = [...hero.querySelectorAll(".hx-dock a")], pb = document.getElementById("hx-pause");
+    let cur = 0, held = false, paused = reduce, seen = true, timer = 0, rest = 0;
+    const fetchArt = w => w.querySelectorAll("img[data-src]").forEach(m => { m.src = m.dataset.src; m.removeAttribute("data-src"); });
+    const show = i => { cur = i; fetchArt(worlds[i]); const im = worlds[i].querySelector("img");
+      const turn = () => { if (cur !== i) return; worlds.forEach((w, j) => w.classList.toggle("on", j === i)); };
+      im.complete ? turn() : (im.addEventListener("load", turn, { once: true }));
+      dock.forEach((a, j) => a.classList.toggle("on", j === i)); };
+    const plan = (ms = 5600) => { clearTimeout(timer); if (!paused && !held && seen && !document.hidden) timer = setTimeout(() => { show((cur + 1) % worlds.length); plan(); }, ms); };
+    const still = () => hero.classList.toggle("still", paused || !seen);
+    dock.forEach((a, i) => { const on = () => { clearTimeout(rest); held = true; clearTimeout(timer); if (cur !== i) show(i); }, off = () => { rest = setTimeout(() => { held = false; plan(2500); }, 200); };
+      a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") on(); }); a.addEventListener("pointerleave", off); a.addEventListener("focus", on); a.addEventListener("blur", off); });
+    if (reduce) pb.hidden = true;
+    pb.addEventListener("click", () => { paused = !paused; pb.setAttribute("aria-pressed", paused); pb.setAttribute("aria-label", (paused ? "Play" : "Pause") + " the moving pictures"); still(); plan(800); });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; still(); plan(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => plan());
+    show(0); still(); plan();
+    addEventListener("load", () => setTimeout(() => worlds.forEach(fetchArt), 1500), { once: true });
+    // Offer this device's own store
+    const get = document.getElementById("hx-get"), ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (/Android/.test(ua)) get.href = get.dataset.android; else if (ios) get.href = get.dataset.ios;
+  }
 
-    // Lights
-    scene.add(new THREE.AmbientLight(0x3a2d8a, .9));
-    const key = new THREE.PointLight(0xfff1d6, 2.2, 60); key.position.set(-8, 6, 10); scene.add(key);
-    const rim = new THREE.PointLight(0x3fe0c8, 1.6, 40); rim.position.set(8, -4, -4); scene.add(rim);
-    const pinkL = new THREE.PointLight(0xff8fc8, 1.2, 40); pinkL.position.set(6, 6, 4); scene.add(pinkL);
+  /* ---------- Play it here ---------- */
+  const stage = document.getElementById("pc-stage");
+  if (stage) {
+    const tabs = [...document.querySelectorAll(".pc-tabs a")], note = document.getElementById("pc-note"), more = document.getElementById("pc-more"), start = document.getElementById("pc-start"), live = document.getElementById("live");
+    let ro = null;
+    const load = a => {
+      if (ro) ro.disconnect(); stage.querySelector("iframe")?.remove(); document.getElementById("pc-poster")?.remove();
+      const f = document.createElement("iframe"); f.title = a.dataset.name + ", playable"; f.src = a.dataset.src; f.allow = "autoplay; fullscreen; accelerometer; gyroscope"; f.style.setProperty("--pb", a.dataset.bg);
+      stage.style.height = "";
+      f.addEventListener("load", () => { try { const d = f.contentDocument, m = d.querySelector("main");
+        if (m) { ro = new ResizeObserver(() => { f.style.height = Math.max(stage.clientHeight && innerWidth > 1080 ? 720 : 0, m.scrollHeight) + "px"; }); ro.observe(m); } else f.style.height = "";
+        f.contentWindow.focus(); } catch (e) {} });
+      stage.append(f); live.textContent = a.dataset.name + " is loading.";
+      choose(a);
+    };
+    const choose = a => { tabs.forEach(t => t === a ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")); note.textContent = matchMedia("(pointer: fine)").matches ? a.dataset.note : a.dataset.note.replace(", or use the arrow keys", ""); more.href = a.pathname; more.textContent = "About " + a.dataset.name + " →"; };
+    tabs.forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); load(a); a.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" }); }));
+    start.addEventListener("click", () => { load(tabs[0]); if (innerWidth <= 1080) top(); });
+    // From the hero button, or "Try another game" inside a finished one
+    const top = () => document.querySelector(".pc").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    document.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); load(tabs.find(t => t.dataset.id === b.dataset.play)); top(); }));
+    addEventListener("message", e => { if (e.origin !== location.origin || e.data !== "cc:next") return; const i = tabs.findIndex(t => t.getAttribute("aria-current")); const t = tabs[(i + 1) % tabs.length]; load(t); t.scrollIntoView({ block: "nearest", inline: "center" }); });
+    choose(tabs.find(t => t.getAttribute("aria-current")) || tabs[0]);
+    const want = new URLSearchParams(location.search).get("game"), t = want && tabs.find(a => a.dataset.id === want); if (t) { load(t); if (innerWidth <= 1080) requestAnimationFrame(() => document.querySelector(".pc").scrollIntoView({ block: "start" })); }
+  }
 
-    // Group that holds the system (positioned right on desktop)
-    const sys = new THREE.Group(); scene.add(sys);
-
-    // Planet with banded gradient texture
-    const tex = (() => {
-      const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d");
-      const grd = g.createLinearGradient(0, 0, 0, 256);
-      grd.addColorStop(0, "#ffd36b"); grd.addColorStop(.3, "#ff9f4a"); grd.addColorStop(.55, "#e0567a"); grd.addColorStop(.8, "#7a3db8"); grd.addColorStop(1, "#2a1550");
-      g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
-      for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .08})`; const y = Math.random() * 256; g.fillRect(0, y, 512, 2 + Math.random() * 10); }
-      const t = new THREE.CanvasTexture(c); return t;
-    })();
-    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: .55, metalness: .1, emissive: 0x2a1040, emissiveIntensity: .4 }));
-    sys.add(planet);
-
-    // Glow
-    const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const r = g.createRadialGradient(128, 128, 20, 128, 128, 128); r.addColorStop(0, "rgba(255,181,71,.55)"); r.addColorStop(.5, "rgba(224,86,122,.18)"); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    glow.scale.set(11, 11, 1); sys.add(glow);
-
-    // Ring
-    const ringGeo = new THREE.RingGeometry(3.3, 4.9, 128);
-    const ringTex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 4; const g = c.getContext("2d"); const grd = g.createLinearGradient(0, 0, 256, 0); grd.addColorStop(0, "rgba(63,224,200,.0)"); grd.addColorStop(.15, "rgba(63,224,200,.6)"); grd.addColorStop(.5, "rgba(255,207,46,.45)"); grd.addColorStop(.8, "rgba(255,143,200,.5)"); grd.addColorStop(1, "rgba(255,143,200,0)"); g.fillStyle = grd; g.fillRect(0, 0, 256, 4); return new THREE.CanvasTexture(c); })();
-    // map radial UVs
-    const pos = ringGeo.attributes.position, uv = ringGeo.attributes.uv, v3 = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i++) { v3.fromBufferAttribute(pos, i); uv.setXY(i, (v3.length() - 3.3) / 1.6, .5); }
-    const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
-    ring.rotation.x = Math.PI * .42; ring.rotation.y = -.25; sys.add(ring);
-
-    // Orbiting moons (small -> bigger, echoing ScaleUp's growth)
-    const moons = [
-      { r: .22, d: 5.6, s: .55, c: 0x3fe0c8, tilt: .3 },
-      { r: .34, d: 6.6, s: .38, c: 0xff8fc8, tilt: -.2 },
-      { r: .5,  d: 7.8, s: .26, c: 0xffcf2e, tilt: .12 }
-    ].map((m, i) => {
-      const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(m.r, 1), new THREE.MeshStandardMaterial({ color: m.c, roughness: .35, metalness: .2, emissive: m.c, emissiveIntensity: .25, flatShading: true }));
-      const pivot = new THREE.Group(); pivot.rotation.x = m.tilt; pivot.add(mesh); sys.add(pivot);
-      return { ...m, mesh, pivot, a: i * 2.1 };
-    });
-
-    // Floating crystals
-    const crystals = [];
-    for (let i = 0; i < 14; i++) {
-      const m = new THREE.Mesh(new THREE.OctahedronGeometry(.08 + Math.random() * .14), new THREE.MeshStandardMaterial({ color: [0x3fe0c8, 0xff8fc8, 0xffcf2e, 0xe8ecf7][i % 4], roughness: .3, flatShading: true }));
-      const ang = Math.random() * Math.PI * 2, dist = 5 + Math.random() * 4;
-      m.position.set(Math.cos(ang) * dist, Math.sin(ang) * dist * .55, (Math.random() - .5) * 4);
-      m.userData = { sp: .2 + Math.random() * .6, ph: Math.random() * 6 };
-      sys.add(m); crystals.push(m);
-    }
-
-    // Stars
-    const starGeo = new THREE.BufferGeometry(); const N = 1400, arr = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) { arr[i * 3] = (Math.random() - .5) * 120; arr[i * 3 + 1] = (Math.random() - .5) * 70; arr[i * 3 + 2] = -10 - Math.random() * 60; }
-    starGeo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe8ecf7, size: .12, transparent: true, opacity: .8, sizeAttenuation: true }));
-    scene.add(stars);
-
-    // Layout
-    function layout() {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-      if (w > 860) { sys.position.set(5.4, 0, 0); sys.scale.setScalar(1); }
-      else { sys.position.set(0, -3.2, 0); sys.scale.setScalar(.72); }
-    }
-    layout(); addEventListener("resize", layout);
-
-    // Interaction: drag to spin + gentle mouse parallax
-    let targetRX = 0, targetRY = 0, dragY = 0, dragging = false, lastX = 0, vel = 0, mx = 0, my = 0;
-    canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener("pointerup", () => { dragging = false; });
-    canvas.addEventListener("pointermove", e => {
-      if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * .006; dragY += vel; }
-    });
-    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-
-        let visible = true;
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
-
-    const clock = new THREE.Clock();
-    function tick() {
-      requestAnimationFrame(tick);
-      if (!visible || document.hidden) return;
-      const t = clock.getElapsedTime();
-      const speed = reduceMotion ? 0 : 1;
-      if (!dragging) { vel *= .95; dragY += vel; }
-      planet.rotation.y = t * .12 * speed + dragY;
-      ring.rotation.z = t * .05 * speed;
-      targetRX = my * .25; targetRY = mx * .35;
-      sys.rotation.x += (targetRX - sys.rotation.x) * .05;
-      sys.rotation.y += (targetRY + dragY * .15 - sys.rotation.y) * .05;
-      moons.forEach(m => { const a = m.a + t * m.s * speed; m.mesh.position.set(Math.cos(a) * m.d, 0, Math.sin(a) * m.d); m.mesh.rotation.x = t * .8; m.mesh.rotation.y = t * .6; });
-      crystals.forEach(c => { c.rotation.x = t * c.userData.sp; c.rotation.y = t * c.userData.sp * .8; c.position.y += Math.sin(t * c.userData.sp + c.userData.ph) * .002 * speed; });
-      stars.rotation.y = t * .004 * speed;
-      camera.position.x += (mx * .8 - camera.position.x) * .03; camera.position.y += (-my * .5 - camera.position.y) * .03; camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
-    }
-    tick();
-  };
-  if (document.readyState === "complete") window.startScene(); else addEventListener("load", () => window.startScene());
+  /* ---------- Copy the studio text on the press page ---------- */
+  document.querySelectorAll("[data-copy-from]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copyFrom).textContent.trim()); b.textContent = "Copied"; } catch (e) { b.textContent = "Select the text to copy"; }
+    setTimeout(() => { b.textContent = "Copy this text"; }, 2000); }));
 })();

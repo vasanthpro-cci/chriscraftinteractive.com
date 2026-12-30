@@ -7,16 +7,18 @@
 <meta name="description" content="Gyro Jam is a free music app for Android, iPhone and iPad. Tilt to find the note, flick to strum, then loop it and build a whole band by yourself. No account, no ads, works offline.">
 <link rel="canonical" href="https://chriscraftinteractive.com/gyrojam">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<script>if(/[?&]solo/.test(location.search))document.documentElement.classList.add("solo")</script>
 <meta name="theme-color" content="#17181f">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/icon.svg">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preload" href="/assets/fonts/anybody-basic.woff2" as="font" type="font/woff2" media="(min-width: 581px)" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChrisCraft Interactive">
 <meta property="og:title" content="Gyro Jam · Play music by moving your phone">
@@ -29,21 +31,23 @@
 <meta name="twitter:image" content="https://chriscraftinteractive.com/assets/gyrojam/og.jpg">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=9">
-<link rel="stylesheet" href="/assets/gyrojam.css?v=2">
+<link rel="stylesheet" href="/assets/studio.css?v=10">
+<link rel="stylesheet" href="/assets/gyrojam.css?v=3">
 <link rel="stylesheet" href="/assets/shots.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "@id": "https://chriscraftinteractive.com/gyrojam#app", "name": "Gyro Jam", "alternateName": "Gyro Jam: Motion Music Maker", "url": "https://chriscraftinteractive.com/gyrojam", "description": "Gyro Jam is a free music app for Android, iPhone and iPad. Tilt to find the note, flick to strum, then loop it and build a whole band by yourself. No account, no ads, works offline.", "image": ["https://chriscraftinteractive.com/assets/gyrojam/og.jpg", "https://chriscraftinteractive.com/assets/gyrojam/shot-1.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-2.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-3.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-4.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-5.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-6.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-7.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-8.webp"], "screenshot": ["https://chriscraftinteractive.com/assets/gyrojam/shot-1.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-2.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-3.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-4.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-5.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-6.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-7.webp", "https://chriscraftinteractive.com/assets/gyrojam/shot-8.webp"], "applicationCategory": "MultimediaApplication", "operatingSystem": "Android, iOS, iPadOS", "inLanguage": "en", "author": {"@id": "https://chriscraftinteractive.com/#org"}, "publisher": {"@id": "https://chriscraftinteractive.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ChrisCraft Interactive", "item": "https://chriscraftinteractive.com/"}, {"@type": "ListItem", "position": 2, "name": "Gyro Jam", "item": "https://chriscraftinteractive.com/gyrojam"}]}]}</script>
+<noscript><style>.solo-on .st-split > :not(.st-copy), #try .hb-ls, .hb-ls + *, .su-play-go, .pc, .hx-pause, .getbar, .st-pause { display: none !important; } .solo-on .st-split, .su-play .st-split { grid-template-columns: 1fr; } .nojs { display: block !important; }</style></noscript>
 </head>
 <body class="paper hb-theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="t" x="4" y="4" width="92" height="92" rx="24" fill="currentColor"/><path fill="#e4501b" d="M46,24 C50.8,49.2 50.8,49.2 76,54 C50.8,58.8 50.8,58.8 46,84 C41.2,58.8 41.2,58.8 16,54 C41.2,49.2 41.2,49.2 46,24Z"/><path class="s2" d="M72,15 C73.76,24.24 73.76,24.24 83,26 C73.76,27.76 73.76,27.76 72,37 C70.24,27.76 70.24,27.76 61,26 C70.24,24.24 70.24,24.24 72,15Z"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
-    <nav class="links" aria-label="Main"><a href="/#games">Games</a><a href="/scaleup">ScaleUp</a><a href="/dockit">Dockit</a><a href="/aura">Aura</a><a href="/oneswoopsweep">Swoop</a><a href="/quietmove">Quiet<span class="nav-long"> Move</span></a><a href="/gyrojam">Gyro Jam</a><a href="/support">Support</a></nav>
+    <nav class="menu" aria-label="Main"><details><summary>Games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panel"><ul><li><a href="/scaleup"><img src="/assets/scaleup-icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>ScaleUp: Cosmic Growth</b><small>Grow from a speck to the universe</small></span></a></li><li><a href="/dockit"><img src="/assets/dockit/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Dockit!</b><small>A calm harbour logic puzzle</small></span></a></li><li><a href="/aura"><img src="/assets/aura/icon-176.jpg" alt="" width="52" height="52" loading="lazy"><span><b>What's My Aura?</b><small>A playful daily vibe check</small></span></a></li><li><a href="/oneswoopsweep"><img src="/assets/oneswoop/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>One Swoop Sweep</b><small>Clean the room in one path</small></span></a></li><li><a href="/quietmove"><img src="/assets/quietmove/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Quiet Move</b><small>A logic puzzle with chess pieces</small></span></a></li><li><a href="/gyrojam" aria-current="page"><img src="/assets/gyrojam/icon-176.webp" alt="" width="52" height="52" loading="lazy"><span><b>Gyro Jam</b><small>Play music by moving your phone</small></span></a></li></ul></div></details><a href="/play">Play</a><a href="/studio">Studio</a><a href="/support">Support</a></nav>
   </div>
 </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hb-c"><circle cx="100" cy="100" r="100"/></clipPath></svg>
 <main id="main" class="st">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hb-c"><circle cx="100" cy="100" r="100"/></clipPath></svg>
+  
 
   <section class="hb-hero" id="top" aria-labelledby="hb-title">
     <div class="st-wrap hb-hero-in">
@@ -79,11 +83,13 @@
     </div>
   </section>
 
-  <section class="hb-stack" id="loop" aria-labelledby="loop-title">
+  <section class="solo-on hb-stack" id="loop" aria-labelledby="loop-title">
     <div class="st-wrap">
-      <div class="hb-head"><h2 class="st-h" id="loop-title">Stack a loop, meet your band.</h2><p>Record one part and it keeps playing. Add the next on top. Tap these to hear how a song grows. The sounds are the app’s own.</p></div>
+      <div class="hb-head"><h2 class="st-h" id="loop-title">Stack a loop, meet your band.</h2>
+        <p class="nojs" hidden>This playable part needs JavaScript, which is turned off in your browser.</p><p>Record one part and it keeps playing. Add the next on top. Tap these to hear how a song grows. The sounds are the app’s own.</p></div>
       <div class="hb-ls" id="hb-ls" role="group" aria-label="Loops to add"><button type="button" class="hb-l" data-i="drums" aria-pressed="false"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg><span class="d"><svg viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#hb-c)"><path fill="#d5322c" d="M0 0h200v200H0z"/><circle cx="100" cy="100" r="86" fill="#ffd1ab"/><circle cx="100" cy="100" r="80" fill="#fff3e6"/><g fill="#ef6056"><g class="p" data-p="3" transform="translate(100 100) rotate(0)"><path d="M-37-66Q0-80 37-66C24-42 14-28 0-28S-24-42-37-66Z"/></g><g class="p" data-p="2" transform="translate(100 100) rotate(90)"><path d="M-37-66Q0-80 37-66C24-42 14-28 0-28S-24-42-37-66Z"/></g><g class="p" data-p="0" transform="translate(100 100) rotate(180)"><path d="M-37-66Q0-80 37-66C24-42 14-28 0-28S-24-42-37-66Z"/></g><g class="p" data-p="1" transform="translate(100 100) rotate(270)"><path d="M-37-66Q0-80 37-66C24-42 14-28 0-28S-24-42-37-66Z"/></g></g></g></svg></span><b>Drums</b><small>Tap to add</small></button><button type="button" class="hb-l" data-i="bass" aria-pressed="false"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg><span class="d"><svg viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#hb-c)"><path fill="#2b4fc7" d="M0 0h200v200H0z"/><path fill="#16215c" d="M0 66h200v68H0z"/><path fill="#5878dd" d="M0 56h200v10H0zM0 134h200v10H0z"/><path class="s" data-x="40" d="M40 -4Q40 100 40 204" stroke="#ffd27a" stroke-width="4.6" fill="none"/><path class="s" data-x="70" d="M70 -4Q70 100 70 204" stroke="#ffd27a" stroke-width="4.6" fill="none"/><path class="s" data-x="100" d="M100 -4Q100 100 100 204" stroke="#ffd27a" stroke-width="4.6" fill="none"/><path class="s" data-x="130" d="M130 -4Q130 100 130 204" stroke="#ffd27a" stroke-width="4.6" fill="none"/><path class="s" data-x="160" d="M160 -4Q160 100 160 204" stroke="#ffd27a" stroke-width="4.6" fill="none"/></g></svg></span><b>Bass</b><small>Tap to add</small></button><button type="button" class="hb-l" data-i="guitar" aria-pressed="false"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg><span class="d"><svg viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#hb-c)"><path fill="#bf5227" d="M0 0h200v200H0z"/><circle cx="100" cy="100" r="78" fill="#fbe2b5"/><circle cx="100" cy="100" r="61" fill="#bf5227"/><circle cx="100" cy="100" r="56" fill="#4a1c0c"/><path class="s" data-x="46" d="M46 -4Q46 100 46 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/><path class="s" data-x="68" d="M68 -4Q68 100 68 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/><path class="s" data-x="89" d="M89 -4Q89 100 89 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/><path class="s" data-x="111" d="M111 -4Q111 100 111 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/><path class="s" data-x="132" d="M132 -4Q132 100 132 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/><path class="s" data-x="154" d="M154 -4Q154 100 154 204" stroke="#ffd9a0" stroke-width="3.4" fill="none"/></g></svg></span><b>Guitar</b><small>Tap to add</small></button><button type="button" class="hb-l" data-i="piano" aria-pressed="false"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg><span class="d"><svg viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#hb-c)"><path fill="#2f4f80" d="M0 0h200v200H0z"/><rect class="k" x="1.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="26.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="51.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="76.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="101.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="126.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="151.2" y="-20" width="22.6" height="170" rx="8"/><rect class="k" x="176.2" y="-20" width="22.6" height="170" rx="8"/><g fill="#17181f"><rect x="17" y="-20" width="16" height="116" rx="5"/><rect x="42" y="-20" width="16" height="116" rx="5"/><rect x="92" y="-20" width="16" height="116" rx="5"/><rect x="117" y="-20" width="16" height="116" rx="5"/><rect x="142" y="-20" width="16" height="116" rx="5"/><rect x="192" y="-20" width="16" height="116" rx="5"/></g></g></svg></span><b>Piano</b><small>Tap to add</small></button><button type="button" class="hb-l" data-i="lead" aria-pressed="false"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg><span class="d"><svg viewBox="0 0 200 200" aria-hidden="true"><g clip-path="url(#hb-c)"><path fill="#4a29b3" d="M0 0h200v200H0z"/><path class="w" d="M18 100C38 84 50 128 66 108S86 66 100 80s22 58 40 34 28-22 42-14" stroke="#93ffd8" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg></span><b>Synth</b><small>Tap to add</small></button></div>
       <button type="button" class="hb-go" id="hb-all">Play them all</button>
+    <div class="afterwin" id="won" hidden><b>The full app has 16 instruments.</b><p class="aw-soon">Coming soon to Google Play and the App Store.</p><a class="st-btn ghost" href="/play" data-next>Try another game</a></div>
     </div>
   </section>
 
@@ -116,10 +122,7 @@
       <h2 class="st-big st-big-dark" id="feat-title">What’s <em>in the app</em></h2>
       <div class="st-nums st-nums-3">
         <div class="n"><b>8</b><p>ready grooves to join in with, from house to island.</p></div>
-        <div class="n"><b>7</b><p>scales in every key, so nothing sounds wrong.</p></div>
         <div class="n"><b>3</b><p>ways to play: tilting, touching, or both at once.</p></div>
-        <div class="n"><b>1</b><p>tap to save your song as an MP3 and share it.</p></div>
-        <div class="n"><b>2</b><p>directions: upright or sideways, on phones, foldables and tablets.</p></div>
         <div class="n"><b>0</b><p>ads, accounts or things to buy. It works offline too.</p></div>
       </div>
     </div>
@@ -150,6 +153,13 @@
       <div class="stores"><span class="store soon"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="store-t"><small>Coming soon to</small><b>Google Play</b></span></span><span class="store soon"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="store-t"><small>Coming soon to the</small><b>App Store</b></span></span></div>
     </div>
   </section>
+
+  <section class="kin" aria-labelledby="kin-title">
+    <div class="st-wrap">
+      <h2 id="kin-title">More from ChrisCraft</h2>
+      <ul><li><a href="/scaleup"><img src="/assets/scaleup-icon-176.webp" alt="" width="72" height="72" loading="lazy"><span><b>ScaleUp: Cosmic Growth</b><small>Grow from a speck to the universe</small></span></a></li><li><a href="/dockit"><img src="/assets/dockit/icon-176.webp" alt="" width="72" height="72" loading="lazy"><span><b>Dockit!</b><small>A calm harbour logic puzzle</small></span></a></li><li><a href="/aura"><img src="/assets/aura/icon-176.jpg" alt="" width="72" height="72" loading="lazy"><span><b>What's My Aura?</b><small>A playful daily vibe check</small></span></a></li><li><a href="/oneswoopsweep"><img src="/assets/oneswoop/icon-176.webp" alt="" width="72" height="72" loading="lazy"><span><b>One Swoop Sweep</b><small>Clean the room in one path</small></span></a></li><li><a href="/quietmove"><img src="/assets/quietmove/icon-176.webp" alt="" width="72" height="72" loading="lazy"><span><b>Quiet Move</b><small>A logic puzzle with chess pieces</small></span></a></li></ul>
+    </div>
+  </section>
 </main>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot, full size">
@@ -161,9 +171,9 @@
     <div class="cols">
       <div class="about">
         <a class="brand" href="/" aria-label="ChrisCraft Interactive, home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="t" x="4" y="4" width="92" height="92" rx="24" fill="currentColor"/><path fill="#e4501b" d="M46,24 C50.8,49.2 50.8,49.2 76,54 C50.8,58.8 50.8,58.8 46,84 C41.2,58.8 41.2,58.8 16,54 C41.2,49.2 41.2,49.2 46,24Z"/><path class="s2" d="M72,15 C73.76,24.24 73.76,24.24 83,26 C73.76,27.76 73.76,27.76 72,37 C70.24,27.76 70.24,27.76 61,26 C70.24,24.24 70.24,24.24 72,15Z"/></svg><span class="brand-name">CHRISCRAFT <span>Interactive</span></span></a>
-        <p>A small independent studio making mobile games. Made in India, played worldwide.</p>
+        <p>A small independent studio in India, making games for phones and tablets.</p>
       </div>
-      <nav aria-labelledby="f-games"><h2 id="f-games">Games</h2><ul>
+      <nav aria-labelledby="f-games"><h2 id="f-games">Games and apps</h2><ul>
         <li><a href="/scaleup">ScaleUp: Cosmic Growth</a></li>
         <li><a href="/dockit">Dockit!</a></li>
         <li><a href="/aura">What's My Aura?</a></li>
@@ -171,15 +181,18 @@
         <li><a href="/quietmove">Quiet Move</a></li>
         <li><a href="/gyrojam">Gyro Jam</a></li>
       </ul></nav>
-      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Studio</h2><ul>
+        <li><a href="/play">Play in your browser</a></li>
+        <li><a href="/studio">About the studio</a></li>
+        <li><a href="/studio#press">Press kit</a></li>
         <li><a href="/support">Player support</a></li>
-        <li><a href="/data-deletion">Delete your data</a></li>
-        <li><a href="mailto:support@chriscraftinteractive.com">Email us</a></li>
         <li><a href="https://www.instagram.com/scaleup.cg/" rel="noopener me">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@ScaleUpCosmicGrowth" rel="noopener me">YouTube</a></li>
       </ul></nav>
       <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul>
         <li><a href="/privacy">Privacy policy</a></li>
         <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/data-deletion">Delete your data</a></li>
         <li><a href="/accessibility">Accessibility</a></li>
       </ul></nav>
     </div>
@@ -189,9 +202,10 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/gyrojam.js?v=2" defer></script>
+<script src="/assets/js/site.js?v=1" defer></script>
+<script src="/assets/js/gyrojam.js?v=3" defer></script>
 <script src="/assets/js/shots.js?v=1" defer></script>
-<script src="/assets/js/studio.js?v=15" defer></script>
+<script src="/assets/js/studio.js?v=16" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

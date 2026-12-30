@@ -2,10 +2,11 @@
 
 > ChrisCraft Interactive is a small independent mobile game studio based in India. It makes fun, easy-to-play games for Android, iPhone and iPad: ScaleUp: Cosmic Growth (an arcade growth game, out now), Dockit! (a calm harbour logic puzzle, out now on the App Store) and What's My Aura? (a daily vibe check, out now on the App Store). One Swoop Sweep and Quiet Move are coming soon. It also makes Gyro Jam, a music app you play by moving your phone (coming soon). Everything is free to download, needs no account, and saves progress on the player's own device.
 
-Last updated: 27 December 2026.
+Last updated: 30 December 2026.
 
 - Website: https://chriscraftinteractive.com/
 - Email (players, press and business): support@chriscraftinteractive.com
+- YouTube (ScaleUp): @ScaleUpCosmicGrowth, https://www.youtube.com/@ScaleUpCosmicGrowth
 - Instagram (ScaleUp news, trailers, seasons): @scaleup.cg – https://www.instagram.com/scaleup.cg/
 - Based in: India
 - Legal form: ChrisCraft Interactive is the trading name of an independent game developer in India; it is not a registered company.
@@ -13,7 +14,7 @@ Last updated: 27 December 2026.
 ## Games
 
 - [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): free arcade game for Android and iPhone/iPad, out now. Start as a tiny speck, absorb everything smaller than you and grow into the whole universe.
-- [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle for Android, iPhone and iPad, launching December 2026. Dock one boat in every row, column and colour of the harbour without letting boats touch.
+- [Dockit!](https://chriscraftinteractive.com/dockit): free logic puzzle, out now on the App Store for iPhone and iPad (https://apps.apple.com/app/id6847608234) and coming soon to Google Play. Dock one boat in every row, column and colour of the harbour without letting boats touch.
 - [What's My Aura?](https://chriscraftinteractive.com/aura): free daily vibe check, out now on the App Store for iPhone (https://apps.apple.com/app/id6849140837) and coming soon to Google Play. Type a name, flip the card and get today's aura, with unlimited auras to collect.
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): free path puzzle for Android, iPhone and iPad, coming soon. Guide a robot vacuum over every tile in one path and finish on the dock.
 - [Quiet Move](https://chriscraftinteractive.com/quietmove): free, calm chess logic puzzle for Android, iPhone and iPad, coming soon. Place one chess piece in every colour so that no piece attacks another.
@@ -74,7 +75,7 @@ Last updated: 27 December 2026.
 - 500 levels across 20 marble regions, boards from 5 × 5 to 9 × 9, each with exactly one solution; a new daily puzzle
 - Six pieces introduced one at a time; nine piece sets to collect with coins earned by playing; light and dark look
 - Privacy: no account, no analytics, no data collected; progress stays on the device; levels play offline
-- Made for players aged 13 and over
+- For a general audience
 - Status: coming soon to Google Play and the App Store
 
 ## Gyro Jam – key facts
@@ -91,14 +92,16 @@ Last updated: 27 December 2026.
 ## Pages
 
 - [Home](https://chriscraftinteractive.com/): the studio and its games
-- [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): trailer, screenshots, numbers and FAQ
+- [Play in your browser](https://chriscraftinteractive.com/play): a small playable piece of all six games and apps, nothing to install
+- [Studio and press kit](https://chriscraftinteractive.com/studio): how the studio works, release dates, a ready-to-paste description, logos and screenshots to download
+- [ScaleUp: Cosmic Growth](https://chriscraftinteractive.com/scaleup): a playable one-minute run, trailer, screenshots, numbers and FAQ
 - [ScaleUp level map](https://chriscraftinteractive.com/scaleup-levels): all 113 levels, from a Planck speck (1.6 × 10⁻³⁵ m) to the observable universe (8.8 × 10²⁶ m)
 - [Dockit!](https://chriscraftinteractive.com/dockit): rules, harbours, a playable 5 × 5 harbour, FAQ
 - [What's My Aura?](https://chriscraftinteractive.com/aura): how it works, a mini aura licence to try, screenshots, FAQ
 - [One Swoop Sweep](https://chriscraftinteractive.com/oneswoopsweep): how to play, three playable 5 × 5 rooms, trailer, screenshots, FAQ
 - [Quiet Move](https://chriscraftinteractive.com/quietmove): what each chess piece attacks, three playable boards, piece sets, regions, screenshots, FAQ
 - [Gyro Jam](https://chriscraftinteractive.com/gyrojam): six playable instruments, a tilt demo, stackable loops, all instruments, screenshots, FAQ
-- [Player support](https://chriscraftinteractive.com/support): a help section for each game, then refunds, lost progress, ads and privacy for all games
+- [Player support](https://chriscraftinteractive.com/support): a searchable help section for each game, then refunds, lost progress, ads and privacy for all games
 
 ## Policies
 

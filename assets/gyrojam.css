@@ -113,3 +113,7 @@ body.paper.hb-theme {
 @media (max-width: 420px) { .hb-theme .stores { flex-wrap: nowrap; gap: 8px; } .hb-theme .store:has(.store-ico) { flex: 1; padding: 6px 10px; gap: 8px; } .hb-theme .store small { font-size: 10.5px; } .hb-theme .store b { font-size: 16px; } }
 @media (max-width: 350px) { .hb-theme .stores { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .hb-tiles button.on svg { animation: none; } .k, .p { transition: none; } }
+
+/* Small labels on the coloured pads: pure white and a touch heavier so they stay readable */
+:is([data-t="drums"], [data-t="guitar"], [data-t="flute"]) > small { color: #fff; }
+button[data-t="drums"], button[data-t="guitar"], button[data-t="flute"] { background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)); }

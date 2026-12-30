@@ -149,7 +149,7 @@
   function halt() { parts.forEach(p => { if (p.src) { p.src.stop(ac.currentTime + .15); p.src = null; } p.g = null; }); getting = null; playing = false; }
   async function set(changes) {
     if (!wake()) return; for (const [p, on] of changes) { p.on = on; p.el.setAttribute("aria-pressed", on); p.small.textContent = on ? "Playing" : "Tap to add"; }
-    const any = parts.some(p => p.on); every.textContent = parts.every(p => p.on) ? "Stop" : "Play them all";
+    const any = parts.some(p => p.on); if (parts.every(p => p.on)) document.dispatchEvent(new Event("cc:won")); every.textContent = parts.every(p => p.on) ? "Stop" : "Play them all";
     try { if (any) await ready(); } catch { parts.forEach(p => { p.on = false; p.el.setAttribute("aria-pressed", "false"); p.small.textContent = "Could not load"; }); every.textContent = "Try again"; return; }
     if (!getting) return; const t = ac.currentTime; parts.forEach(p => { if (p.g) p.g.gain.setTargetAtTime(p.on ? GAIN[p.id] : 0, t, .02); });
     if (!parts.some(p => p.on)) return halt(); if (!playing) { playing = true; beat = -1; requestAnimationFrame(turnRings); }

@@ -4,14 +4,29 @@
 @font-face { font-family: "Cinzel"; font-style: normal; font-display: swap; font-weight: 400 900; src: url(/assets/fonts/cinzel-latin.woff2) format("woff2"); }
 @font-face { font-family: "Syne"; font-style: normal; font-display: swap; font-weight: 400 800; src: url(/assets/fonts/syne-latin.woff2) format("woff2"); }
 
-/* ---------- Hero: sparks that become each game ---------- */
+/* ---------- Hero: the art of each game, one world at a time ---------- */
 .hx { position: relative; isolation: isolate; min-height: calc(100svh - 64px); display: grid; grid-template-rows: 1fr auto; overflow: clip; }
-.hx-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; touch-action: pan-y; }
+.hx-worlds { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hw { position: absolute; inset: 0 0 0 auto; width: 60%; opacity: 0; transform: scale(1.03); transition: opacity 420ms ease, transform 900ms var(--ease-out); }
+.hw.on { opacity: 1; transform: none; transition-duration: 700ms, 1100ms; }
+.hw::before { content: ""; position: absolute; inset: -10% -10% -10% 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--g) 26%, transparent), transparent); }
+.hw.full { -webkit-mask-image: linear-gradient(90deg, transparent, #000 52%), linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(90deg, transparent, #000 52%), linear-gradient(#000 62%, transparent 96%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.hw.full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hw .whole { position: absolute; right: 5%; top: 9%; width: 80%; height: 70%; object-fit: contain; }
+.hw.g-su::before { background: radial-gradient(closest-side, #4a2fc4aa, transparent); }
+.hw .gal { position: absolute; width: min(64%, 88vh); height: auto; right: -9%; top: -14%; }
+.hw .f { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; animation: bob var(--t, 7s) ease-in-out infinite alternate; }
+.f1 { --x: 71%; --y: 48%; --w: clamp(150px, 21vw, 350px); --t: 9s; } .f2 { --x: 49%; --y: 44%; --w: clamp(110px, 13.5vw, 220px); --t: 8s; } .f3 { --x: 30%; --y: 14%; --w: clamp(90px, 13vw, 210px); --t: 6.5s; }
+.f4 { --x: 32%; --y: 53%; --w: clamp(64px, 8.4vw, 136px); --t: 7.4s; } .f5 { --x: 52%; --y: 28%; --w: clamp(44px, 5.6vw, 92px); --t: 5.8s; } .f6 { --x: 27%; --y: 39%; --w: clamp(30px, 3.6vw, 60px); --t: 4.6s; }
+.f7 { --x: 44%; --y: 1%; --w: clamp(80px, 11vw, 180px); --t: 8.6s; } .hw .me { --x: 41%; --y: 40%; --w: clamp(34px, 4vw, 64px); --t: 3.6s; rotate: -24deg; }
+@keyframes bob { from { translate: 0 -7px; } to { translate: 0 9px; } }
+.hx.still .f { animation-play-state: paused; }
 .hx-copy { align-self: center; padding: clamp(40px, 7vh, 96px) 0 24px; pointer-events: none; }
 .hx-copy a { pointer-events: auto; }
-.hx .st-display { font-size: clamp(54px, min(9.4vw, 17vh), 148px); line-height: .92; }
+.hx .st-display { font-size: clamp(54px, min(7.2vw, 16vh), 122px); line-height: .92; text-shadow: 0 2px 40px color-mix(in srgb, var(--paper) 80%, transparent); }
 .hx .st-display .l2 { padding-left: 0; }
-.hx .st-lede { max-width: 40ch; }
+.hx .st-lede { max-width: 34ch; text-shadow: 0 1px 18px var(--paper); }
+.hx .st-btn.ghost { background: color-mix(in srgb, var(--paper) 72%, transparent); }
 .hx-dock { list-style: none; margin: 0 0 28px; padding: 8px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; border-radius: 26px;
   background: color-mix(in srgb, var(--paper-2) 82%, transparent); border: 1px solid var(--rule); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .hx-dock a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; color: var(--ink); text-decoration: none; min-width: 0;
@@ -182,3 +197,16 @@ body.paper .gc .store:not(.soon) { background: #000; border-color: rgba(255, 255
   .sx-list > div { grid-template-columns: 1fr; } .pks { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .gc-art img, .su-line img, .pk { transition: none; } }
+
+@media (max-width: 860px) {
+  .hw { width: 100%; inset: 0 0 auto; height: 46svh; max-height: 440px; }
+  .hw.full { -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); -webkit-mask-composite: initial; mask-composite: initial; }
+  .hw .whole { inset: 5% 4% auto; width: 92%; height: 84%; }
+  .hx-copy { align-self: end; padding-top: min(40svh, 390px); }
+  .hw .gal { width: 66%; right: -14%; top: -22%; } .f1 { --x: 66%; --y: 50%; } .f2 { --x: 36%; --y: 46%; } .f3 { --x: 30%; --y: 12%; } .f4 { --x: 8%; --y: 60%; } .f5 { --x: 57%; --y: 34%; } .f6 { --x: 8%; --y: 36%; } .f7 { --x: 1%; --y: 4%; } .hw .me { --x: 26%; --y: 40%; }
+}
+@media (prefers-reduced-motion: reduce) { .hw { transform: none; } .hw .f { animation: none; } }
+.pc { scroll-margin-top: 76px; }
+.nojs { font-size: 18px; margin: 0 0 20px; }
+.px + .gx { padding-top: 0; }
+.gx + .lx { padding-top: clamp(80px, 12vh, 140px); }

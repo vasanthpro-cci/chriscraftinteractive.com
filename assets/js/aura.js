@@ -35,7 +35,7 @@
       const r = $("au-rar"); r.textContent = rar; r.dataset.r = rar;
       set("au-proph", pick(PROPH, h4)); set("au-green", pick(GREEN, h2 >>> 3)); set("au-red", pick(RED, h3 >>> 5));
       set("au-date", new Date().toLocaleDateString());
-      card.classList.remove("empty", "flip"); void card.offsetWidth; card.classList.add("flip");
+      card.classList.remove("empty", "flip"); void card.offsetWidth; card.classList.add("flip"); setTimeout(() => document.dispatchEvent(new Event("cc:won")), 1200);
       $("au-status").textContent = `${name}'s aura today: ${pick(WORDS, h3)} ${animal}, ${rar}.`;
     });
   }

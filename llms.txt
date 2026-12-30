@@ -75,7 +75,7 @@ Last updated: 30 December 2026.
 - 500 levels across 20 marble regions, boards from 5 × 5 to 9 × 9, each with exactly one solution; a new daily puzzle
 - Six pieces introduced one at a time; nine piece sets to collect with coins earned by playing; light and dark look
 - Privacy: no account, no analytics, no data collected; progress stays on the device; levels play offline
-- Made for players aged 13 and over
+- For a general audience
 - Status: coming soon to Google Play and the App Store
 
 ## Gyro Jam – key facts

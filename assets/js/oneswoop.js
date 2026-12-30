@@ -96,7 +96,7 @@
     drag = false; room.classList.remove("drag"); burst(last(), 34); say("Spotless! Charging up.");
     const end = n === ROOMS.length - 1;
     $("os-done-t").textContent = end ? "That's all three. The game has 500 more." : hints ? "One path, every tile, and the cat slept through it." : "One path, no hints, and the cat slept through it.";
-    $("os-next").textContent = end ? "Play again" : "Next room";
+    document.dispatchEvent(new Event("cc:won")); $("os-next").textContent = end ? "Play again" : "Next room";
     winT = setTimeout(() => { $("os-done").hidden = false; $("os-next").focus({ preventScroll: true }); }, reduce ? 200 : 1300);
   };
   const load = k => {

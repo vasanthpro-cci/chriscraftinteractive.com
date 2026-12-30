@@ -170,7 +170,7 @@
     const finish = () => {
       box.classList.add("won"); say("Solved."); const last = L === LV.length - 1;
       $("qm-win-t").textContent = last ? "All three solved. The game has 500 more, and a new daily puzzle every day." : `One piece in every colour, and nobody under attack. Next: ${LV[L + 1].name.toLowerCase()}.`;
-      $("qm-next").textContent = last ? "Play again" : "Next puzzle";
+      document.dispatchEvent(new Event("cc:won")); $("qm-next").textContent = last ? "Play again" : "Next puzzle";
       setTimeout(() => { win.hidden = false; $("qm-next").focus({ preventScroll: true }); }, calm ? 200 : 1500);
     };
     const place = i => {

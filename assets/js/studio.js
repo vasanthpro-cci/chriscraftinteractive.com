@@ -128,18 +128,15 @@
   /* ---------- 5. A playable Dockit harbour ---------- */
   const H = $("harbour");
   if (H) {
-    const MAP = ["AAABB", "ADBBC", "DDDCC", "DDDEE", "EEEEE"];
+    const PUZ = [[["AAABB", "ADBBC", "DDDCC", "DDDEE", "EEEEE"], [0, 2, 4, 1, 3]], [["AACBB", "ACCBB", "ACCCC", "DDECC", "DDEEE"], [1, 4, 2, 0, 3]], [["CCABB", "CCABB", "CCCBB", "ECCDB", "ECDDD"], [2, 4, 1, 3, 0]]];
+    let L = 0, [MAP, SOL] = PUZ[0];
     const COL = { A: "#f3a6b8", B: "#86d9c4", C: "#9cc8f5", D: "#ffd36b", E: "#c7b2f2" };
     const NAME = { A: "pink", B: "mint", C: "blue", D: "yellow", E: "lilac" };
-    const SOL = [0, 2, 4, 1, 3];
     const st = Array.from({ length: 25 }, () => 0); // 0 empty, 1 X, 2 boat
     const status = $("dk-status"), rules = $("dk-rules");
     const cells = [];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
       const b = document.createElement("button"); b.type = "button"; b.className = "cell"; 
-      const g = MAP[r][c]; b.style.setProperty("--c", COL[g]);
-      if (r === 0 || MAP[r - 1][c] !== g) b.classList.add("wt"); if (r === 4 || MAP[r + 1][c] !== g) b.classList.add("wb");
-      if (c === 0 || MAP[r][c - 1] !== g) b.classList.add("wl"); if (c === 4 || MAP[r][c + 1] !== g) b.classList.add("wr");
       b.dataset.i = r * 5 + c; b.tabIndex = r === 0 && c === 0 ? 0 : -1;
       b.addEventListener("click", () => { st[r * 5 + c] = (st[r * 5 + c] + 1) % 3; paint(); });
       b.addEventListener("keydown", e => {
@@ -149,6 +146,9 @@
       });
       cells.push(b); H.append(b);
     }
+    const dress = () => cells.forEach((b, i) => { const r = Math.floor(i / 5), c = i % 5, g = MAP[r][c]; b.style.setProperty("--c", COL[g]);
+      b.classList.toggle("wt", r === 0 || MAP[r - 1][c] !== g); b.classList.toggle("wb", r === 4 || MAP[r + 1][c] !== g); b.classList.toggle("wl", c === 0 || MAP[r][c - 1] !== g); b.classList.toggle("wr", c === 4 || MAP[r][c + 1] !== g); });
+    const nextB = $("dk-next"); let was = false;
     const paint = () => {
       const boats = []; st.forEach((v, i) => v === 2 && boats.push([Math.floor(i / 5), i % 5]));
       const clash = new Set();
@@ -166,8 +166,9 @@
         b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}, ${NAME[MAP[r][c]]} pool, ${["empty", "marked X", "boat"][st[i]]}`);
       });
       const won = full && colorOk && lineOk && touchOk;
-      H.classList.toggle("won", won);
-      status.textContent = won ? "Docked! That's Dockit. 500 more harbours in the app." :
+      H.classList.toggle("won", won); if (won && !was) document.dispatchEvent(new Event("cc:won")); was = won;
+      nextB.hidden = !won || L === PUZ.length - 1; $("dk-hint").hidden = won;
+      status.textContent = won ? (L < PUZ.length - 1 ? "Docked! Ready for a trickier one?" : "All three docked. Nicely done, captain.") :
         clash.size ? "Two boats break a rule. Look for the outlined squares." :
         `${5 - boats.length} boat${5 - boats.length === 1 ? "" : "s"} to dock.`;
     };
@@ -182,7 +183,8 @@
       paint();
     });
     $("dk-reset").addEventListener("click", () => { st.fill(0); paint(); });
-    paint();
+    nextB.addEventListener("click", () => { [MAP, SOL] = PUZ[++L]; st.fill(0); dress(); paint(); cells[0].focus({ preventScroll: true }); });
+    dress(); paint();
   }
 
   /* ---------- 6. Copy the email address ---------- */

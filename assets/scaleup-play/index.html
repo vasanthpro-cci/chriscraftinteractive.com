@@ -90,13 +90,13 @@ var SHIPS=['ship01.webp','ship05.webp','ship10.webp','ship20.webp','ship30.webp'
 var FACES=['face0.webp','face3.webp','face7.webp','face14.webp','face19.webp','face26.webp','face31.webp','face47.webp','face52.webp','face66.webp'];
 var NAMES=['Nova','Kepler','Vega','Titan','Pulsar','Lyra','Orion','Astra','Draco','Luna','Juno','Mira','Marcus','Kenji','Maria','Zara'];
 var ORBC=['#7ee8ff','#ff7ad9','#ffd23f','#8dff9a','#b59bff','#ff9a5a'];
-var NEED=5;
+var NEED=12.5,SHIELDS=3;
 /* pre-rendered orb glows */
 var ORBS=ORBC.map(function(c){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d');var r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.22,'#fff');r.addColorStop(.36,c);r.addColorStop(.6,c+'55');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return s;});
 /* ---------- state ---------- */
-var state='attract',tier=0,prog=0,pts=0,P,ents,parts,texts,cam,zoom,stars,touch,lastInput,tStart,tPlay,banner,shake,combo,comboT,finT,hintT,firstTouch,inv,rnd=Math.random;
+var state='attract',tier=0,prog=0,pts=0,P,ents,parts,texts,cam,zoom,stars,touch,lastInput,tStart,tPlay,banner,shake,combo,comboT,finT,hintT,firstTouch,inv,lives,lost,rnd=Math.random;
 function reset(){
-  tier=0;prog=0;pts=0;combo=0;comboT=0;finT=0;shake=0;inv=0;banner=null;
+  tier=0;prog=0;pts=0;combo=0;comboT=0;finT=0;shake=0;inv=0;lives=SHIELDS;lost=false;banner=null;
   P={x:0,y:0,vx:0,vy:0,a:-Math.PI/2,r:1,dr:1};
   ents=[];parts=[];texts=[];cam={x:0,y:0};zoom=MS*0.065;touch=null;lastInput=-99;tStart=now();tPlay=0;hintT=0;firstTouch=false;
   stars=[];for(var i=0;i<90;i++)stars.push({x:rnd(),y:rnd(),z:.2+rnd()*.8,t:rnd()*6});
@@ -113,7 +113,7 @@ function spawn(kind,onScreen){
   if(kind==='orb'){e.r=R*(.13+rnd()*.12);e.c=(rnd()*ORBS.length)|0;e.v=1;}
   else if(kind==='food'){var ti=Math.max(0,tier-1-(rnd()<.3?1:0));e.img=MILE[ti][0];e.r=R*(.42+rnd()*.3);e.v=2;}
   else{ /* rival */
-    var big=rnd()<.38;e.r=R*(big?1.25+rnd()*.6:.45+rnd()*.35);e.img=SHIPS[(rnd()*SHIPS.length)|0];e.face=FACES[(rnd()*FACES.length)|0];e.name=NAMES[(rnd()*NAMES.length)|0];e.v=4;e.a=rnd()*6.28;e.wx=rnd()*6.28;
+    var big=rnd()<.2+Math.min(.42,tier*.05);e.r=R*(big?1.25+rnd()*.6:.45+rnd()*.35);e.img=SHIPS[(rnd()*SHIPS.length)|0];e.face=FACES[(rnd()*FACES.length)|0];e.name=NAMES[(rnd()*NAMES.length)|0];e.v=4;e.a=rnd()*6.28;e.wx=rnd()*6.28;
   }
   ents.push(e);return e;
 }
@@ -168,42 +168,36 @@ function step(dt){
   var spd=MS*.62/zoom,dx=0,dy=0;
   if(touch){var jx=touch.x-touch.ax,jy=touch.y-touch.ay,jl=Math.hypot(jx,jy),mx=MS*.12;if(jl>4){var k=Math.min(1,jl/mx);dx=jx/jl*k;dy=jy/jl*k;}
     if(jl>mx){touch.ax=touch.x-jx/jl*mx;touch.ay=touch.y-jy/jl*mx;}}
-  else if(state==='attract'||t-lastInput>2.2){ /* autopilot */
-    var best=null,bd=1e9,danger=null,dd=1e9;
-    for(var i=0;i<ents.length;i++){var e=ents[i];if(e.eat)continue;var d=Math.hypot(e.x-P.x,e.y-P.y);
-      if(e.k==='rival'&&e.r>R*1.05){if(d<dd){dd=d;danger=e;}}else if(d<bd){bd=d;best=e;}}
-    var ax=0,ay=0;if(best){ax=(best.x-P.x)/bd;ay=(best.y-P.y)/bd;}
-    if(danger&&dd<R*6){ax-=(danger.x-P.x)/dd*1.6;ay-=(danger.y-P.y)/dd*1.6;}
-    var al=Math.hypot(ax,ay)||1;var as=state==='attract'?.45:.85;dx=ax/al*as;dy=ay/al*as;
-  }
+  else if(state==='attract'){dx=Math.cos(t*.5)*.12;dy=Math.sin(t*.7)*.12;} /* a gentle drift until you take the controls */
   if(state==='finale'||state==='end'){dx=dy=0;}
   P.vx+=(dx*spd-P.vx)*Math.min(1,dt*7);P.vy+=(dy*spd-P.vy)*Math.min(1,dt*7);
   P.x+=P.vx*dt;P.y+=P.vy*dt;
   if(Math.hypot(P.vx,P.vy)>spd*.08){var ta=Math.atan2(P.vy,P.vx),da=((ta-P.a+Math.PI*3)%(Math.PI*2))-Math.PI;P.a+=da*Math.min(1,dt*9);}
   cam.x+=(P.x-cam.x)*Math.min(1,dt*8);cam.y+=(P.y-cam.y)*Math.min(1,dt*8);
   /* keep the world full */
-  if(state!=='finale'&&state!=='end'){var c=counts();
-    while(c[0]<64){spawn('orb',ents.length<20||rnd()<.35);c[0]++;}
-    while(c[1]<(tier>0?12:0)){spawn('food',rnd()<.5);c[1]++;}
-    while(c[2]<5){spawn('rival',rnd()<.4);c[2]++;}}
+  if(state!=='finale'&&state!=='end'){var c=counts(),fill=Math.max(1,Math.min(2.2,Math.sqrt(W*H)/MS)); /* same density on every shape of screen */
+    while(c[0]<46*fill){spawn('orb',ents.length<20||rnd()<.35);c[0]++;}
+    while(c[1]<(tier>0?8*fill:0)){spawn('food',rnd()<.5);c[1]++;}
+    while(c[2]<(5+tier*.25)*fill){spawn('rival',rnd()<.4);c[2]++;}}
   /* entities */
-  var mag=R*(2.6+Math.min(2.5,(t-tPlay)*.02)),view=Math.hypot(W,H)/zoom;
+  var mag=R*1.9,view=Math.hypot(W,H)/zoom;
   for(var i=ents.length-1;i>=0;i--){var e=ents[i];e.t+=dt;e.f=Math.min(1,e.f+dt*3);if(state==='finale')e.f=Math.max(0,Math.min(e.f,1-finT*1.4));
     var ex=P.x-e.x,ey=P.y-e.y,d=Math.hypot(ex,ey)||1e-9;
     if(e.eat){e.eat+=dt*6;e.x+=ex*Math.min(1,dt*14);e.y+=ey*Math.min(1,dt*14);if(e.eat>=1)ents.splice(i,1);continue;}
     if(d>view*1.15||e.r*zoom<.9||(e.k!=='rival'?e.r<R*.06:e.r<R*.3&&d>R*4)){ents.splice(i,1);continue;}
     if(e.k==='rival'){
-      var bigger=e.r>P.r*1.05,rs=spd*(bigger?.5:.42);
-      if(bigger&&d<view*.42&&state==='play'){e.vx+=(ex/d*rs-e.vx)*dt*2;e.vy+=(ey/d*rs-e.vy)*dt*2;}
+      var bigger=e.r>P.r*1.05,rs=spd*(bigger?.52+tier*.018:.42);
+      if(bigger&&d<view*.42&&state==='play'&&t-tPlay>7&&inv<=0){e.vx+=(ex/d*rs-e.vx)*dt*2;e.vy+=(ey/d*rs-e.vy)*dt*2;}
       else if(!bigger&&d<P.r*7){e.vx+=(-ex/d*rs-e.vx)*dt*2;e.vy+=(-ey/d*rs-e.vy)*dt*2;}
       else{e.wx+=dt*.6;e.vx+=(Math.cos(e.wx)*rs*.4-e.vx)*dt;e.vy+=(Math.sin(e.wx)*rs*.4-e.vy)*dt;}
       e.x+=e.vx*dt;e.y+=e.vy*dt;if(Math.hypot(e.vx,e.vy)>1e-9)e.a=Math.atan2(e.vy,e.vx);
       if(bigger){if(d<P.r+e.r*.7&&inv<=0&&state==='play'){ /* bump */
-          inv=1.2;shake=.35;prog=Math.max(0,prog-2.5);P.vx=ex/d*spd*1.6;P.vy=ey/d*spd*1.6;
-          say('WATCH OUT!',P.x,P.y-P.r*2.4,'#ff6b6b',1.2,1);sfx('shatter',.35);}
+          inv=2.4;shake=.35;lives--;combo=0;prog=Math.max(0,prog-3);P.vx=ex/d*spd*1.6;P.vy=ey/d*spd*1.6;
+          say(lives>0?(lives===1?'LAST SHIELD!':'SHIELD LOST!'):'SHATTERED!',P.x,P.y-P.r*2.4,'#ff6b6b',1.2,1);sfx('shatter',.35);
+          if(lives<=0){lost=true;state='finale';finT=0;stopMusic();burst(P.x,P.y,'#ff9ab0',30,R*2.6);}}
         continue;}
     }else if(d<mag&&state!=='end'){var pull=(1-d/mag)*spd*1.4*dt;e.x+=ex/d*pull;e.y+=ey/d*pull;}
-    if(d<P.r+e.r*.35&&e.r<P.r*.98&&state!=='finale'){
+    if(d<P.r+e.r*.35&&e.r<P.r*.98&&state==='play'){
       e.eat=.001;var wv=Math.min(1,Math.pow(e.r/(R*(e.k==='orb'?.19:e.k==='food'?.42:.6)),2));
       if(e.k==='orb'){gain(wv);sfx('orb',.22,.06);if(rnd()<.35&&wv>.6)say('+10',e.x,e.y,'#fff',.7,.6);}
       else if(e.k==='food'){gain(2*wv);sfx('coin',.3,.08);say('+'+Math.round(20*wv),e.x,e.y,'#FFD23F',.85,.7);burst(e.x,e.y,'#ffe9a0',8,R*1.2);}
@@ -217,9 +211,7 @@ function step(dt){
   if(inv>0)inv-=dt;if(shake>0)shake-=dt;
   if(banner){banner.t+=dt;if(banner.t>1.7&&tier<LAST)banner=null;}
   /* time limits */
-  if(state==='play'&&t-tPlay>42&&tier<LAST){state='finale';finT=0;stopMusic();sfx('victory',.7);banner={img:MILE[tier][0],name:MILE[tier][1],t:0};}
-  if(state==='attract'&&t-tStart>25){showEnd();}
-  if(state==='finale'){finT+=dt;if(finT>2.6)showEnd();}
+  if(state==='finale'){finT+=dt;if(finT>(lost?1.3:2.6))showEnd();}
 }
 /* ---------- draw ---------- */
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
@@ -268,7 +260,7 @@ function draw(){
   var R=P.r;
   if(state!=='end'){
   cx.save();cx.translate(P.x,P.y);
-  if(!(inv>0&&Math.floor(t*12)%2)){
+  if(!lost&&!(inv>0&&Math.floor(t*12)%2)){
   cx.setLineDash([R*.18,R*.14]);cx.lineDashOffset=-t*R*.6;cx.strokeStyle='rgba(120,240,210,.55)';cx.lineWidth=lw*2;cx.beginPath();cx.arc(0,0,R*2.6,0,7);cx.stroke();cx.setLineDash([]);
   var bg2=cx.createRadialGradient(0,-R*.3,R*.1,0,0,R);bg2.addColorStop(0,'rgba(190,200,255,.35)');bg2.addColorStop(1,'rgba(120,110,230,.18)');
   cx.fillStyle=bg2;cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=lw*2.5;cx.beginPath();cx.arc(0,0,R,0,7);cx.fill();cx.stroke();
@@ -279,7 +271,7 @@ function draw(){
   cx.restore();
   var ls=Math.max(11,Math.min(16,MS*.034))/zoom;
   cx.font='700 '+ls+'px EX, system-ui, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=ls*.3;cx.strokeStyle='rgba(18,10,48,.8)';cx.lineJoin='round';
-  if(state!=='finale'){var lab='You · '+Math.round(pts*10);cx.strokeText(lab,P.x,P.y-R-ls*1.1);cx.fillStyle='#fff';cx.fillText(lab,P.x,P.y-R-ls*1.1);}
+  if(state!=='finale'&&state!=='end'){var lab='You · '+Math.round(pts*10);cx.strokeText(lab,P.x,P.y-R-ls*1.1);cx.fillStyle='#fff';cx.fillText(lab,P.x,P.y-R-ls*1.1);}
   }
   /* floating text */
   for(i=0;i<(state==='attract'?0:texts.length);i++){var q2=texts[i];var k=1-q2.l/q2.m;var fs2=Math.max(12,MS*.05*q2.s)/zoom;cx.globalAlpha=Math.min(1,q2.l*3);
@@ -308,6 +300,8 @@ function hud(t){
   cx.fillStyle='#FFC233';rr(ix,iy,iw,ih,ih/2);cx.fill();cx.fillStyle='rgba(120,60,0,.4)';rr(ix,iy+ih-4,iw,4,2);cx.fill();
   txt('GET IT',ix+iw/2,iy+ih/2+1,ih*.48,'#2a1600');
   installBtn={x:ix,y:iy,w:iw,h:ih};
+  /* shields left */
+  if(state==='play'){var hr=Math.max(6,MS*.017);for(i=0;i<SHIELDS;i++){cx.beginPath();cx.arc(W-pad-hr-i*hr*2.9,iy+ih+hr*2.2,hr,0,7);cx.fillStyle=i<lives?'#7ef7e0':'rgba(10,6,30,.6)';cx.fill();cx.lineWidth=2;cx.strokeStyle='rgba(255,255,255,.75)';cx.stroke();}}
   /* mute */
   var mr=Math.max(14,MS*.04),mx=pad+mr,my=H-pad-mr;
   cx.fillStyle='rgba(10,6,30,.6)';cx.beginPath();cx.arc(mx,my,mr,0,7);cx.fill();
@@ -329,7 +323,7 @@ function hud(t){
     txt(nm+'!',tx,cyp+ch*.64,nfs,'#FFD23F','800 ','left',nfs*.12);
     cx.globalAlpha=1;}
   /* attract: hook + drag hint */
-  if(state==='attract'||(state==='play'&&!touch&&t-lastInput>3.5)){
+  if(state==='attract'||(state==='play'&&!touch&&t-lastInput>4&&t-tPlay<14)){
     var hs=Math.min(W*.115,H*.065),hy=H*.24,a2=state==='attract'?1:.85;
     cx.globalAlpha=a2;
     if(state==='attract'){txt('START AS A PLANCK SPECK',W/2,hy,Math.min(hs,W*.9/12.5),'#fff','800 ','center',hs*.14);txt('GROW INTO THE UNIVERSE',W/2,hy+hs*1.05,Math.min(hs,W*.9/12.5),'#FFD23F','800 ','center',hs*.14);}
@@ -353,13 +347,14 @@ cv.addEventListener(window.PointerEvent?'pointerdown':'touchstart',function(e){v
 var endEl=document.getElementById('end');
 function showEnd(){if(state==='end')return;state='end';stopMusic();touch=null;
   var secs=Math.max(1,Math.round(now()-(firstTouch?tPlay:tStart)));
-  document.getElementById('endline').textContent=tier>=LAST?'You grew from a Planck speck to the universe in '+secs+' s. 113 levels are waiting.':'You reached the size of '+MILE[tier][1]+'. Can you grow into the whole universe?';
+  document.getElementById('endline').textContent=tier>=LAST?'You grew from a Planck speck to the universe in '+secs+' s. The full game has 113 levels.':'A bigger ship broke your last shield. The full game has 113 levels.';
+  document.querySelector('.t1').innerHTML=tier>=LAST?'YOU ARE THE <b>UNIVERSE</b>':'YOU REACHED <b>'+MILE[tier][1].toUpperCase()+'</b>';document.getElementById('replay').textContent=tier>=LAST?'Play again':'Try again';
   endEl.classList.add('on');setTimeout(function(){endEl.classList.add('show');},30);
   try{window.__ended&&window.__ended();}catch(e){}}
 document.getElementById('cta').onclick=function(e){e.stopPropagation();cta();};
 document.getElementById('gp').onclick=function(e){e.stopPropagation();cta('android');};
 document.getElementById('as').onclick=function(e){e.stopPropagation();cta('ios');};
-document.getElementById('replay').onclick=function(e){e.stopPropagation();endEl.classList.remove('show','on');reset();state='attract';};
+document.getElementById('replay').onclick=function(e){e.stopPropagation();endEl.classList.remove('show','on');reset();state='play';firstTouch=true;tPlay=lastInput=now();startMusic();cv.focus();};
 
 /* ---------- arrow keys (website version) ---------- */
 var held={};
